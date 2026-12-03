@@ -1,0 +1,380 @@
+{
+  "name": "Krisis RAM - YouTube Sentiment Pipeline",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "d5157242-76e0-455c-95ee-7c6919a50310",
+      "name": "Mulai",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "998084b2-5116-42bc-8ecc-abae53f29530",
+              "name": "YT_API_KEY",
+              "value": "PASTE_API_KEY_YOUTUBE_DI_SINI",
+              "type": "string"
+            },
+            {
+              "id": "70ef4834-368b-459f-b816-13121d103846",
+              "name": "QUERIES",
+              "value": "harga RAM naik|harga SSD naik|krisis RAM DRAM",
+              "type": "string"
+            },
+            {
+              "id": "7cf6630c-b693-497a-8821-da956c5f3a25",
+              "name": "PUBLISHED_AFTER",
+              "value": "2025-09-01T00:00:00Z",
+              "type": "string"
+            },
+            {
+              "id": "e695fc1d-1005-4ac0-8dc8-18db398b3a1b",
+              "name": "VIDEO_PER_QUERY",
+              "value": 3,
+              "type": "number"
+            },
+            {
+              "id": "77670dc9-62a0-4033-a7a4-47b576145e96",
+              "name": "KOMENTAR_PER_VIDEO",
+              "value": 50,
+              "type": "number"
+            },
+            {
+              "id": "6b0a6076-bddb-4c98-ab57-edbe588d76f3",
+              "name": "MAX_TOTAL",
+              "value": 60,
+              "type": "number"
+            },
+            {
+              "id": "52a2633e-bc81-4ba1-a467-8f501a1abb13",
+              "name": "OLLAMA_URL",
+              "value": "http://localhost:11434",
+              "type": "string"
+            },
+            {
+              "id": "2bce0be8-9160-4c5d-b63a-8128a8b6494d",
+              "name": "OLLAMA_MODEL",
+              "value": "qwen2.5:14b",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "0e7dede0-7717-4623-a46b-20a61b8701a2",
+      "name": "Konfigurasi",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Pecah daftar query (dipisah \"|\") jadi 1 item per query.\n// Node \"YT Search\" akan dijalankan sekali per item.\nconst cfg = $('Konfigurasi').first().json;\nconst queries = String(cfg.QUERIES || '')\n  .split('|')\n  .map(q => q.trim())\n  .filter(Boolean);\n\nif (!queries.length) throw new Error('QUERIES di node Konfigurasi masih kosong.');\nreturn queries.map(q => ({ json: { q } }));\n"
+      },
+      "id": "9702672f-d925-4a68-9ec2-fab1c1bf6e33",
+      "name": "Siapkan Query",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://www.googleapis.com/youtube/v3/search",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "part",
+              "value": "snippet"
+            },
+            {
+              "name": "q",
+              "value": "={{ $json.q }}"
+            },
+            {
+              "name": "type",
+              "value": "video"
+            },
+            {
+              "name": "maxResults",
+              "value": "={{ $('Konfigurasi').first().json.VIDEO_PER_QUERY }}"
+            },
+            {
+              "name": "order",
+              "value": "relevance"
+            },
+            {
+              "name": "regionCode",
+              "value": "ID"
+            },
+            {
+              "name": "relevanceLanguage",
+              "value": "id"
+            },
+            {
+              "name": "publishedAfter",
+              "value": "={{ $('Konfigurasi').first().json.PUBLISHED_AFTER }}"
+            },
+            {
+              "name": "key",
+              "value": "={{ $('Konfigurasi').first().json.YT_API_KEY }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "4b4d5381-4d4c-439a-9bdd-b4b5b56ab137",
+      "name": "YT Search",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        660,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Gabungkan hasil search semua query, buang videoId duplikat.\nconst decode = s => String(s || '')\n  .replace(/&#39;/g, \"'\").replace(/&quot;/g, '\"')\n  .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>');\n\nconst seen = new Set();\nconst out = [];\nfor (const it of $input.all()) {\n  if (it.json.error) continue; // query yang gagal dilewati\n  for (const v of (it.json.items || [])) {\n    const id = v.id && v.id.videoId;\n    if (!id || seen.has(id)) continue;\n    seen.add(id);\n    out.push({\n      json: {\n        videoId: id,\n        judul_video: decode(v.snippet && v.snippet.title),\n        channel: decode(v.snippet && v.snippet.channelTitle),\n      },\n    });\n  }\n}\n\nif (!out.length) {\n  throw new Error('Tidak ada video ditemukan. Cek YT_API_KEY, kuota, atau ganti QUERIES / PUBLISHED_AFTER.');\n}\nreturn out;\n"
+      },
+      "id": "6e92e440-017c-4cf2-bd93-4fc1004cdf1b",
+      "name": "Kumpulkan Video",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        880,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://www.googleapis.com/youtube/v3/commentThreads",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "part",
+              "value": "snippet"
+            },
+            {
+              "name": "videoId",
+              "value": "={{ $json.videoId }}"
+            },
+            {
+              "name": "maxResults",
+              "value": "={{ $('Konfigurasi').first().json.KOMENTAR_PER_VIDEO }}"
+            },
+            {
+              "name": "order",
+              "value": "relevance"
+            },
+            {
+              "name": "textFormat",
+              "value": "plainText"
+            },
+            {
+              "name": "key",
+              "value": "={{ $('Konfigurasi').first().json.YT_API_KEY }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "9460efd7-3501-4024-a217-c358a6549dce",
+      "name": "YT Comments",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1100,
+        300
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Ratakan komentar dari semua video -> 1 item per komentar,\n// filter yang terlalu pendek, batasi jumlah, lalu siapkan body request ke Ollama.\nconst cfg = $('Konfigurasi').first().json;\nconst videos = $('Kumpulkan Video').all();\nconst MAX_TOTAL = Number(cfg.MAX_TOTAL) || 60;\n\nconst SYSTEM_PROMPT = `Kamu adalah pelabel sentimen untuk riset \"Krisis RAM & Memory\" (lonjakan harga DRAM/NAND, kelangkaan stok karena serapan data center AI/HBM, dampaknya ke rakitan PC dan gadget). Komentar bisa berbahasa Indonesia, Inggris, campuran, slang, atau sarkas.\n\nTentukan:\n1. relevan: true jika komentar membahas RAM/SSD/memori/harga komponen/rakit PC/gadget/AI-data center terkait memori. false jika tidak nyambung (spam, sapaan, bahas hal lain).\n2. sentimen:\n   - Negatif: keluhan harga RAM/SSD naik, upgrade/rakit tertunda atau batal, kritik ke produsen/AI/data center, pesimis, sarkas yang menyindir.\n   - Netral: info/berita rantai pasok, laporan produsen (Samsung, SK Hynix, Micron), analisis teknis, pertanyaan tanpa emosi.\n   - Positif: lega/beruntung sudah upgrade sebelum harga naik, apresiasi software yang hemat memori, rekomendasi merek/alternatif terjangkau, optimis, memuji video/penjelasan.\n   Sarkasme dinilai dari maksud sebenarnya, bukan kata-katanya (\"mantap, RAM sekarang lebih mahal dari GPU\" = Negatif).\n3. skor_keyakinan: angka 0 sampai 1.\n4. aspek_utama (pilih satu yang paling dominan): \"Harga\", \"Stok & Suplai\", \"Dampak AI/HBM\", \"Performa/Teknis\". Pakai \"Lainnya\" hanya jika relevan=false.\n\nContoh:\n\"gila RAM 32GB sekarang 3 jutaan, batal rakit deh\" -> relevan true, Negatif, Harga\n\"untung bulan lalu udah beli 2x16GB, sekarang naik dua kali lipat\" -> relevan true, Positif, Harga\n\"SK Hynix ngalihin produksi ke HBM buat Nvidia, pantes DDR5 langka\" -> relevan true, Netral, Dampak AI/HBM\n\"makasih AI, sekarang gamer yang bayar tagihannya\" -> relevan true, Negatif, Dampak AI/HBM\n\"first! salam dari Medan\" -> relevan false, Netral, Lainnya\n\nJawab HANYA dengan JSON sesuai schema.`;\n\nconst FORMAT_SCHEMA = {\n  type: 'object',\n  properties: {\n    relevan: { type: 'boolean' },\n    sentimen: { type: 'string', enum: ['Positif', 'Netral', 'Negatif'] },\n    skor_keyakinan: { type: 'number' },\n    aspek_utama: {\n      type: 'string',\n      enum: ['Harga', 'Stok & Suplai', 'Dampak AI/HBM', 'Performa/Teknis', 'Lainnya'],\n    },\n  },\n  required: ['relevan', 'sentimen', 'skor_keyakinan', 'aspek_utama'],\n};\n\n// Kumpulkan komentar per video\nconst perVideo = [];\nconst seen = new Set();\n$input.all().forEach((it, i) => {\n  const v = (videos[i] && videos[i].json) || {};\n  // Video yang komentarnya dimatikan / error -> dilewati\n  if (it.json.error || !Array.isArray(it.json.items)) return;\n  const list = [];\n  for (const th of it.json.items) {\n    const s = th.snippet && th.snippet.topLevelComment && th.snippet.topLevelComment.snippet;\n    if (!s || seen.has(th.id)) continue;\n    const teks = String(s.textOriginal || s.textDisplay || '')\n      .replace(/\\s+/g, ' ')\n      .trim()\n      .replace(/^[=+\\-@]+/, '') // cegah dibaca sebagai formula di Sheets\n      .trim();\n    if (teks.length < 15) continue;\n    seen.add(th.id);\n    const likes = Number(s.likeCount) || 0;\n    const balasan = Number(th.snippet.totalReplyCount) || 0;\n    list.push({\n      id_post: th.id,\n      tanggal: String(s.publishedAt || '').slice(0, 10),\n      platform: 'YouTube',\n      sumber: v.channel || '',\n      judul_video: v.judul_video || '',\n      likes,\n      balasan,\n      engagement: likes + balasan,\n      teks: teks.slice(0, 1500),\n      url: `https://www.youtube.com/watch?v=${s.videoId || v.videoId}&lc=${th.id}`,\n    });\n  }\n  if (list.length) perVideo.push(list);\n});\n\nif (!perVideo.length) {\n  throw new Error('Tidak ada komentar yang bisa diambil (mungkin komentar dimatikan semua). Ganti query/video.');\n}\n\n// Round-robin antar video supaya sampel tidak didominasi satu video\nconst rows = [];\nfor (let k = 0; rows.length < MAX_TOTAL; k++) {\n  let added = false;\n  for (const list of perVideo) {\n    if (k < list.length && rows.length < MAX_TOTAL) { rows.push(list[k]); added = true; }\n  }\n  if (!added) break;\n}\n\nreturn rows.map(r => ({\n  json: {\n    ...r,\n    ollama_body: {\n      model: cfg.OLLAMA_MODEL,\n      stream: false,\n      format: FORMAT_SCHEMA,\n      options: { temperature: 0 },\n      messages: [\n        { role: 'system', content: SYSTEM_PROMPT },\n        { role: 'user', content: `Komentar YouTube (video: \"${r.judul_video}\"):\\n\"\"\"${r.teks}\"\"\"` },\n      ],\n    },\n  },\n}));\n"
+      },
+      "id": "d5f547d5-aa11-42ee-bd3d-e8be870fba06",
+      "name": "Rapikan Komentar",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1320,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Konfigurasi').first().json.OLLAMA_URL }}/api/chat",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.ollama_body) }}",
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 0
+            }
+          },
+          "timeout": 180000
+        }
+      },
+      "id": "067cc1d9-a7d1-4b8f-b4ca-51ecd8520b20",
+      "name": "Klasifikasi Sentimen (Ollama)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1540,
+        300
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Parse output LLM, validasi, fallback ke lexicon kalau LLM gagal,\n// lalu bentuk skema final untuk Google Sheets / CSV / Power BI.\nconst src = $('Rapikan Komentar').all();\nconst cfg = $('Konfigurasi').first().json;\nconst SENT = ['Positif', 'Netral', 'Negatif'];\nconst ASPEK = ['Harga', 'Stok & Suplai', 'Dampak AI/HBM', 'Performa/Teknis', 'Lainnya'];\nconst waktuCrawl = new Date().toISOString();\n\n// ---- Fallback sederhana berbasis kata kunci (dipakai hanya jika LLM gagal) ----\nconst has = (t, words) => words.some(w => t.includes(w));\nfunction lexicon(teks) {\n  const t = teks.toLowerCase();\n  const neg = ['mahal', 'gila', 'parah', 'nangis', 'batal', 'tunda', 'nunda', 'rugi', 'serakah',\n    'greedy', 'mencekik', 'ampun', 'males', 'kemahalan', 'overprice', 'expensive', 'ripoff', 'sucks'];\n  const pos = ['untung', 'bersyukur', 'aman', 'worth', 'murah', 'mantap', 'hemat', 'efisien',\n    'udah beli', 'sempet beli', 'sempat beli', 'makasih', 'terima kasih', 'keren', 'lucky'];\n  const n = neg.filter(w => t.includes(w)).length;\n  const p = pos.filter(w => t.includes(w)).length;\n  const sentimen = n > p ? 'Negatif' : p > n ? 'Positif' : 'Netral';\n  let aspek = 'Lainnya';\n  if (has(t, [' ai', 'hbm', 'data center', 'datacenter', 'nvidia', 'openai', 'server'])) aspek = 'Dampak AI/HBM';\n  else if (has(t, ['stok', 'langka', 'kosong', 'supply', 'pasokan', 'produksi', 'shortage'])) aspek = 'Stok & Suplai';\n  else if (has(t, ['harga', 'mahal', 'murah', 'rp', 'juta', 'ribu', 'naik', 'price'])) aspek = 'Harga';\n  else if (has(t, ['ddr', 'mhz', 'latency', 'performa', 'benchmark', 'fps', 'gaming', 'ram', 'ssd'])) aspek = 'Performa/Teknis';\n  return { relevan: aspek !== 'Lainnya', sentimen, skor_keyakinan: 0.5, aspek_utama: aspek };\n}\n\nreturn $input.all().map((it, i) => {\n  const r = src[i].json;\n  let h = null;\n  let metode = 'llm';\n  try {\n    h = JSON.parse(it.json.message.content);\n    if (!SENT.includes(h.sentimen) || !ASPEK.includes(h.aspek_utama)) h = null;\n  } catch (e) {\n    h = null;\n  }\n  if (!h) { h = lexicon(r.teks); metode = 'lexicon_fallback'; }\n\n  let skor = Number(h.skor_keyakinan);\n  if (!isFinite(skor)) skor = 0.5;\n  if (skor > 1) skor = skor / 100; // jaga-jaga kalau model jawab 0-100\n  skor = Math.round(Math.min(Math.max(skor, 0), 1) * 100) / 100;\n\n  const relevan = h.relevan === true;\n  const ringkas = r.teks.length > 160 ? r.teks.slice(0, 157) + '...' : r.teks;\n\n  return {\n    json: {\n      id_post: r.id_post,\n      tanggal: r.tanggal,\n      platform: r.platform,\n      sumber: r.sumber,\n      judul_video: r.judul_video,\n      aspek_utama: relevan ? h.aspek_utama : 'Lainnya',\n      sentimen: h.sentimen,\n      skor_keyakinan: skor,\n      engagement: r.engagement,\n      likes: r.likes,\n      balasan: r.balasan,\n      relevan: relevan ? 'Ya' : 'Tidak',\n      teks_ringkas: ringkas,\n      teks: r.teks,\n      url: r.url,\n      metode,\n      model: metode === 'llm' ? cfg.OLLAMA_MODEL : '-',\n      waktu_crawl: waktuCrawl,\n    },\n  };\n});\n"
+      },
+      "id": "e3a2524e-7820-4b16-86ca-2e584b91e011",
+      "name": "Parse & Skema Final",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1760,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "options": {
+          "fileName": "krisis_ram_sentimen_youtube.csv"
+        }
+      },
+      "id": "4178f1c0-2333-4c43-b111-06e67ad5ef09",
+      "name": "Export CSV",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        1980,
+        180
+      ]
+    }
+  ],
+  "connections": {
+    "Mulai": {
+      "main": [
+        [
+          {
+            "node": "Konfigurasi",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Konfigurasi": {
+      "main": [
+        [
+          {
+            "node": "Siapkan Query",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Siapkan Query": {
+      "main": [
+        [
+          {
+            "node": "YT Search",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "YT Search": {
+      "main": [
+        [
+          {
+            "node": "Kumpulkan Video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Kumpulkan Video": {
+      "main": [
+        [
+          {
+            "node": "YT Comments",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "YT Comments": {
+      "main": [
+        [
+          {
+            "node": "Rapikan Komentar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rapikan Komentar": {
+      "main": [
+        [
+          {
+            "node": "Klasifikasi Sentimen (Ollama)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Klasifikasi Sentimen (Ollama)": {
+      "main": [
+        [
+          {
+            "node": "Parse & Skema Final",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse & Skema Final": {
+      "main": [
+        [
+          {
+            "node": "Export CSV",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}

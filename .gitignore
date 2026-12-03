@@ -1,0 +1,19 @@
+# sistem & lingkungan lokal
+.DS_Store
+__pycache__/
+.venv/
+.env
+.claude/
+
+# catatan kerja (bukan bagian tugas)
+_collab/
+CLAUDE.md
+
+# data/workflow lama & eksperimen (tidak wajib dikumpulkan)
+n8n/arsip/
+database/arsip/
+database/eksperimen/
+
+# file lain di folder ini yang bukan bagian tugas
+KecerdasanWeb_BigData.swift
+yolov8n.mlpackage/

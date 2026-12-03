@@ -1,0 +1,9 @@
+# Dashboard dijalankan lokal saja
+[browser]
+gatherUsageStats = false   # matikan telemetry Streamlit
+
+[client]
+toolbarMode = "viewer"     # sembunyikan tombol Deploy (cloud)
+
+[server]
+headless = true

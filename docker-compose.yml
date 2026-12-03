@@ -1,0 +1,53 @@
+# Pipeline Sentimen Krisis RAM — n8n + dashboard via Docker Compose
+#
+#   docker compose up -d
+#   docker compose exec n8n n8n import:workflow --input=/workflows/workflow_krisis_ram_multisource.json
+#   docker compose exec -e N8N_RUNNERS_BROKER_PORT=5691 n8n n8n execute --id=KrsRamMultiSrc01
+#
+#   n8n       → http://localhost:5678
+#   dashboard → http://localhost:8501
+#
+# Ollama TIDAK dijalankan di container: model qwen2.5:14b dipakai dari aplikasi Ollama di host (Mac),
+# diakses lewat http://host.docker.internal:11434. Workflow membaca OLLAMA_URL & KRISIS_DATA_DIR
+# dari environment di bawah, jadi tidak perlu ada yang diubah di node "Konfigurasi".
+
+services:
+  n8n:
+    image: n8nio/n8n:2.8.4
+    container_name: krisis-ram-n8n
+    restart: unless-stopped
+    ports:
+      - "${N8N_HOST_PORT:-5678}:5678"
+    environment:
+      - GENERIC_TIMEZONE=Asia/Jakarta
+      - TZ=Asia/Jakarta
+      - N8N_SECURE_COOKIE=false
+      - N8N_DIAGNOSTICS_ENABLED=false
+      - N8N_VERSION_NOTIFICATIONS_ENABLED=false
+      - N8N_TEMPLATES_ENABLED=false
+      - OLLAMA_URL=http://host.docker.internal:11434
+      - KRISIS_DATA_DIR=/home/node/database
+      - N8N_RESTRICT_FILE_ACCESS_TO=/home/node/database   # n8n hanya boleh baca/tulis di folder database/
+      - N8N_BLOCK_ENV_ACCESS_IN_NODE=false                # workflow membaca OLLAMA_URL & KRISIS_DATA_DIR
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - n8n_data:/home/node/.n8n          # akun, workflow & riwayat eksekusi n8n
+      - ./database:/home/node/database    # input YouTube + output CSV langsung di folder database/
+      - ./n8n:/workflows:ro               # file workflow .json untuk di-import
+
+  dashboard:
+    image: python:3.13-slim
+    container_name: krisis-ram-dashboard
+    restart: unless-stopped
+    working_dir: /app
+    command: >
+      sh -c "pip install --no-cache-dir -q -r requirements.txt &&
+             streamlit run dashboard/app.py --server.address=0.0.0.0 --server.port=8501 --server.headless=true"
+    ports:
+      - "${DASHBOARD_HOST_PORT:-8501}:8501"
+    volumes:
+      - ./:/app:ro
+
+volumes:
+  n8n_data:
