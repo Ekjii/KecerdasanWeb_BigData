@@ -17,3 +17,9 @@ database/eksperimen/
 # file lain di folder ini yang bukan bagian tugas
 KecerdasanWeb_BigData.swift
 yolov8n.mlpackage/
+
+# app macOS (proyek terpisah dari tugas)
+mac-app/
+
+# hasil crawl mentah dari app Sentimen Lab (bukan bagian tugas)
+database/sentimenlab_crawl/

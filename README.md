@@ -39,6 +39,7 @@ Mulai ─► Konfigurasi ─ Google News RSS (EN + ID) ─► Parse RSS ──�
 |---|---|
 | `n8n/workflow_krisis_ram_multisource.json` | **Workflow utama** (4 sumber → Ollama → 2 CSV) |
 | `n8n/workflow_krisis_ram_youtube.json` | Workflow crawling komentar YouTube (YouTube Data API v3, butuh API key sendiri) |
+| `n8n/workflow_sentimenlab_crawler.json` | Crawler multi-source (YouTube, Hacker News, Google News, Bluesky, Mastodon, Reddit opsional) yang dijalankan app dashboard Sentimen Lab untuk topik bebas; permintaan & API key lewat env, hasil mentah ke `database/sentimenlab_crawl/` |
 | `database/krisis_ram_komentar.csv` | **Dataset utama**: komentar asli + sentimen |
 | `database/krisis_ram_berita.csv` | Dataset acuan: judul berita + sentimen |
 | `database/youtube/youtube_komentar_crawl.csv` | Hasil crawling komentar YouTube (input workflow utama) |
