@@ -74,8 +74,9 @@ berita = muat(BERITA_CSV)
 
 st.title("Dashboard Sentimen Krisis RAM & Memory")
 st.caption(
-    "Sumber: komentar YouTube (YouTube Data API v3), Hacker News (HN Search API by Algolia), Google News RSS · "
-    "Klasifikasi: Ollama `qwen2.5:14b` (lokal) · "
+    "Sumber: komentar YouTube (YouTube Data API v3), Hacker News (HN Search API by Algolia), Bluesky (API publik), "
+    "Mastodon (API publik); berita acuan Google News RSS & HN Stories · Crawling: n8n · "
+    "Klasifikasi: Ollama `qwen2.5:14b-krisis-ram` (lokal) · "
     f"Data: {min(komentar['tanggal'].min(), berita['tanggal'].min()):%d %b %Y} – "
     f"{max(komentar['tanggal'].max(), berita['tanggal'].max()):%d %b %Y}"
 )

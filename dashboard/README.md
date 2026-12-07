@@ -5,7 +5,7 @@ Dashboard dibuat dengan [Streamlit](https://streamlit.io) (open-source, Apache 2
 
 ## Isi dashboard
 
-**Tab "Komentar asli (utama)"**, data dari `database/krisis_ram_komentar.csv` (YouTube + Hacker News Comments)
+**Tab "Komentar asli (utama)"**, data dari `database/krisis_ram_komentar.csv` (YouTube, Hacker News Comments, Bluesky, Mastodon)
 - Kartu ringkasan: total komentar, % Negatif / Netral / Positif
 - **Chart distribusi sentimen** (Positif / Netral / Negatif) ← output wajib 1
 - Sentimen per source, sentimen per aspek, tren komentar per bulan

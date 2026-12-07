@@ -42,8 +42,8 @@ Mulai ─► Konfigurasi ─ Google News RSS (EN + ID) ─► Parse RSS ──�
 | `n8n/workflow_sentimenlab_crawler.json` | Crawler multi-source (YouTube, Hacker News, Google News, Bluesky, Mastodon; Reddit menunggu persetujuan Reddit for Researchers) yang dijalankan app Sentimen Lab untuk topik bebas; permintaan & API key lewat env, hasil mentah ke `database/sentimenlab_crawl/` |
 | `mac-app/` | Source app macOS **Sentimen Lab** (SwiftUI): analisis sentimen topik bebas lewat chat, crawling via workflow n8n di atas, klasifikasi multi-model Ollama otomatis. Build: `mac-app/build.sh` |
 | `evaluasi/` | Uji akurasi klasifikasi (vs label Claude & Gemini) + fine-tune LoRA model penilai `qwen2.5:14b-krisis-ram`; laporan di `evaluasi/LAPORAN_AKURASI.md` |
-| `database/krisis_ram_komentar.csv` | **Dataset utama**: komentar asli + sentimen |
-| `database/krisis_ram_berita.csv` | Dataset acuan: judul berita + sentimen |
+| `database/krisis_ram_komentar.csv` | **Dataset utama**: 2.663 komentar asli + sentimen (YouTube, HN, Bluesky, Mastodon) |
+| `database/krisis_ram_berita.csv` | Dataset acuan: 149 judul berita + sentimen (Google News, HN Stories) |
 | `database/youtube/youtube_komentar_crawl.csv` | Hasil crawling komentar YouTube (input workflow utama) |
 | `dashboard/app.py` | Dashboard lokal (Streamlit) |
 | `dashboard/screenshots/` | Screenshot dashboard |
@@ -52,6 +52,19 @@ Mulai ─► Konfigurasi ─ Google News RSS (EN + ID) ─► Parse RSS ──�
 | `requirements.txt` | Library Python untuk dashboard |
 | `.streamlit/config.toml` | Setting dashboard lokal (telemetry & tombol Deploy dimatikan) |
 
+## Asal dataset di `database/`
+
+Dataset yang ada di repo adalah hasil **run Lengkap** tanggal 7 Des 2026 (durasi 81,5 menit):
+
+- **Crawling lewat n8n**, workflow `n8n/workflow_sentimenlab_crawler.json`, dipanggil oleh app Sentimen Lab. Sumbernya YouTube, Hacker News, Bluesky, Mastodon, dan Google News.
+- 3.125 item terkumpul, 313 dibuang karena dinilai tidak relevan, 2.812 dianalisis (2.663 komentar + 149 berita), 0 gagal.
+- **Klasifikasi pakai Ollama lokal**, model `qwen2.5:14b-krisis-ram` (fine-tune LoRA dari `qwen2.5:14b`, lihat `evaluasi/`). `teks_ringkas`: komentar ≤25 kata memakai teks aslinya, yang lebih panjang diringkas `qwen2.5:3b`.
+- Hasil: Negatif 1.293 (49%), Netral 1.160 (44%), Positif 210 (8%).
+
+Workflow `n8n/workflow_krisis_ram_multisource.json` (diagram di atas) tetap bisa dijalankan sendiri. **Perhatian:** run itu
+menimpa kedua CSV di `database/` dengan hasil yang lebih kecil (versi awal tugas, 220 komentar dari YouTube + HN).
+Uji akurasi di `evaluasi/` memakai 220 komentar versi awal tersebut.
+
 ## Skema CSV
 
 **`krisis_ram_komentar.csv`** (dataset utama)
@@ -59,14 +72,14 @@ Mulai ─► Konfigurasi ─ Google News RSS (EN + ID) ─► Parse RSS ──�
 | Kolom | Keterangan |
 |---|---|
 | `nomor` | Nomor urut |
-| `id_post` | ID unik (`yt_…` YouTube, `hn_c_…` HN Comment) |
+| `id_post` | ID unik (`yt_…` YouTube, `hn_c_…` HN Comment, `bs_…` Bluesky, `md_…` Mastodon) |
 | `tanggal` | `YYYY-MM-DD` |
-| `source` | `YouTube` / `Hacker News (Comment)` |
-| `judul_berita` | Judul video YouTube / judul story HN yang dikomentari |
+| `source` | `YouTube` / `Hacker News (Comment)` / `Bluesky` / `Mastodon` |
+| `judul_berita` | Judul video YouTube / judul story HN yang dikomentari. Bluesky & Mastodon tidak punya "berita induk", jadi diisi kata kunci/hashtag pencariannya (mis. `Postingan Mastodon #ramshortage`) |
 | `isi_komentar` | Teks komentar asli |
 | `sentimen_komentar` | `Positif` / `Netral` / `Negatif` |
 | `aspek_utama` | `Harga` / `Stok & Suplai` / `Dampak AI/HBM` / `Performa/Teknis` |
-| `engagement` | YouTube = likes + balasan, HN Comment = jumlah balasan langsung |
+| `engagement` | YouTube = likes + balasan, HN Comment = jumlah balasan langsung, Bluesky = likes + repost + balasan, Mastodon = favourites + boost + balasan |
 | `teks_ringkas` | Ringkasan 1 kalimat Bahasa Indonesia dari LLM |
 
 **`krisis_ram_berita.csv`** (acuan): `nomor, id_post, tanggal, source, judul_berita, sentimen_berita, aspek_utama, engagement, teks_ringkas`
@@ -114,6 +127,8 @@ lewat `host.docker.internal:11434`.
 | Hacker News (Stories & Comments) | [HN Search API by Algolia](https://hn.algolia.com/api), API publik resmi, tanpa auth | Konten milik masing-masing penulis di HN. Dipakai untuk riset akademik, tidak dipublikasikan ulang untuk komersial |
 | Google News | Feed RSS resmi `news.google.com/rss/search` | Hanya judul, tanggal, dan nama media yang disimpan. Isi artikel tidak diambil |
 | YouTube | [YouTube Data API v3](https://developers.google.com/youtube/v3) (`search`, `commentThreads`) dengan API key sendiri | Mengikuti YouTube API Services Terms. API key tidak disimpan di repo |
+| Bluesky | [AT Protocol public API](https://docs.bsky.app) (`app.bsky.feed.searchPosts`), tanpa auth | Postingan publik. Handle penulis tidak disimpan |
+| Mastodon | [Mastodon REST API](https://docs.joinmastodon.org/methods/timelines/) (timeline hashtag publik), tanpa auth | Postingan publik. Akun penulis tidak disimpan |
 
 - **Tidak ada scraping halaman web.** Semua data diambil lewat API atau RSS resmi.
 - **Nama/username penulis komentar tidak disimpan.** Dataset hanya berisi teks, tanggal, dan metrik engagement.
