@@ -160,7 +160,8 @@
       ],
       "retryOnFail": true,
       "maxTries": 3,
-      "waitBetweenTries": 2000
+      "waitBetweenTries": 2000,
+      "onError": "continueRegularOutput"
     },
     {
       "parameters": {
@@ -218,7 +219,8 @@
       ],
       "retryOnFail": true,
       "maxTries": 3,
-      "waitBetweenTries": 2000
+      "waitBetweenTries": 2000,
+      "onError": "continueRegularOutput"
     },
     {
       "parameters": {
@@ -269,11 +271,12 @@
       ],
       "retryOnFail": true,
       "maxTries": 3,
-      "waitBetweenTries": 2000
+      "waitBetweenTries": 2000,
+      "onError": "continueRegularOutput"
     },
     {
       "parameters": {
-        "jsCode": "const stripHtml = s => String(s || '')\n  .replace(/<p>/gi, ' ').replace(/<[^>]+>/g, ' ')\n  .replace(/&#x27;/g, \"'\").replace(/&#39;/g, \"'\").replace(/&quot;/g, '\"').replace(/&#x2F;/g, '/')\n  .replace(/&gt;/g, '>').replace(/&lt;/g, '<').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&')\n  .replace(/\\s+/g, ' ').trim();\nconst MEM = /\\b(ram|dram|nand|hbm\\w*|ddr[2-6]\\w*|lpddr\\w*|gddr\\w*|ssds?|micron|hynix|sk ?hynix|cxmt|ymtc|memori|memory chips?)\\b/i;\nconst MEM_PHRASE = /\\bmemory\\s+(price|prices|pricing|shortage|shortages|crisis|market|chip|chips|makers?|supply|suppliers?|costs?|crunch|boom|bubble|cartel)\\b/i;\nconst EXCLUDE = /\\b(memory (leak|safety|safe|model)|ram dass|dodge ram|ram trucks?)\\b/i;\n\n// Sumber 3: Google News RSS -> parse XML, dedup judul, filter keyword, ambil terbaru per bahasa\nconst cfg = $('Konfigurasi').first().json;\nconst perLang = Number(cfg.NEWS_PER_LANG);\nconst minDate = cfg.MIN_DATE;\nconst tag = (x, t) => { const m = x.match(new RegExp('<' + t + '[^>]*>([\\\\s\\\\S]*?)</' + t + '>')); return m ? m[1].replace(/<!\\[CDATA\\[|\\]\\]>/g, '') : ''; };\nconst hash = s => { let h = 5381; for (const c of s) h = ((h * 33) ^ c.charCodeAt(0)) >>> 0; return h.toString(36); };\nconst seen = new Set(); const byLang = { en: [], id: [] };\nconst queries = $('Siapkan Query Google News').all();\n$input.all().forEach((item, idx) => {\n  const lang = (queries[idx] && queries[idx].json.lang) || 'en';\n  const xml = String(item.json.data || '');\n  const items = xml.match(/<item>[\\s\\S]*?<\\/item>/g) || [];\n  for (const it of items) {\n    const rawTitle = stripHtml(tag(it, 'title'));\n    const publisher = stripHtml(tag(it, 'source'));\n    const title = publisher && rawTitle.endsWith(' - ' + publisher) ? rawTitle.slice(0, -(publisher.length + 3)).trim() : rawTitle;\n    const key = title.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();\n    if (!title || seen.has(key)) continue;\n    seen.add(key);\n    if (EXCLUDE.test(title) || !(MEM.test(title) || MEM_PHRASE.test(title))) continue;\n    const d = new Date(tag(it, 'pubDate'));\n    if (isNaN(d)) continue;\n    const tanggal = d.toISOString().slice(0, 10);\n    if (tanggal < minDate) continue;\n    byLang[lang].push({\n      id_post: 'gn_' + hash(tag(it, 'guid') || title),\n      tanggal,\n      kategori: 'Berita',\n      source: 'Google News',\n      judul_berita: title,\n      isi_komentar: publisher ? title + ' (' + publisher + ')' : title,\n      engagement: 0,\n    });\n  }\n});\n// sebar sampel merata sepanjang rentang waktu (biar tren bulanan di Power BI tidak numpuk di tanggal terbaru)\nconst pick = arr => {\n  arr.sort((a, b) => a.tanggal.localeCompare(b.tanggal));\n  if (arr.length <= perLang) return arr;\n  const idx = new Set(Array.from({ length: perLang }, (_, i) => Math.round(i * (arr.length - 1) / (perLang - 1))));\n  return arr.filter((_, i) => idx.has(i));\n};\nreturn [...pick(byLang.en), ...pick(byLang.id)].map(r => ({ json: r }));\n"
+        "jsCode": "const stripHtml = s => String(s || '')\n  .replace(/<p>/gi, ' ').replace(/<[^>]+>/g, ' ')\n  .replace(/&#x27;/g, \"'\").replace(/&#39;/g, \"'\").replace(/&quot;/g, '\"').replace(/&#x2F;/g, '/')\n  .replace(/&gt;/g, '>').replace(/&lt;/g, '<').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&')\n  .replace(/\\s+/g, ' ').trim();\nconst MEM = /\\b(ram|dram|nand|hbm\\w*|ddr[2-6]\\w*|lpddr\\w*|gddr\\w*|ssds?|micron|hynix|sk ?hynix|cxmt|ymtc|memori|memory chips?)\\b/i;\nconst MEM_PHRASE = /\\bmemory\\s+(price|prices|pricing|shortage|shortages|crisis|market|chip|chips|makers?|supply|suppliers?|costs?|crunch|boom|bubble|cartel)\\b/i;\nconst EXCLUDE = /\\b(memory (leak|safety|safe|model)|ram dass|dodge ram|ram trucks?)\\b/i;\n\n// Sumber 3: Google News RSS -> parse XML, dedup judul, filter keyword, ambil terbaru per bahasa\nconst cfg = $('Konfigurasi').first().json;\nconst perLang = Number(cfg.NEWS_PER_LANG);\nconst minDate = cfg.MIN_DATE;\nconst tag = (x, t) => { const m = x.match(new RegExp('<' + t + '[^>]*>([\\\\s\\\\S]*?)</' + t + '>')); return m ? m[1].replace(/<!\\[CDATA\\[|\\]\\]>/g, '') : ''; };\nconst hash = s => { let h = 5381; for (const c of s) h = ((h * 33) ^ c.charCodeAt(0)) >>> 0; return h.toString(36); };\nconst seen = new Set(); const byLang = { en: [], id: [] };\nconst queries = $('Siapkan Query Google News').all();\n$input.all().forEach((item, idx) => {\n  const lang = (queries[idx] && queries[idx].json.lang) || 'en';\n  const xml = String(item.json.data || '');\n  const items = xml.match(/<item>[\\s\\S]*?<\\/item>/g) || [];\n  for (const it of items) {\n    const rawTitle = stripHtml(tag(it, 'title'));\n    const publisher = stripHtml(tag(it, 'source'));\n    const title = publisher && rawTitle.endsWith(' - ' + publisher) ? rawTitle.slice(0, -(publisher.length + 3)).trim() : rawTitle;\n    const key = title.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();\n    if (!title || seen.has(key)) continue;\n    seen.add(key);\n    if (EXCLUDE.test(title) || !(MEM.test(title) || MEM_PHRASE.test(title))) continue;\n    const d = new Date(tag(it, 'pubDate'));\n    if (isNaN(d)) continue;\n    const tanggal = d.toISOString().slice(0, 10);\n    if (tanggal < minDate) continue;\n    byLang[lang].push({\n      id_post: 'gn_' + hash(tag(it, 'guid') || title),\n      tanggal,\n      kategori: 'Berita',\n      source: 'Google News',\n      judul_berita: title,\n      isi_komentar: publisher ? title + ' (' + publisher + ')' : title,\n      engagement: 0,\n    });\n  }\n});\n// sebar sampel merata sepanjang rentang waktu (biar tren bulanan di Power BI tidak numpuk di tanggal terbaru)\nconst pick = arr => {\n  arr.sort((a, b) => a.tanggal.localeCompare(b.tanggal));\n  if (arr.length <= perLang) return arr;\n  if (perLang <= 1) return arr.slice(-Math.max(perLang, 0)); // hindari bagi nol\n  const idx = new Set(Array.from({ length: perLang }, (_, i) => Math.round(i * (arr.length - 1) / (perLang - 1))));\n  return arr.filter((_, i) => idx.has(i));\n};\nreturn [...pick(byLang.en), ...pick(byLang.id)].map(r => ({ json: r }));\n"
       },
       "id": "c3f0c003-0000-4000-8000-000000000011",
       "name": "Normalisasi Google News",
@@ -296,7 +299,8 @@
       "position": [
         440,
         780
-      ]
+      ],
+      "onError": "continueRegularOutput"
     },
     {
       "parameters": {
@@ -314,7 +318,8 @@
       "position": [
         660,
         780
-      ]
+      ],
+      "onError": "continueRegularOutput"
     },
     {
       "parameters": {

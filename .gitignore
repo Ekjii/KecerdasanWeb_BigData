@@ -23,3 +23,6 @@ mac-app/
 
 # hasil crawl mentah dari app Sentimen Lab (bukan bagian tugas)
 database/sentimenlab_crawl/
+
+# data Reddit for Researchers: dilarang disebar (Responsible Builder Policy), jangan pernah di-commit
+database/reddit_rfr/

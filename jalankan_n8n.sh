@@ -13,6 +13,7 @@ export KRISIS_DATA_DIR="$PWD/database"            # dibaca node "Konfigurasi" ($
 export OLLAMA_URL="${OLLAMA_URL:-http://127.0.0.1:11434}"
 export N8N_RESTRICT_FILE_ACCESS_TO="$KRISIS_DATA_DIR"  # n8n hanya boleh baca/tulis file di database/
 export N8N_BLOCK_ENV_ACCESS_IN_NODE=false          # supaya workflow bisa membaca 2 variabel di atas
+export N8N_SECURE_COOKIE=false                  # UI dibuka lewat http://localhost (bukan HTTPS); tanpa ini Safari memblokir login editor
 export GENERIC_TIMEZONE="Asia/Jakarta"
 export N8N_DIAGNOSTICS_ENABLED=false            # matikan telemetry n8n
 export N8N_VERSION_NOTIFICATIONS_ENABLED=false
