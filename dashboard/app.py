@@ -16,11 +16,12 @@ KOMENTAR_CSV = DATA / "krisis_ram_komentar.csv"
 BERITA_CSV = DATA / "krisis_ram_berita.csv"
 
 SENTIMEN = ["Negatif", "Netral", "Positif"]
-# diverging: merah (negatif) – abu-abu (netral) – biru (positif)
-WARNA = {"Negatif": "#ec4647", "Netral": "#a8a8a8", "Positif": "#257de0"}
+# sama dengan app Sentimen Lab: hijau (positif), putih (netral), merah (negatif)
+WARNA = {"Negatif": "#FF3B30", "Netral": "#F2F2F7", "Positif": "#34C759"}
+GARIS_NETRAL = "#8E8E93"  # outline batang netral & warna garis tren netral, biar kelihatan di latar putih
 ASPEK = ["Harga", "Stok & Suplai", "Dampak AI/HBM", "Performa/Teknis"]
 
-st.set_page_config(page_title="Sentimen Krisis RAM", page_icon="📊", layout="wide")
+st.set_page_config(page_title="Sentimen Krisis RAM", page_icon=":material/bar_chart:", layout="wide")
 
 
 @st.cache_data
@@ -36,6 +37,7 @@ def bar_sentimen(df: pd.DataFrame, kolom: str, judul: str):
     fig = px.bar(hitung, x="Sentimen", y="Jumlah", color="Sentimen", text="Label",
                  color_discrete_map=WARNA, category_orders={"Sentimen": SENTIMEN}, title=judul)
     fig.update_traces(textposition="outside", cliponaxis=False, marker_line_width=0)
+    fig.update_traces(selector=dict(name="Netral"), marker_line_color=GARIS_NETRAL, marker_line_width=1)
     fig.update_layout(showlegend=False, yaxis_title=None, xaxis_title=None, margin=dict(t=50, b=10))
     return fig
 
@@ -46,6 +48,7 @@ def stacked(df: pd.DataFrame, kolom_grup: str, kolom_sentimen: str, judul: str, 
                  color_discrete_map=WARNA, title=judul,
                  category_orders={kolom_sentimen: SENTIMEN, kolom_grup: urutan or sorted(tab[kolom_grup].unique())})
     fig.update_traces(textposition="inside", insidetextanchor="middle", marker_line_color="white", marker_line_width=2)
+    fig.update_traces(selector=dict(name="Netral"), marker_line_color=GARIS_NETRAL, marker_line_width=1)
     fig.update_layout(yaxis_title=None, xaxis_title=None, legend_title=None, margin=dict(t=50, b=10),
                       legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1))
     return fig
@@ -57,6 +60,7 @@ def tren(df: pd.DataFrame, kolom_sentimen: str, judul: str):
     fig = px.line(bulan, x="Bulan", y="Jumlah", color=kolom_sentimen, markers=True, title=judul,
                   color_discrete_map=WARNA, category_orders={kolom_sentimen: SENTIMEN})
     fig.update_traces(line_width=2, marker_size=8)
+    fig.update_traces(selector=dict(name="Netral"), line_color=GARIS_NETRAL, marker_color=GARIS_NETRAL)
     fig.update_layout(yaxis_title=None, xaxis_title=None, legend_title=None, hovermode="x unified", margin=dict(t=50, b=10))
     return fig
 
@@ -68,7 +72,7 @@ if not KOMENTAR_CSV.exists() or not BERITA_CSV.exists():
 komentar = muat(KOMENTAR_CSV)
 berita = muat(BERITA_CSV)
 
-st.title("📊 Dashboard Sentimen Krisis RAM & Memory")
+st.title("Dashboard Sentimen Krisis RAM & Memory")
 st.caption(
     "Sumber: komentar YouTube (YouTube Data API v3), Hacker News (HN Search API by Algolia), Google News RSS · "
     "Klasifikasi: Ollama `qwen2.5:14b` (lokal) · "
@@ -97,7 +101,7 @@ else:
 k = komentar[komentar["source"].isin(pilih_source) & komentar["aspek_utama"].isin(pilih_aspek)
              & komentar["tanggal"].between(awal, akhir)]
 
-tab_komentar, tab_berita = st.tabs(["💬 Komentar asli (utama)", "📰 Berita (acuan)"])
+tab_komentar, tab_berita = st.tabs(["Komentar asli (utama)", "Berita (acuan)"])
 
 # ---------------- Komentar ----------------
 with tab_komentar:

@@ -7,3 +7,7 @@ toolbarMode = "viewer"     # sembunyikan tombol Deploy (cloud)
 
 [server]
 headless = true
+
+[theme]
+base = "light"
+primaryColor = "#007AFF"   # biru aksen macOS; merah/hijau khusus buat sentimen
