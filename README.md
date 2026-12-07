@@ -150,5 +150,5 @@ lewat `host.docker.internal:11434`.
 ## Catatan metode
 - Item yang dinilai LLM **tidak relevan** (`relevan: false`) dibuang.
 - Jawaban model yang tidak bisa dibaca (bukan JSON, sentimen/aspek di luar pilihan) dihitung **gagal** dan tidak ditulis ke CSV.
-- Node HTTP Request Ollama mengirim 4 permintaan sekaligus (sesuai `OLLAMA_NUM_PARALLEL=4`), timeout 5 menit, dicoba ulang sekali kalau gagal.
+- Node HTTP Request Ollama mengirim 4 permintaan sekaligus (sesuai `OLLAMA_NUM_PARALLEL=4`), timeout 10 menit per permintaan, dicoba ulang sekali kalau gagal.
 - Kalau `qwen2.5:14b-krisis-ram` atau `qwen2.5:3b` belum terpasang di Ollama, workflow otomatis memakai `qwen2.5:14b`.
