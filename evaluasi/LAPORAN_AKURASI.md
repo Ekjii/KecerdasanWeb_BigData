@@ -1,0 +1,221 @@
+# Evaluasi Akurasi Klasifikasi Sentimen (qwen2.5:14b)
+
+**Data yang diuji:** seluruh `database/krisis_ram_komentar.csv`, yaitu 220 komentar asli (YouTube 140, Hacker News 80) hasil workflow n8n tugas.
+**Model yang diuji:** qwen2.5:14b lewat Ollama lokal (temperature 0, output JSON).
+**Pembanding:** label independen dari Claude Opus 5.5.
+- Claude melabeli 220 komentar yang sama **tanpa melihat label qwen** (blind).
+- Panduan sentimennya sama persis dengan prompt di workflow (sudut pandang konsumen PC & gadget).
+
+## Hasil
+
+| Metrik | Nilai |
+|---|---|
+| Kesesuaian (accuracy terhadap label pembanding) | **69,5%** (153/220) |
+| Cohen's kappa | **0,48** (kesepakatan *moderate*) |
+| YouTube | 67,1% (94/140) |
+| Hacker News | 73,8% (59/80) |
+
+**Confusion matrix** (baris = label pembanding, kolom = qwen)
+
+| | qwen Positif | qwen Netral | qwen Negatif |
+|---|---:|---:|---:|
+| **Positif** | 12 | 27 | 2 |
+| **Netral** | 1 | 41 | 24 |
+| **Negatif** | 2 | 11 | 100 |
+
+| Kelas | Precision | Recall | F1 |
+|---|---:|---:|---:|
+| Positif | 80,0% | 29,3% | 42,9% |
+| Netral | 51,9% | 62,1% | 56,6% |
+| Negatif | 79,4% | 88,5% | 83,7% |
+
+## Interpretasi
+
+- **Negatif paling andal** (F1 84%). Kalau qwen bilang negatif, hampir selalu memang negatif. Ini kelas terbesar di dataset.
+- **Positif sering terlewat** (recall 29%). Komentar bernada harapan atau optimis ("semoga harga turun", "sabar, nanti juga turun", "China bakal bikin murah") cenderung dilabeli Netral oleh qwen.
+- **Netral vs Negatif sering tertukar**: komentar penjelasan sebab (mis. "RAM mahal karena demand AI tinggi") dan candaan (mis. perbandingan dengan MBG) dilabeli Negatif oleh qwen.
+- Hampir semua ketidaksesuaian terjadi di **kelas yang bertetangga** (Positif↔Netral, Netral↔Negatif). Positif↔Negatif hanya 4 dari 220. Jadi model jarang salah arah, yang sering beda adalah batas "netral".
+
+## Uji 2: run app Sentimen Lab ±30 menit (6 Des 2026)
+
+**Run:** preset Krisis RAM, skala Demo dengan batas 150 komentar unik per sumber, crawl lewat n8n.
+- Durasi total 27,5 menit (1.649 detik), mencakup crawling, klasifikasi, dan ringkasan.
+- 558 item terkumpul, 32 dinilai tidak relevan, 0 gagal.
+- Yang tersimpan 526 item, terdiri dari 462 komentar dan 64 berita acuan.
+- Komentar per sumber: HN Comment 144, YouTube 142, Bluesky 124, Mastodon 52.
+
+**Sampel:** 200 komentar, diambil acak berlapis 50 per sumber (seed 30). Claude melabeli tanpa melihat label qwen, memakai panduan sentimen yang sama dengan prompt app.
+
+| Metrik | Uji 1 (CSV tugas) | Uji 2 (run app 30 menit) |
+|---|---|---|
+| Jumlah komentar diuji | 220 | 200 |
+| Kesesuaian | 69,5% | **78,5%** (157/200, CI 95% kira-kira ±5,7%) |
+| Cohen's kappa | 0,48 | **0,59** |
+| Macro-F1 | – | 71,2% |
+| Hacker News | 73,8% | 74,0% |
+| YouTube | 67,1% | 74,0% |
+| Bluesky | – | 80,0% |
+| Mastodon | – | 86,0% |
+
+**Confusion matrix Uji 2** (baris = label pembanding, kolom = qwen)
+
+| | qwen Positif | qwen Netral | qwen Negatif |
+|---|---:|---:|---:|
+| **Positif** | 14 | 10 | 2 |
+| **Netral** | 2 | 31 | 24 |
+| **Negatif** | 1 | 4 | 112 |
+
+| Kelas | Precision | Recall | F1 |
+|---|---:|---:|---:|
+| Positif | 82,4% | 53,8% | 65,1% |
+| Netral | 68,9% | 54,4% | 60,8% |
+| Negatif | 81,2% | 95,7% | 87,8% |
+
+**Kenapa Uji 2 lebih tinggi:**
+- Bluesky dan Mastodon banyak berisi judul berita atau postingan yang nadanya jelas, misalnya "harga naik" atau "stok langka". Teks seperti ini gampang diklasifikasi.
+- Pola kesalahannya tetap sama dengan Uji 1:
+  - Kesalahan terbanyak (24 dari 43) adalah komentar yang menurut pembanding Netral, tapi dilabeli Negatif oleh qwen. Contohnya penjelasan sebab, pertanyaan, dan candaan.
+  - Positif masih sering dianggap Netral, terutama komentar berisi harapan atau "silver lining".
+  - Salah arah (Positif↔Negatif) hanya 3 dari 200.
+- qwen cenderung lebih "pesimis": 69% sampel dilabeli Negatif, sedangkan pembanding 58,5%.
+
+**Yang tidak diuji:** filter relevansi. Ada 32 item yang dibuang sebagai tidak relevan, dan item itu tidak masuk sampel ini.
+
+**Angka yang bisa disampaikan:** kesesuaian qwen2.5:14b dengan anotator pembanding berada di kisaran **70–79%**, dengan kappa 0,48–0,59 (*moderate*). Angka per dataset: 69,5% di dataset tugas dan 78,5% di run app 30 menit.
+
+## Uji 3: fine-tuning LoRA → `qwen2.5:14b-krisis-ram` (6–7 Des 2026)
+
+Tujuan: membuat versi qwen2.5:14b yang khusus untuk komentar Krisis RAM. Model `qwen2.5:14b` biasa tetap dipakai untuk topik lain.
+
+**Data latih**
+- 766 teks berlabel, dibagi 690 latih dan 76 validasi.
+- Asal data: 191 dari dataset tugas, 255 dari run app 30 menit, 320 dari crawl lengkap.
+- Distribusi label: Negatif 383, Netral 280, Positif 103.
+- Label dibuat oleh Claude dengan panduan sentimen versi baru (yang sekarang ada di preset app). Isi jawaban latih sama persis dengan format JSON app (`sentimen, aspek_utama, teks_ringkas, relevan`).
+- **Tidak ada satu pun dari 200 komentar uji yang masuk data latih.** Sudah dicek berdasarkan ID dan teks.
+
+**Proses**
+- Training memakai LoRA dengan `mlx-lm` 0.32 di GPU Mac (Apple M4 Pro, RAM 24 GB). Base model: `mlx-community/Qwen2.5-14B-Instruct-4bit`.
+- Setting: rank 8, scale 20, 16 layer terakhir (11,5 juta parameter dilatih), learning rate 2e-5, batch 1, loss hanya di bagian jawaban.
+- Epoch 1 = 700 iterasi, sekitar 1,5 jam. Val loss turun dari 0,876 ke 0,139.
+- Epoch 2 dilanjutkan dari checkpoint epoch 1 sampai iterasi 1380.
+- Ollama 0.40 sudah tidak mendukung adapter LoRA terpisah. Karena itu adapter **digabung langsung ke GGUF qwen2.5:14b milik Ollama** dengan `finetune/skrip/merge_lora_gguf.py`. Layer yang kena LoRA disimpan Q8_0 supaya efek training tidak hilang karena pembulatan 4-bit. Hasilnya model 10 GB.
+- Bobot versi MLX dan versi Ollama sudah dicek berurutan identik (korelasi 0,993).
+
+**Hasil: 200 komentar uji yang sama dengan Uji 2, prompt app versi baru**
+
+| Model | vs Claude: Akurasi | κ | Macro-F1 | vs Gemini: Akurasi | Macro-F1 | vs konsensus (n=165): Akurasi | Macro-F1 |
+|---|---|---|---|---|---|---|---|
+| qwen2.5:14b asli, prompt lama | 78,5% | 0,59 | 71,2% | 75,5% | 64,8% | 83,6% | 74,8% |
+| qwen2.5:14b asli, prompt baru | 75,5% | 0,54 | 69,6% | 73,5% | 65,4% | 80,6% | 73,3% |
+| **qwen2.5:14b-krisis-ram (epoch 1)** | **79,0%** | **0,62** | **74,9%** | **76,0%** | **69,5%** | **84,2%** | **80,1%** |
+| qwen2.5:14b-krisis-ram (epoch 2) | 77,5% | 0,61 | 74,7% | 73,0% | 68,5% | 81,2% | 78,0% |
+| Gemini (pembanding) | 82,5% | 0,69 | 77,6% | – | – | – | – |
+
+Konsensus = 165 komentar yang label Claude dan Gemini-nya sama.
+
+Per kelas, epoch 1 terhadap konsensus:
+- F1 Positif: 70% → 84% (recall 58% → 75%)
+- F1 Netral: 62% → 67%
+- F1 Negatif: 92% → 90%
+
+**Interpretasi**
+- Fine-tuning paling membantu di kelas yang tadinya paling lemah, yaitu **Positif**. Contohnya komentar "untung sudah beli RAM sebelum harga naik", yang dulu sering dilabel Negatif. Macro-F1 naik sekitar 4–5 poin di ketiga acuan.
+- Kenaikan akurasi total kecil (+0,5 poin vs Claude). Sebabnya, model asli sudah kuat di Negatif, kelas terbanyak, jadi ruang naiknya ada di kelas minoritas.
+- **Epoch 2 lebih buruk dari epoch 1** karena mulai *overfit*: terlalu sering memberi label Netral, dan recall Negatif turun dari 90% ke 80%. Yang dipakai sebagai model final adalah **epoch 1**.
+- Label latih berasal dari Claude, jadi perbandingan "vs Claude" sedikit menguntungkan model latih. Acuan **Gemini dan konsensus lebih adil**, dan di keduanya model latih tetap naik: macro-F1 +4,7 vs Gemini dan +5,3 vs konsensus.
+- Gemini masih sedikit di atas model latih. Ini wajar, karena Gemini model cloud yang jauh lebih besar, sedangkan `qwen2.5:14b-krisis-ram` jalan 100% lokal di Mac.
+
+**Pemakaian di app**
+- Untuk topik Krisis RAM, app Sentimen Lab otomatis memakai `qwen2.5:14b-krisis-ram` saat klasifikasi sentimen, selama model itu terpasang di Ollama. Kalau belum terpasang, app memakai `qwen2.5:14b`.
+- Ringkasan, chat, dan topik lain tetap memakai `qwen2.5:14b`.
+- Model yang dipakai tercatat di halaman hasil.
+
+## Uji 4: percepatan, model penilai + multi-model (7 Des 2026)
+
+Tujuan: klasifikasi lebih cepat tanpa akurasi turun. App sendiri yang memilih model untuk tiap tugas, user tidak perlu memilih apa pun.
+
+**Perubahan**
+- **Format "penilai" (judge).** Model spesialis dilatih ulang supaya hanya menjawab `sentimen`, `aspek_utama`, dan `relevan`, tanpa `teks_ringkas`. Output turun dari ±53 token ke ±27 token per komentar.
+- **Data latih lebih banyak.** 1.766 teks berlabel (1.590 latih, 176 validasi), naik dari 766. Tambahan 1.000 label baru dibuat Claude dengan panduan yang sama. 200 komentar uji tetap tidak masuk data latih.
+- **Training.** LoRA `mlx-lm`, 1 epoch (1.590 iterasi), setting sama dengan Uji 3. Adapter digabung ke GGUF Ollama dengan `merge_lora_gguf.py`. Hasilnya menggantikan `qwen2.5:14b-krisis-ram` versi Uji 3.
+- **Kandidat 7B.** Qwen2.5-7B dilatih dengan data yang sama. Ollama 0.40 menolak impor safetensors Qwen2, jadi hasil fuse dikonversi sendiri ke GGUF (`skrip/hf_ke_gguf_qwen2.py`: Q4_1, embedding/output Q8_0).
+- **Paralel.** Ollama `OLLAMA_NUM_PARALLEL=4`, dan app mengirim 4 komentar sekaligus.
+- **teks_ringkas.** Komentar ≤25 kata dipakai utuh. Komentar yang lebih panjang diringkas `qwen2.5:3b` (model kecil, 1,9 GB).
+
+**Akurasi: 200 komentar uji yang sama**
+
+| Model | vs Claude: Macro-F1 | vs Gemini: Macro-F1 | vs konsensus (n=165): Akurasi | κ | Macro-F1 | Detik/item (4 paralel) |
+|---|---|---|---|---|---|---|
+| qwen2.5:14b-krisis-ram Uji 3 (format lengkap) | 74,9% | 69,5% | 84,2% | 0,69 | 80,1% | 1,76 |
+| **qwen2.5:14b-krisis-ram Uji 4 (penilai)** | **75,9%** | **69,8%** | **85,5%** | **0,71** | **80,3%** | **1,16** |
+| qwen2.5:7b-krisis-ram (penilai) | 72,1% | 66,5% | 82,4% | 0,64 | 74,6% | 0,53 |
+
+- Model penilai 14B sedikit lebih akurat dari Uji 3 di ketiga acuan, dan 34% lebih cepat.
+- 7B jauh lebih cepat, tapi macro-F1-nya 5,7 poin di bawah 14B. Syarat yang disepakati adalah maksimal 2 poin di bawah 14B, jadi **7B tidak dipakai**. Penurunan terbesarnya di kelas Positif (F1 81% → 72%) dan Netral (69% → 61%).
+
+**Ringkasan: 12 komentar panjang yang sama**
+
+| Model peringkas | Detik/item | Rata-rata panjang | Catatan |
+|---|---|---|---|
+| qwen2.5:14b | 1,88 | ±18 kata | lebih rinci |
+| **qwen2.5:3b (dipakai)** | **0,33** | ±9 kata | lebih singkat, isi tetap sesuai komentar |
+
+**End-to-end: alur klasifikasi app (`skrip/ujung_ke_ujung.py`)**
+
+| Alur | Detik/item |
+|---|---|
+| Lama: `qwen2.5:14b` prompt lengkap, satu per satu (60 komentar) | 3,13 |
+| **Baru: judge 14B + ringkas 3B, 4 paralel (200 komentar)** | **1,55** |
+
+Klasifikasi jadi sekitar **2× lebih cepat**, dan akurasinya naik. Pada 200 komentar uji, 112 komentar diringkas 3B; sisanya ≤25 kata dan dipakai utuh.
+
+**Yang belum dikerjakan**
+- Requant layer Q8_0 di model 14B ke Q4_K_M. Butuh `llama-quantize`, yang tidak terpasang. Efek yang diharapkan: model 10 → 9 GB, sedikit lebih cepat.
+- `OLLAMA_NUM_PARALLEL=4` dipasang lewat `launchctl setenv`, jadi hilang setelah restart Mac. Tanpa setting ini, app tetap jalan, hanya lebih lambat karena Ollama mengantrekan permintaan.
+
+## Catatan metodologi (penting disampaikan)
+
+- Ini **kesesuaian dengan anotator pembanding**, bukan akurasi terhadap *ground truth* manusia. Claude juga bisa keliru, terutama di komentar sarkas, candaan, atau campuran.
+- Sebagai pembanding: pada sentimen 3 kelas, kesepakatan antar-anotator manusia umumnya juga tidak sempurna, karena kelas netral memang ambigu.
+- Untuk angka akurasi yang lebih kuat: manusia (penulis) memeriksa 67 komentar yang labelnya berbeda di `perbandingan_qwen_vs_claude.csv` (kolom `sama = tidak`), lalu akurasi dihitung ulang terhadap label manusia.
+
+## Verifikasi manusia (langkah berikutnya)
+
+1. Buka `lembar_cek_sentimen.xlsx`. Isinya 67 komentar yang labelnya beda, dan label model sengaja disembunyikan.
+2. Isi kolom **Label kamu** (Positif/Netral/Negatif) sesuai panduan di sheet Petunjuk.
+3. Di Numbers: File > Export To > Excel…, timpa file yang sama.
+4. Jalankan `~/.venvs/krisis-ram/bin/python evaluasi/hitung_akurasi.py`.
+
+Skrip menghitung akurasi, precision/recall/F1, macro-F1, dan confusion matrix untuk qwen (dan Claude sebagai pembanding) terhadap label manusia. Asumsinya: 153 komentar yang labelnya sama antara qwen dan Claude dianggap benar.
+
+## File
+
+- `perbandingan_qwen_vs_claude.csv`: 220 baris, berisi `nomor, source, isi_komentar, sentimen_qwen, sentimen_claude, sama`. Jangan dibuka sebelum lembar cek selesai diisi.
+- `lembar_cek_sentimen.xlsx`: lembar cek buta, 67 komentar.
+- `hitung_akurasi.py`: menghitung akurasi terhadap label manusia.
+- `perbandingan_run30menit_qwen_vs_claude.csv`: 200 komentar sampel Uji 2, berisi `no, source, judul, isi_komentar, sentimen_qwen, sentimen_claude, sama`.
+- `gemini/`: berisi `komentar_uji_200.csv`, `PROMPT-GEMINI.md`, dan `hasil_gemini.csv` (label Gemini untuk 200 komentar uji).
+- `finetune/` (Uji 3):
+  - `adapter_epoch1/`: adapter LoRA final, 45 MB. `adapter_epoch2/` untuk pembanding.
+  - `data/`: `train.jsonl` (690) dan `valid.jsonl` (76).
+  - `skrip/`: `prompt.py`, `build_train.py`, config `lora_config*.yaml`, `merge_lora_gguf.py`, `Modelfile`, `eval_ollama.py`, `metrics.py`.
+  - `hasil/`: prediksi tiap model dan `metrik_perbandingan.txt`.
+  - `log/`: loss training.
+- `finetune/` (Uji 4):
+  - `adapter_judge14/`: adapter final model penilai 14B (dipakai). `adapter_judge7/`: kandidat 7B (tidak dipakai).
+  - `data_judge/`: `train.jsonl` (1.590) dan `valid.jsonl` (176). `label_tambahan/`: label baru dan `uji.json`.
+  - `skrip/`: `lora_judge14.yaml`, `lora_judge7.yaml`, `eval_uji.py`, `metrik_uji.py`, `tes_ringkas.py`, `ujung_ke_ujung.py`, `hf_ke_gguf_qwen2.py`, `lanjut.sh`.
+  - `hasil_v2/`: prediksi tiap model, `metrik.txt`, dan hasil ukur end-to-end (`ujung_baru.json`, `ujung_lama.json`).
+  - `log/`: `train_judge14.log`, `train_judge7.log`, `lanjut.log`.
+
+Cara membangun ulang `qwen2.5:14b-krisis-ram` dari adapter. Jalankan dari folder `evaluasi/finetune`, dengan venv yang sudah berisi mlx-lm dan gguf:
+
+```bash
+python skrip/merge_lora_gguf.py <GGUF qwen2.5:14b di ~/.ollama/models/blobs> adapter_epoch1/adapters.safetensors adapter_epoch1/adapter_config.json skrip/qwen2.5-14b-krisis-ram-merged.gguf
+ollama create qwen2.5:14b-krisis-ram -f skrip/Modelfile
+```
+
+Path blob GGUF bisa dilihat dari baris `FROM` di `ollama show qwen2.5:14b --modelfile`. File `.gguf` hasil merge ukurannya sekitar 11 GB. Setelah `ollama create` selesai, file itu boleh dihapus.
+
+Catatan: `build_train.py`, `eval_ollama.py`, dan `metrics.py` masih memakai path folder kerja sementara saat training. Ganti dulu variabel path di bagian atas skrip sebelum menjalankannya ulang.

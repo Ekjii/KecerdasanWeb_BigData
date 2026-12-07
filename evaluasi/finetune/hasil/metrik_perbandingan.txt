@@ -1,0 +1,20 @@
+
+== Acuan: Claude (n=200)
+qwen asli (prompt lama)    n=200 acc= 78.5% kappa=0.59 macroF1= 71.2% | Pos P82/R54/F65 Net P69/R54/F61 Neg P81/R96/F88
+qwen asli (prompt baru)    n=200 acc= 75.5% kappa=0.54 macroF1= 69.6% | Pos P82/R54/F65 Net P60/R58/F59 Neg P81/R89/F85
+qwen latih epoch 1         n=200 acc= 79.0% kappa=0.62 macroF1= 74.9% | Pos P76/R73/F75 Net P68/R60/F64 Neg P84/R90/F87
+qwen latih epoch 2         n=200 acc= 77.5% kappa=0.61 macroF1= 74.7% | Pos P69/R77/F73 Net P62/R72/F67 Neg P90/R80/F85
+Gemini                     n=200 acc= 82.5% kappa=0.69 macroF1= 77.6% | Pos P65/R92/F76 Net P78/R56/F65 Neg P89/R93/F91
+
+== Acuan: Gemini (n=200)
+qwen asli (prompt lama)    n=200 acc= 75.5% kappa=0.53 macroF1= 64.8% | Pos P88/R41/F56 Net P49/R54/F51 Neg P83/R93/F88
+qwen asli (prompt baru)    n=200 acc= 73.5% kappa=0.51 macroF1= 65.4% | Pos P94/R43/F59 Net P45/R61/F52 Neg P83/R87/F85
+qwen latih epoch 1         n=200 acc= 76.0% kappa=0.56 macroF1= 69.5% | Pos P84/R57/F68 Net P50/R61/F55 Neg P85/R87/F86
+qwen latih epoch 2         n=200 acc= 73.0% kappa=0.54 macroF1= 68.5% | Pos P76/R59/F67 Net P45/R73/F56 Neg P90/R77/F83
+Claude                     n=200 acc= 82.5% kappa=0.69 macroF1= 77.6% | Pos P92/R65/F76 Net P56/R78/F65 Neg P93/R89/F91
+
+== Acuan: Mayoritas (Claude+Gemini sepakat) (n=165)
+qwen asli (prompt lama)    n=165 acc= 83.6% kappa=0.66 macroF1= 74.8% | Pos P88/R58/F70 Net P62/R62/F62 Neg P89/R95/F92
+qwen asli (prompt baru)    n=165 acc= 80.6% kappa=0.61 macroF1= 73.3% | Pos P93/R58/F72 Net P54/R66/F59 Neg P88/R90/F89
+qwen latih epoch 1         n=165 acc= 84.2% kappa=0.69 macroF1= 80.1% | Pos P95/R75/F84 Net P62/R72/F67 Neg P90/R90/F90
+qwen latih epoch 2         n=165 acc= 81.2% kappa=0.65 macroF1= 78.0% | Pos P86/R75/F80 Net P55/R84/F67 Neg P94/R82/F87

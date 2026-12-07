@@ -1,0 +1,1209 @@
+{
+ "model": "qwen2.5:14b-krisis-ram",
+ "mode": "full",
+ "detik_total": 352.1288766860962,
+ "detik_per_item": 1.760644383430481,
+ "rata_token_output": 52.63,
+ "pred": {
+  "uji-1": {
+   "sentimen": "Positif",
+   "aspek_utama": "Stok & Suplai",
+   "teks_ringkas": "Komentator optimis stok RAM akan meningkat dalam setahun karena pembangunan data center dan ekspansi produksi di China.",
+   "relevan": true
+  },
+  "uji-2": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Komentator khawatir harga hardware naik karena kelangkaan RAM.",
+   "relevan": true
+  },
+  "uji-3": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Harga RAM DDR5 sangat mahal, membuat pembeli enggan membeli.",
+   "relevan": true
+  },
+  "uji-4": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Kenaikan harga DRAM akan mempengaruhi inflasi dan biaya komputasi bisnis",
+   "relevan": true
+  },
+  "uji-5": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Komentator marah karena harga RAM naik tinggi karena kelangkaan.",
+   "relevan": true
+  },
+  "uji-6": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Harga RAM DDR5 sangat mahal, membuat pembeli beralih ke DDR4 yang juga mahal.",
+   "relevan": true
+  },
+  "uji-7": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Stok & Suplai",
+   "teks_ringkas": "Komentator mengkritik kartel RAM yang menaikkan harga tanpa meningkatkan produksi.",
+   "relevan": true
+  },
+  "uji-8": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Stok & Suplai",
+   "teks_ringkas": "Komentator marah jika kartel harga terbukti bersalah.",
+   "relevan": true
+  },
+  "uji-9": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Dampak AI/HBM",
+   "teks_ringkas": "Komentator marah karena AI mempengaruhi pasokan DRAM.",
+   "relevan": true
+  },
+  "uji-10": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Harga RAM tidak akan kembali normal dan produsen akan menaikkan harga produk.",
+   "relevan": true
+  },
+  "uji-11": {
+   "sentimen": "Netral",
+   "aspek_utama": "Stok & Suplai",
+   "teks_ringkas": "Komentar tentang potensi penarikan stok oleh produsen RAM",
+   "relevan": true
+  },
+  "uji-12": {
+   "sentimen": "Netral",
+   "aspek_utama": "Stok & Suplai",
+   "teks_ringkas": "Keterbatasan pasokan mungkin karena keraguan produsen tentang permintaan jangka panjang.",
+   "relevan": true
+  },
+  "uji-13": {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Harapan harga tinggi membuat pengiriman aplikasi Electron menjadi mahal.",
+   "relevan": true
+  },
+  "uji-14": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Harga SSD dan rotary drive naik drastis dalam 2 tahun.",
+   "relevan": true
+  },
+  "uji-15": {
+   "sentimen": "Positif",
+   "aspek_utama": "Dampak AI/HBM",
+   "teks_ringkas": "Komentator optimis penelitian akan membawa paradigma baru dalam memori.",
+   "relevan": true
+  },
+  "uji-16": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Kenaikan harga DRAM akan membebani konsumen tanpa kompetisi China.",
+   "relevan": true
+  },
+  "uji-17": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Stok & Suplai",
+   "teks_ringkas": "Komentator menuding kartel RAM tidak bertanggung jawab.",
+   "relevan": true
+  },
+  "uji-18": {
+   "sentimen": "Positif",
+   "aspek_utama": "Stok & Suplai",
+   "teks_ringkas": "Cara untuk menyelesaikan masalah ini adalah dengan China.",
+   "relevan": true
+  },
+  "uji-19": {
+   "sentimen": "Netral",
+   "aspek_utama": "Stok & Suplai",
+   "teks_ringkas": "Komentar membahas strategi Apple terkait pasokan RAM untuk produk masa depan.",
+   "relevan": true
+  },
+  "uji-20": {
+   "sentimen": "Positif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Krisis RAM akan berlalu, harga akan turun dalam beberapa bulan.",
+   "relevan": true
+  },
+  "uji-21": {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Komentator mengomentari kenaikan harga DRAM sebagai fenomena sementara.",
+   "relevan": true
+  },
+  "uji-22": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Harga RAM naik drastis karena kelangkaan, mempengaruhi harga produk lain seperti Apple TV.",
+   "relevan": true
+  },
+  "uji-23": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Komentator mengeluhkan kenaikan harga RAM yang signifikan.",
+   "relevan": true
+  },
+  "uji-24": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Komentator khawatir harga elektronik akan tetap tinggi meski harga RAM turun.",
+   "relevan": true
+  },
+  "uji-25": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Komentator mengkritik naiknya harga memory karena kartel harga.",
+   "relevan": true
+  },
+  "uji-26": {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Kenaikan harga memori mendorong pengembang perangkat lunak untuk mempertimbangkan penggunaan memori.",
+   "relevan": true
+  },
+  "uji-27": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Harap harga RAM turun segera karena desktopnya sudah tua.",
+   "relevan": true
+  },
+  "uji-28": {
+   "sentimen": "Netral",
+   "aspek_utama": "Dampak AI/HBM",
+   "teks_ringkas": "Komentator meragukan tuduhan kartel dan menyoroti pembelian besar-besaran oleh perusahaan AI.",
+   "relevan": true
+  },
+  "uji-29": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Harga RAM DDR5 sangat mahal karena kelangkaan.",
+   "relevan": true
+  },
+  "uji-30": {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Komentar tentang pasar sekunder dan efisiensi perangkat lunak.",
+   "relevan": true
+  },
+  "uji-31": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Komentator mencurigai adanya praktik merugikan konsumen dalam peningkatan harga RAM.",
+   "relevan": true
+  },
+  "uji-32": {
+   "sentimen": "Netral",
+   "aspek_utama": "Stok & Suplai",
+   "teks_ringkas": "Komentator penasaran dengan hasil sidang kasus kartel harga DRAM.",
+   "relevan": true
+  },
+  "uji-33": {
+   "sentimen": "Positif",
+   "aspek_utama": "Dampak AI/HBM",
+   "teks_ringkas": "Komentator meragukan keberlanjutan permintaan AI yang tinggi.",
+   "relevan": true
+  },
+  "uji-34": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Stok & Suplai",
+   "teks_ringkas": "Komentator khawatir perang dengan Iran bisa memperburuk kelangkaan RAM.",
+   "relevan": true
+  },
+  "uji-35": {
+   "sentimen": "Positif",
+   "aspek_utama": "Stok & Suplai",
+   "teks_ringkas": "Produksi DDR4 oleh produsen Tiongkok meningkat",
+   "relevan": true
+  },
+  "uji-36": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Stok & Suplai",
+   "teks_ringkas": "Komentator mencurigai kelangkaan RAM dan kenaikan harga.",
+   "relevan": true
+  },
+  "uji-37": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Stok & Suplai",
+   "teks_ringkas": "Stok Mac Studio dan Mac Mini sangat terbatas, estimasi pengiriman April/Mei.",
+   "relevan": true
+  },
+  "uji-38": {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Harga RAM akan turun saat pasokan mengejar permintaan.",
+   "relevan": true
+  },
+  "uji-39": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Komentator khawatir harga RAM naik membuat umum terkena dampak.",
+   "relevan": true
+  },
+  "uji-40": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Komentar mengkritik kenaikan harga RAM yang drastis.",
+   "relevan": true
+  },
+  "uji-41": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Stok & Suplai",
+   "teks_ringkas": "Komentator curiga perusahaan memprioritaskan produksi RAM untuk AI, mengabaikan pasar konsumen.",
+   "relevan": true
+  },
+  "uji-42": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Harga RAM naik drastis karena kelangkaan stok.",
+   "relevan": true
+  },
+  "uji-43": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Komentator marah karena kenaikan harga DRAM yang diduga sengaja dilakukan.",
+   "relevan": true
+  },
+  "uji-44": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Dampak AI/HBM",
+   "teks_ringkas": "Krisis memori disebabkan oleh serapan AI",
+   "relevan": true
+  },
+  "uji-45": {
+   "sentimen": "Positif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Harga DDR5 akan turun dalam 24 bulan karena penambahan kapasitas wafer.",
+   "relevan": true
+  },
+  "uji-46": {
+   "sentimen": "Netral",
+   "aspek_utama": "Stok & Suplai",
+   "teks_ringkas": "Komentator mengejek pendukung pasar bebas tentang kasus kartel harga DRAM.",
+   "relevan": true
+  },
+  "uji-47": {
+   "sentimen": "Positif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Komentator menyarankan pendirian perusahaan DRAM non-profit untuk menstabilkan harga.",
+   "relevan": true
+  },
+  "uji-48": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Harga RAM DDR5 naik drastis dalam waktu singkat.",
+   "relevan": true
+  },
+  "uji-49": {
+   "sentimen": "Positif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Harga RAM naik drastis, tetapi bisa menutup biaya hosting.",
+   "relevan": true
+  },
+  "uji-50": {
+   "sentimen": "Netral",
+   "aspek_utama": "Stok & Suplai",
+   "teks_ringkas": "Komentar mencurigai klaim tentang kekurangan wafer HBM dan dampaknya pada produksi RAM.",
+   "relevan": true
+  },
+  "uji-51": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Stok & Suplai",
+   "teks_ringkas": "Komentator menuding penimbunan RAM.",
+   "relevan": true
+  },
+  "uji-52": {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Pengadilan Indonesia dinilai lemah dalam menangani kasus kartel harga RAM.",
+   "relevan": true
+  },
+  "uji-53": {
+   "sentimen": "Positif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Komentator optimis akan ada momen mendapatkan RAM murah.",
+   "relevan": true
+  },
+  "uji-54": {
+   "sentimen": "Positif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Komentator menganggap orang yang sudah membeli PC sebelum kenaikan harga sebagai beruntung.",
+   "relevan": true
+  },
+  "uji-55": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Komentator marah karena harga RAM naik drastis.",
+   "relevan": true
+  },
+  "uji-56": {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Komentar mengaitkan kenaikan harga RAM dengan kenaikan harga telur saat liburan sekolah.",
+   "relevan": true
+  },
+  "uji-57": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Harga memory storage naik drastis dibanding 2 tahun lalu.",
+   "relevan": true
+  },
+  "uji-58": {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Komentator menanggapi kenaikan harga RAM sebagai hal yang wajar.",
+   "relevan": true
+  },
+  "uji-59": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Komentator khawatir harga RAM akan terus naik.",
+   "relevan": true
+  },
+  "uji-60": {
+   "sentimen": "Netral",
+   "aspek_utama": "Dampak AI/HBM",
+   "teks_ringkas": "Komentar membahas kemungkinan penurunan AI bubble dan penggunaan HBM di GPU.",
+   "relevan": true
+  },
+  "uji-61": {
+   "sentimen": "Positif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Semoga gugatan menang untuk menstabilkan harga RAM.",
+   "relevan": true
+  },
+  "uji-62": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Stok & Suplai",
+   "teks_ringkas": "Produksi RAM untuk AI meningkat tapi stok untuk pengguna biasa terbatas.",
+   "relevan": true
+  },
+  "uji-63": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Komentator mengkritik kartel harga RAM.",
+   "relevan": true
+  },
+  "uji-64": {
+   "sentimen": "Positif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Harapan harga RAM tidak terus naik di Indonesia.",
+   "relevan": true
+  },
+  "uji-65": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Komentator merasa tahun ini adalah terakhir untuk membeli hp dan laptop karena harga akan terus naik.",
+   "relevan": true
+  },
+  "uji-66": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Harga RAM mahal dan tidak akan turun",
+   "relevan": true
+  },
+  "uji-67": {
+   "sentimen": "Positif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Semoga gejolak harga RAM segera mereda.",
+   "relevan": true
+  },
+  "uji-68": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Komentator mengkritik kenaikan harga RAM yang drastis.",
+   "relevan": true
+  },
+  "uji-69": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Komentator mengekspresikan kekecewaan terkait krisis RAM.",
+   "relevan": true
+  },
+  "uji-70": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Dampak AI/HBM",
+   "teks_ringkas": "Komentator marah karena AI tidak sesuai ekspektasi.",
+   "relevan": true
+  },
+  "uji-71": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Komentator mengkritik serakahnya penjual.",
+   "relevan": true
+  },
+  "uji-72": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Kenaikan harga RAM membuat kemajuan stagnan",
+   "relevan": true
+  },
+  "uji-73": {
+   "sentimen": "Positif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Komentator merasa untung membeli perangkat sebelum harga naik.",
+   "relevan": true
+  },
+  "uji-74": {
+   "sentimen": "Positif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Komentator berharap harga RAM turun dengan pembukaan pabrik baru.",
+   "relevan": true
+  },
+  "uji-75": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Harga RAM DDR5 6400 48GB naik drastis dari 2,5 juta menjadi 13 juta.",
+   "relevan": true
+  },
+  "uji-76": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Harga RAM akan terus naik hingga 2030.",
+   "relevan": true
+  },
+  "uji-77": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Komentator kecewa karena harga RAM naik drastis, merusak rencana pembelian.",
+   "relevan": true
+  },
+  "uji-78": {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "HDD naik harga sebagai alternatif storage karena SSD mahal.",
+   "relevan": true
+  },
+  "uji-79": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Komentator mengekspresikan kekecewaan karena harga RAM sangat mahal.",
+   "relevan": true
+  },
+  "uji-80": {
+   "sentimen": "Positif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Komentator bersyukur telah melakukan upgrade PC sebelum krisis RAM.",
+   "relevan": true
+  },
+  "uji-81": {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Komentator mengekspresikan kekecewaan terhadap kelangkaan RAM murah.",
+   "relevan": true
+  },
+  "uji-82": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Komentator merasa tidak layak membeli RAM atau SSD saat ini karena harga tinggi dan khawatir bubble AI akan pecah.",
+   "relevan": true
+  },
+  "uji-83": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Komentator mengkritik naiknya harga RAM.",
+   "relevan": true
+  },
+  "uji-84": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Harga RAM naik terus, mempengaruhi harga HP.",
+   "relevan": true
+  },
+  "uji-85": {
+   "sentimen": "Positif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Hukum Amerika mencegah monopoli yang merugikan konsumen.",
+   "relevan": true
+  },
+  "uji-86": {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Komentar tentang kapitalisme.",
+   "relevan": false
+  },
+  "uji-87": {
+   "sentimen": "Positif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Komentator berharap China bisa membuat chip dan RAM sendiri untuk keuntungan konsumen.",
+   "relevan": true
+  },
+  "uji-88": {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Komentator bersyukur dan berdoa untuk harga RAM.",
+   "relevan": true
+  },
+  "uji-89": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Harga Google TV naik drastis dalam waktu singkat.",
+   "relevan": true
+  },
+  "uji-90": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Harga RAM DDR5 naik drastis dalam waktu singkat.",
+   "relevan": true
+  },
+  "uji-91": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Harga komponen termasuk RAM terus naik.",
+   "relevan": true
+  },
+  "uji-92": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Komentator merasa harga RAM terus naik.",
+   "relevan": true
+  },
+  "uji-93": {
+   "sentimen": "Netral",
+   "aspek_utama": "Stok & Suplai",
+   "teks_ringkas": "Komentator menyinggung gugatan terhadap produsen RAM.",
+   "relevan": true
+  },
+  "uji-94": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Komentator menuding produsen memonopoli teknologi dan menaikkan harga perlahan.",
+   "relevan": true
+  },
+  "uji-95": {
+   "sentimen": "Positif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Semoga kasus dugaan monopoli RAM menang.",
+   "relevan": true
+  },
+  "uji-96": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Harga RAM sangat mahal, disebut Rampokcalypse.",
+   "relevan": true
+  },
+  "uji-97": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Harga HP naik drastis karena kenaikan harga RAM.",
+   "relevan": true
+  },
+  "uji-98": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Komentator merasa kecewa karena harga RAM terus naik.",
+   "relevan": true
+  },
+  "uji-99": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Komentator menuding perusahaan chip memanfaatkan kenaikan harga RAM.",
+   "relevan": true
+  },
+  "uji-100": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Harga RAM sangat mahal dibandingkan sebelumnya.",
+   "relevan": true
+  },
+  "uji-101": {
+   "sentimen": "Netral",
+   "aspek_utama": "Stok & Suplai",
+   "teks_ringkas": "Krisis stok komponen seperti RAM disebabkan oleh permintaan AI",
+   "relevan": true
+  },
+  "uji-102": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Krisis RAM membuat harga hardware termasuk konsol naik drastis.",
+   "relevan": true
+  },
+  "uji-103": {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Komentator mengkritik kenaikan harga RAM.",
+   "relevan": true
+  },
+  "uji-104": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Samsung peringatkan potensi kenaikan harga imbas kelangkaan memori.",
+   "relevan": true
+  },
+  "uji-105": {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Biaya produksi Apple melonjak akibat harga memori.",
+   "relevan": true
+  },
+  "uji-106": {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Komentar mengenai harga RAM yang akan turun jika impeachment terjadi.",
+   "relevan": true
+  },
+  "uji-107": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Komentator mengkritik kenaikan harga RAM sebagai waktu yang malu-malu.",
+   "relevan": true
+  },
+  "uji-108": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Stok & Suplai",
+   "teks_ringkas": "Harap mempertahankan stok RAM selama krisis",
+   "relevan": true
+  },
+  "uji-109": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Pengguna menginginkan harga RAM turun",
+   "relevan": true
+  },
+  "uji-110": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Dampak AI/HBM",
+   "teks_ringkas": "Komentator menyalahkan industri AI karena menyebabkan kelangkaan RAM.",
+   "relevan": true
+  },
+  "uji-111": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Harga memori DDR4 diprediksi naik 50% dalam 3 bulan ke depan.",
+   "relevan": true
+  },
+  "uji-112": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Harga Nintendo Switch 2 berpotensi naik akibat kelangkaan memori.",
+   "relevan": true
+  },
+  "uji-113": {
+   "sentimen": "Positif",
+   "aspek_utama": "Stok & Suplai",
+   "teks_ringkas": "Produsen ponsel menggunakan chip memori bekas untuk mengatasi kelangkaan.",
+   "relevan": true
+  },
+  "uji-114": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Stok & Suplai",
+   "teks_ringkas": "Komentator mengkritik situasi stok RAM yang langka.",
+   "relevan": true
+  },
+  "uji-115": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Harga RAM semakin mahal, gamer serukan boikot.",
+   "relevan": true
+  },
+  "uji-116": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Komentator mengeluhkan kenaikan harga RAM yang signifikan.",
+   "relevan": true
+  },
+  "uji-117": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Harga RAM dan SSD meroket di seluruh dunia.",
+   "relevan": true
+  },
+  "uji-118": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "DJI Osmo Pocket terkena kenaikan harga karena kelangkaan memori.",
+   "relevan": true
+  },
+  "uji-119": {
+   "sentimen": "Netral",
+   "aspek_utama": "Stok & Suplai",
+   "teks_ringkas": "Elfos menghadapi kelangkaan RAM saat menghitung mundur Natal.",
+   "relevan": true
+  },
+  "uji-120": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Harga memori DDR4 dan DDR5 melonjak tajam.",
+   "relevan": true
+  },
+  "uji-121": {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Harga RAM melonjak tajam.",
+   "relevan": true
+  },
+  "uji-122": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Harga RAM dan SSD sangat mahal, mungkin karena serapan data center.",
+   "relevan": true
+  },
+  "uji-123": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Samsung dan SK Hynix didakwa karena kenaikan harga RAM.",
+   "relevan": true
+  },
+  "uji-124": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Harga RAM sangat mahal karena permintaan AI.",
+   "relevan": true
+  },
+  "uji-125": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Stok & Suplai",
+   "teks_ringkas": "Krisis RAM membuat orang membeli RAM lama seperti DDR3",
+   "relevan": true
+  },
+  "uji-126": {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "AMD naikkan harga memori GDDR6 untuk mitra AIB.",
+   "relevan": true
+  },
+  "uji-127": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Stok & Suplai",
+   "teks_ringkas": "Krisis RAM mengganggu komunitas Kirby karena kelangkaan game key cartridge",
+   "relevan": true
+  },
+  "uji-128": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "PS6 diklaim habiskan US$680 hanya untuk memori RAM dan storage.",
+   "relevan": true
+  },
+  "uji-129": {
+   "sentimen": "Positif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Krisis RAM meningkatkan nilai jual konsol lama",
+   "relevan": true
+  },
+  "uji-130": {
+   "sentimen": "Netral",
+   "aspek_utama": "Stok & Suplai",
+   "teks_ringkas": "Komentar membahas tentang kelangkaan RAM.",
+   "relevan": true
+  },
+  "uji-131": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Harga PS5 naik di Indonesia karena krisis RAM.",
+   "relevan": true
+  },
+  "uji-132": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Stok & Suplai",
+   "teks_ringkas": "Hynix peringatan kelangkaan memori akan parah pada 2027.",
+   "relevan": true
+  },
+  "uji-133": {
+   "sentimen": "Positif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "TrendForce memprediksi harga RAM akan stabil pada 2027 dan turun pada 2028.",
+   "relevan": true
+  },
+  "uji-134": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Dampak AI/HBM",
+   "teks_ringkas": "Komentator menyalahkan perusahaan AI atas kelangkaan RAM.",
+   "relevan": true
+  },
+  "uji-135": {
+   "sentimen": "Netral",
+   "aspek_utama": "Stok & Suplai",
+   "teks_ringkas": "Komentar tentang tuntutan hukum terkait kelangkaan DRAM",
+   "relevan": true
+  },
+  "uji-136": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Harga PSU dan cooler diprediksi naik setelah RAM dan storage.",
+   "relevan": true
+  },
+  "uji-137": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Stok & Suplai",
+   "teks_ringkas": "Krisis stok RAM menyebabkan harga naik dan kelangkaan produk.",
+   "relevan": true
+  },
+  "uji-138": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "CEO TEAMGROUP memperingatkan krisis RAM akan memburuk, membuat RAM mahal dan sulit didapat.",
+   "relevan": true
+  },
+  "uji-139": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Harga RAM naik tinggi, gamer kesal dan serukan boikot.",
+   "relevan": true
+  },
+  "uji-140": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Stok & Suplai",
+   "teks_ringkas": "Krisis RAM bukan karena kelangkaan, tapi digunakan untuk mempertahankan posisi pasar.",
+   "relevan": true
+  },
+  "uji-141": {
+   "sentimen": "Netral",
+   "aspek_utama": "Stok & Suplai",
+   "teks_ringkas": "Ada kekurangan global RAM.",
+   "relevan": true
+  },
+  "uji-142": {
+   "sentimen": "Netral",
+   "aspek_utama": "Dampak AI/HBM",
+   "teks_ringkas": "Komentar mengenai dampak dan solusi LLM terhadap kelangkaan RAM.",
+   "relevan": true
+  },
+  "uji-143": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Harga RAM naik membuat tim sulit membeli komponen.",
+   "relevan": true
+  },
+  "uji-144": {
+   "sentimen": "Netral",
+   "aspek_utama": "Dampak AI/HBM",
+   "teks_ringkas": "Lenovo membantu bisnis adopsi AI di tengah krisis RAM global.",
+   "relevan": true
+  },
+  "uji-145": {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "AMD CTO menanggapi harga RAM tinggi.",
+   "relevan": true
+  },
+  "uji-146": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Komentator kesulitan membeli PC karena harga GPU dan RAM mahal.",
+   "relevan": true
+  },
+  "uji-147": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Harga RAM sangat tinggi",
+   "relevan": true
+  },
+  "uji-148": {
+   "sentimen": "Positif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "TrendForce memprediksi harga RAM akan stabil pada 2027 dan turun pada 2028.",
+   "relevan": true
+  },
+  "uji-149": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Harga PC diprediksi naik akibat kelangkaan memori.",
+   "relevan": true
+  },
+  "uji-150": {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Harga RAM naik drastis.",
+   "relevan": true
+  },
+  "uji-151": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Krisis RAM meningkatkan harga komponen termasuk perangkat elektronik lama.",
+   "relevan": true
+  },
+  "uji-152": {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Komentator menunjukkan perbandingan harga RAM.",
+   "relevan": true
+  },
+  "uji-153": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Raspberry Pi menaikkan harga karena krisis RAM.",
+   "relevan": true
+  },
+  "uji-154": {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Skrip Linux mengirim email harian ke Sam Altman tentang RAM yang tidak terpakai.",
+   "relevan": true
+  },
+  "uji-155": {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Komentator menunjukkan bahwa krisis RAM membuat harga RAM retro naik tinggi.",
+   "relevan": true
+  },
+  "uji-156": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Harga RAM terus naik, CPU-Z menunjukkan penurunan sistem 32GB dan 64GB.",
+   "relevan": true
+  },
+  "uji-157": {
+   "sentimen": "Positif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Harga RAM Raspberry Pi turun.",
+   "relevan": true
+  },
+  "uji-158": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Komentator marah karena harga RAM mahal.",
+   "relevan": true
+  },
+  "uji-159": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Harga DRAM naik 500% karena dugaan kartel harga.",
+   "relevan": true
+  },
+  "uji-160": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Harga streaming stick Roku naik hingga 60% karena kelangkaan RAM.",
+   "relevan": true
+  },
+  "uji-161": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Harga memory chip naik, mempengaruhi harga produk elektronik.",
+   "relevan": true
+  },
+  "uji-162": {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Samsung menaikkan harga DRAM 30% untuk kontrak Q2 2026, sementara pasar sekunder dan ritel mengalami penurunan.",
+   "relevan": true
+  },
+  "uji-163": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Komentar mengkritik kenaikan harga RAM.",
+   "relevan": true
+  },
+  "uji-164": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Komentator mengkritik perilaku hoarding dan penjualan RAM mahal.",
+   "relevan": true
+  },
+  "uji-165": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Stok & Suplai",
+   "teks_ringkas": "Krisis RAM karena serapan AI menyebabkan kelangkaan chip memori.",
+   "relevan": true
+  },
+  "uji-166": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Krisis RAM menghapuskan kemajuan harga RAM selama 15 tahun",
+   "relevan": true
+  },
+  "uji-167": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Komentar mengenai harga RAM dan SSD yang mahal.",
+   "relevan": true
+  },
+  "uji-168": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Stok & Suplai",
+   "teks_ringkas": "Krisis RAM lebih parah dari perkiraan, menyarankan untuk memperbarui perangkat sebelum terlambat.",
+   "relevan": true
+  },
+  "uji-169": {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Komentar membahas kenaikan harga DRAM resmi namun penurunan harga di pasar ritel.",
+   "relevan": true
+  },
+  "uji-170": {
+   "sentimen": "Netral",
+   "aspek_utama": "Dampak AI/HBM",
+   "teks_ringkas": "Komentar mengkritik dampak AI terhadap kenaikan harga RAM.",
+   "relevan": true
+  },
+  "uji-171": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Harga RAM DDR5 naik drastis dalam beberapa bulan terakhir.",
+   "relevan": true
+  },
+  "uji-172": {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Komentar membahas dampak krisis harga RAM terhadap akses informasi.",
+   "relevan": true
+  },
+  "uji-173": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Harga RAM karena AI mempengaruhi rencana pembelian PC gamer",
+   "relevan": true
+  },
+  "uji-174": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Komentar mengkritik kenaikan harga RAM.",
+   "relevan": true
+  },
+  "uji-175": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Dampak AI/HBM",
+   "teks_ringkas": "CEO OpenAI mengkritik RAM PC, menyarankan data center lebih efisien.",
+   "relevan": true
+  },
+  "uji-176": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Samsung, SK Hynix, dan Micron didakwa karena kenaikan harga RAM yang tinggi.",
+   "relevan": true
+  },
+  "uji-177": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Harga Raspberry Pi naik drastis karena krisis RAM.",
+   "relevan": true
+  },
+  "uji-178": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Harga RAM naik drastis dalam waktu singkat.",
+   "relevan": true
+  },
+  "uji-179": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Harga komponen naik drastis, termasuk RAM yang dialihkan ke data center.",
+   "relevan": true
+  },
+  "uji-180": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Harga RAM DDR4 dan DDR5 mengalami kenaikan drastis, stabil di level tinggi.",
+   "relevan": true
+  },
+  "uji-181": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Hanya bisa membeli RAM yang mahal.",
+   "relevan": true
+  },
+  "uji-182": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Komentator menuding kartel memonopoli RAM, menaikkan harga, dan merugikan konsumen.",
+   "relevan": true
+  },
+  "uji-183": {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Keterbatasan RAM Raspberry Pi tidak menjadi masalah besar.",
+   "relevan": true
+  },
+  "uji-184": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Stok & Suplai",
+   "teks_ringkas": "Komentator marah karena ketiadaan solusi untuk kelangkaan RAM yang bisa berlanjut hingga lebih dari 10 tahun.",
+   "relevan": true
+  },
+  "uji-185": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "AYANEO menangguhkan pemesanan baru karena kenaikan harga RAM dan penyimpanan.",
+   "relevan": true
+  },
+  "uji-186": {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Samsung menaikkan harga DRAM 30% untuk kontrak Q2 2026, sementara pasar sekunder dan ritel mengalami penurunan harga.",
+   "relevan": true
+  },
+  "uji-187": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Harga RAM dan GPU naik, sulit mendapatkan PC baru.",
+   "relevan": true
+  },
+  "uji-188": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Komentator mengecam kenaikan harga RAM karena serapan AI.",
+   "relevan": true
+  },
+  "uji-189": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Dampak AI/HBM",
+   "teks_ringkas": "Komentator mengkritik dampak AI terhadap kelangkaan RAM.",
+   "relevan": true
+  },
+  "uji-190": {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Krisis RAM membuat orang di 'primer mundo' menggunakan hardware lama.",
+   "relevan": true
+  },
+  "uji-191": {
+   "sentimen": "Netral",
+   "aspek_utama": "Dampak AI/HBM",
+   "teks_ringkas": "Kebutuhan AI untuk daya komputasi menyebabkan kenaikan harga RAM.",
+   "relevan": true
+  },
+  "uji-192": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Harga RAM melambung tinggi, mengancam masa depan hobi game.",
+   "relevan": true
+  },
+  "uji-193": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Stok & Suplai",
+   "teks_ringkas": "Sony Jepang menangguhkan pesanan kartu SD dan CFexpress karena kelangkaan memori global.",
+   "relevan": true
+  },
+  "uji-194": {
+   "sentimen": "Netral",
+   "aspek_utama": "Performa/Teknis",
+   "teks_ringkas": "Keterbatasan RAM Raspberry Pi tidak menjadi masalah besar.",
+   "relevan": true
+  },
+  "uji-195": {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Orang menyumbang $100.000 RAM.",
+   "relevan": true
+  },
+  "uji-196": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Stok & Suplai",
+   "teks_ringkas": "Krisis RAM bisa berlangsung bertahun-tahun.",
+   "relevan": true
+  },
+  "uji-197": {
+   "sentimen": "Netral",
+   "aspek_utama": "Dampak AI/HBM",
+   "teks_ringkas": "Krisis RAM karena AI akan memaksa pengembang untuk memperbaiki optimisasi kode.",
+   "relevan": true
+  },
+  "uji-198": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Harga RAM dan hard drive melambung tinggi karena kartel pasar.",
+   "relevan": true
+  },
+  "uji-199": {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Postingan tentang isu RAM shortage dan kaitannya dengan Sam Altman.",
+   "relevan": true
+  },
+  "uji-200": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Stok & Suplai",
+   "teks_ringkas": "Komentator mengkritik perusahaan RAM yang lebih memprioritaskan pelanggan AI daripada konsumen biasa.",
+   "relevan": true
+  }
+ }
+}

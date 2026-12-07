@@ -1,0 +1,26 @@
+[05:58:28] training 14B selesai
+m    0.044 ▼        7     46.5k
+  1570    0.057 ▲        7     46.8k
+  1580    0.032 ▼        6     47.1k
+  1590    val 0.052    78.47s
+  1590    0.033 ▲        7     47.4k
+[05:58:29] merge 14B
+selesai, tensor digabung: 112 scale 20.0
+gathering model components ⠋ gathering model components ⠙ gathering model components ⠹ gathering model components ⠸ gathering model components ⠼ gathering model components ⠴ gathering model components ⠦ gathering model components ⠧ gathering model components ⠇ gathering model components ⠏ gathering model components ⠋ gathering model components ⠙ gathering model components ⠹ gathering model components ⠸ gathering model components ⠼ gathering model components ⠴ gathering model components ⠦ gathering model components ⠧ gathering model components ⠇ gathering model components ⠏ gathering model components ⠋ gathering model components ⠙ gathering model components ⠹ gathering model components ⠸ gathering model components ⠼ gathering model components ⠴ gathering model components ⠦ gathering model components ⠧ gathering model components ⠇ gathering model components ⠏ gathering model components ⠋ gathering model components ⠙ gathering model components ⠹ gathering model components ⠸ gathering model components ⠼ gathering model components ⠴ gathering model components ⠦ gathering model components ⠧ gathering model components ⠇ gathering model components 
+parsing GGUF ⠋ gathering model components 
+parsing GGUF 
+using existing layer sha256:8876b4be7475298b538fd3fd03ac4415dc8747dfef12c018fbdf27c67bb75781 
+using existing layer sha256:eb4402837c7829a690fa845de4d7f3fd842c2adee476d5341da8a46ea9255175 
+using existing layer sha256:66b9ea09bd5b7099cbb4fc820f31b575c0366fa439b08245566692c6784e281e 
+using existing layer sha256:832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e 
+writing manifest 
+success 
+[05:59:49] model qwen2.5:14b-krisis-ram-v2 dibuat
+qwen2.5:14b-krisis-ram-v2 judge: 200 item 231s = 1.16 dtk/item, output 27 tok
+qwen2.5:14b-krisis-ram full: 200 item 352s = 1.76 dtk/item, output 53 tok
+[06:09:56] train 7B
+[07:27:59] fuse 7B
+Loading pretrained model
+Dequantizing model
+
+Error: unsupported --quantize "q4_K_M": supported types are int4, int8, nvfp4, mxfp4, mxfp8

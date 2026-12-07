@@ -1,0 +1,21 @@
+model: /Users/xsmac/.cache/krisis-ram-ft/qwen7b-mlx-4bit
+train: true
+data: /Users/xsmac/.cache/krisis-ram-ft/data_judge
+fine_tune_type: lora
+mask_prompt: true
+num_layers: 16
+batch_size: 1
+iters: 1590
+learning_rate: 2.0e-5
+steps_per_report: 10
+steps_per_eval: 400
+val_batches: 25
+save_every: 200
+max_seq_length: 1024
+grad_checkpoint: false
+seed: 30
+adapter_path: /Users/xsmac/.cache/krisis-ram-ft/adapter_judge7
+lora_parameters:
+  rank: 8
+  scale: 20.0
+  dropout: 0.05

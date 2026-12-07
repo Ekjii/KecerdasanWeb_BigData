@@ -1,0 +1,1009 @@
+{
+ "model": "qwen2.5:7b-krisis-ram",
+ "mode": "judge",
+ "detik_total": 105.14554333686829,
+ "detik_per_item": 0.5257277166843415,
+ "rata_token_output": 27.045,
+ "pred": {
+  "uji-1": {
+   "sentimen": "Netral",
+   "aspek_utama": "Stok & Suplai",
+   "relevan": true
+  },
+  "uji-2": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-3": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-4": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-5": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-6": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-7": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-8": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-9": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-10": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-11": {
+   "sentimen": "Netral",
+   "aspek_utama": "Stok & Suplai",
+   "relevan": true
+  },
+  "uji-12": {
+   "sentimen": "Netral",
+   "aspek_utama": "Stok & Suplai",
+   "relevan": true
+  },
+  "uji-13": {
+   "sentimen": "Positif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-14": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-15": {
+   "sentimen": "Netral",
+   "aspek_utama": "Dampak AI/HBM",
+   "relevan": true
+  },
+  "uji-16": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-17": {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "relevan": false
+  },
+  "uji-18": {
+   "sentimen": "Positif",
+   "aspek_utama": "Stok & Suplai",
+   "relevan": true
+  },
+  "uji-19": {
+   "sentimen": "Netral",
+   "aspek_utama": "Performa/Teknis",
+   "relevan": true
+  },
+  "uji-20": {
+   "sentimen": "Positif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-21": {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-22": {
+   "sentimen": "Netral",
+   "aspek_utama": "Dampak AI/HBM",
+   "relevan": true
+  },
+  "uji-23": {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-24": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-25": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-26": {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-27": {
+   "sentimen": "Positif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-28": {
+   "sentimen": "Netral",
+   "aspek_utama": "Dampak AI/HBM",
+   "relevan": true
+  },
+  "uji-29": {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-30": {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-31": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-32": {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-33": {
+   "sentimen": "Netral",
+   "aspek_utama": "Dampak AI/HBM",
+   "relevan": true
+  },
+  "uji-34": {
+   "sentimen": "Netral",
+   "aspek_utama": "Dampak AI/HBM",
+   "relevan": true
+  },
+  "uji-35": {
+   "sentimen": "Positif",
+   "aspek_utama": "Stok & Suplai",
+   "relevan": true
+  },
+  "uji-36": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-37": {
+   "sentimen": "Netral",
+   "aspek_utama": "Stok & Suplai",
+   "relevan": true
+  },
+  "uji-38": {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-39": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-40": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-41": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Dampak AI/HBM",
+   "relevan": true
+  },
+  "uji-42": {
+   "sentimen": "Netral",
+   "aspek_utama": "Performa/Teknis",
+   "relevan": true
+  },
+  "uji-43": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Dampak AI/HBM",
+   "relevan": true
+  },
+  "uji-44": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Dampak AI/HBM",
+   "relevan": true
+  },
+  "uji-45": {
+   "sentimen": "Positif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-46": {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-47": {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-48": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-49": {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-50": {
+   "sentimen": "Netral",
+   "aspek_utama": "Dampak AI/HBM",
+   "relevan": true
+  },
+  "uji-51": {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-52": {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-53": {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-54": {
+   "sentimen": "Positif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-55": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-56": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-57": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-58": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-59": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-60": {
+   "sentimen": "Netral",
+   "aspek_utama": "Dampak AI/HBM",
+   "relevan": true
+  },
+  "uji-61": {
+   "sentimen": "Positif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-62": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Dampak AI/HBM",
+   "relevan": true
+  },
+  "uji-63": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-64": {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-65": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-66": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-67": {
+   "sentimen": "Positif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-68": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-69": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-70": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Dampak AI/HBM",
+   "relevan": true
+  },
+  "uji-71": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-72": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-73": {
+   "sentimen": "Positif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-74": {
+   "sentimen": "Positif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-75": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-76": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-77": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-78": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-79": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-80": {
+   "sentimen": "Positif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-81": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Dampak AI/HBM",
+   "relevan": true
+  },
+  "uji-82": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-83": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-84": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-85": {
+   "sentimen": "Positif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-86": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-87": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-88": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-89": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-90": {
+   "sentimen": "Positif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-91": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-92": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-93": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-94": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-95": {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-96": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-97": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-98": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-99": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-100": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-101": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Dampak AI/HBM",
+   "relevan": true
+  },
+  "uji-102": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-103": {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-104": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-105": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-106": {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-107": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-108": {
+   "sentimen": "Netral",
+   "aspek_utama": "Stok & Suplai",
+   "relevan": true
+  },
+  "uji-109": {
+   "sentimen": "Positif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-110": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Dampak AI/HBM",
+   "relevan": true
+  },
+  "uji-111": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-112": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-113": {
+   "sentimen": "Netral",
+   "aspek_utama": "Stok & Suplai",
+   "relevan": true
+  },
+  "uji-114": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-115": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-116": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-117": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-118": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-119": {
+   "sentimen": "Netral",
+   "aspek_utama": "Performa/Teknis",
+   "relevan": true
+  },
+  "uji-120": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-121": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-122": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-123": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-124": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-125": {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-126": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-127": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-128": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-129": {
+   "sentimen": "Positif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-130": {
+   "sentimen": "Netral",
+   "aspek_utama": "Stok & Suplai",
+   "relevan": true
+  },
+  "uji-131": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-132": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Stok & Suplai",
+   "relevan": true
+  },
+  "uji-133": {
+   "sentimen": "Positif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-134": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Dampak AI/HBM",
+   "relevan": true
+  },
+  "uji-135": {
+   "sentimen": "Netral",
+   "aspek_utama": "Stok & Suplai",
+   "relevan": true
+  },
+  "uji-136": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-137": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-138": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-139": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-140": {
+   "sentimen": "Netral",
+   "aspek_utama": "Dampak AI/HBM",
+   "relevan": true
+  },
+  "uji-141": {
+   "sentimen": "Netral",
+   "aspek_utama": "Stok & Suplai",
+   "relevan": true
+  },
+  "uji-142": {
+   "sentimen": "Netral",
+   "aspek_utama": "Dampak AI/HBM",
+   "relevan": true
+  },
+  "uji-143": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-144": {
+   "sentimen": "Netral",
+   "aspek_utama": "Dampak AI/HBM",
+   "relevan": true
+  },
+  "uji-145": {
+   "sentimen": "Netral",
+   "aspek_utama": "Dampak AI/HBM",
+   "relevan": true
+  },
+  "uji-146": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-147": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-148": {
+   "sentimen": "Positif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-149": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-150": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-151": {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-152": {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-153": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-154": {
+   "sentimen": "Netral",
+   "aspek_utama": "Dampak AI/HBM",
+   "relevan": true
+  },
+  "uji-155": {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-156": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-157": {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-158": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-159": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-160": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-161": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-162": {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-163": {
+   "sentimen": "Netral",
+   "aspek_utama": "Dampak AI/HBM",
+   "relevan": true
+  },
+  "uji-164": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-165": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Dampak AI/HBM",
+   "relevan": true
+  },
+  "uji-166": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-167": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-168": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-169": {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-170": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-171": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-172": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-173": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Dampak AI/HBM",
+   "relevan": true
+  },
+  "uji-174": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-175": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Dampak AI/HBM",
+   "relevan": true
+  },
+  "uji-176": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-177": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-178": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-179": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-180": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-181": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-182": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-183": {
+   "sentimen": "Netral",
+   "aspek_utama": "Performa/Teknis",
+   "relevan": true
+  },
+  "uji-184": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-185": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-186": {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-187": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-188": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-189": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Dampak AI/HBM",
+   "relevan": true
+  },
+  "uji-190": {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-191": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Dampak AI/HBM",
+   "relevan": true
+  },
+  "uji-192": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-193": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Stok & Suplai",
+   "relevan": true
+  },
+  "uji-194": {
+   "sentimen": "Netral",
+   "aspek_utama": "Performa/Teknis",
+   "relevan": true
+  },
+  "uji-195": {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-196": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Stok & Suplai",
+   "relevan": true
+  },
+  "uji-197": {
+   "sentimen": "Netral",
+   "aspek_utama": "Dampak AI/HBM",
+   "relevan": true
+  },
+  "uji-198": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "uji-199": {
+   "sentimen": "Netral",
+   "aspek_utama": "Dampak AI/HBM",
+   "relevan": true
+  },
+  "uji-200": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Dampak AI/HBM",
+   "relevan": true
+  }
+ }
+}

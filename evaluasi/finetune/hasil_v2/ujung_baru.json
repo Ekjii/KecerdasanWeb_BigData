@@ -1,0 +1,1119 @@
+{
+ "mode": "baru",
+ "detik_total": 309.1960439682007,
+ "detik_per_item": 1.5459802198410033,
+ "hasil": [
+  {
+   "sentimen": "Positif",
+   "aspek_utama": "Stok & Suplai",
+   "relevan": true,
+   "teks_ringkas": "China akan mengembangkan pasar lebih cepat dalam 1 tahun."
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true,
+   "teks_ringkas": "Harga RAM DDR5 terlalu mahal, pilih DDR4 aja."
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true,
+   "teks_ringkas": "Belanja RAM dan kartu grafis hemat di WalMart."
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true,
+   "teks_ringkas": "Mereka tahu semua itu, hanya saja tidak bertindak."
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Dampak AI/HBM",
+   "relevan": true,
+   "teks_ringkas": "Ekspektasi AI terlalu tinggi, hentikan kerusakannya."
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true,
+   "teks_ringkas": "Pengusaha akan kabur dari kewajiban, harga akan naik."
+  },
+  {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "relevan": true,
+   "teks_ringkas": "Micron mungkin masih aman, tetapi komoditas yang paling dicari itu bisa terputus."
+  },
+  {
+   "sentimen": "Netral",
+   "aspek_utama": "Stok & Suplai",
+   "relevan": true,
+   "teks_ringkas": "Perusahaan khawatir permintaan tidak akan bertahan, sehingga tidak mau memperluas kapasitas."
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true,
+   "teks_ringkas": "Harga SSD dan HDD jauh naik, sangat tidak masuk akal. Harus ditangani."
+  },
+  {
+   "sentimen": "Positif",
+   "aspek_utama": "Dampak AI/HBM",
+   "relevan": true,
+   "teks_ringkas": "Peneliti optimis akan sistem baru compute-in-memory yang bisa meningkatkan kecepatan AI hingga 100 kali."
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true,
+   "teks_ringkas": "China perlu bersaing untuk menjaga harga chip terkendali."
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true,
+   "teks_ringkas": "Korporasi bisa dipertahankan sendiri, terima kasih."
+  },
+  {
+   "sentimen": "Positif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  {
+   "sentimen": "Netral",
+   "aspek_utama": "Dampak AI/HBM",
+   "relevan": true,
+   "teks_ringkas": "Apple membeli RAM untuk memproduksi Mac Studio M5 Ultra dengan kapasitas hingga 768GB."
+  },
+  {
+   "sentimen": "Positif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "relevan": true,
+   "teks_ringkas": "PC sudah cukup kuat selama dekade, AI belum berpengaruh."
+  },
+  {
+   "sentimen": "Netral",
+   "aspek_utama": "Dampak AI/HBM",
+   "relevan": true,
+   "teks_ringkas": "Menunggu Apple TV 4K gen 4, bisa 2-3 tahun lagi."
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true,
+   "teks_ringkas": "Harga RAM 128GB terlalu mahal, ada kebocoran pasar."
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true,
+   "teks_ringkas": "Pendapat penulis tak berubah, tetapi harga akan tetap naik."
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true,
+   "teks_ringkas": "Harga RAM selalu dipatok, kini hanya cartel yang dibutuhkan."
+  },
+  {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "relevan": true,
+   "teks_ringkas": "Ringkasannya: Peluang bagi pengembang software kembali memikirkan penggunaan memori."
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  {
+   "sentimen": "Netral",
+   "aspek_utama": "Dampak AI/HBM",
+   "relevan": true,
+   "teks_ringkas": "Pendapat penulis dianggap negatif terhadap klaim collusion."
+  },
+  {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "relevan": true,
+   "teks_ringkas": "Cari diskon? Terimakasih nanti beli. Beli sekarang di Asap eBay."
+  },
+  {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "relevan": true,
+   "teks_ringkas": "Komentar menyoroti kurangnya efisiensi dalam penggunaan teknologi."
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true,
+   "teks_ringkas": "Pengambilan keuntungan dijadikan petunjuk oleh visioner sebelum penawaran max harga."
+  },
+  {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "relevan": true,
+   "teks_ringkas": "Tentang kecurigaan collusion, tetapi masih banyak yang tidak jelas."
+  },
+  {
+   "sentimen": "Netral",
+   "aspek_utama": "Dampak AI/HBM",
+   "relevan": true,
+   "teks_ringkas": "Software perusahaan tak akan bisa menghasilkan cukup uang untuk AI, AI sudah melebihi total pengeluaran global pada software."
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Stok & Suplai",
+   "relevan": true
+  },
+  {
+   "sentimen": "Positif",
+   "aspek_utama": "Stok & Suplai",
+   "relevan": true,
+   "teks_ringkas": "China juga bisa memproduksi teknologi lama CXMT"
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true,
+   "teks_ringkas": "M5 Max SSD mungkin lebih cepat, ada kekurangan RAM dan harga."
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Stok & Suplai",
+   "relevan": true
+  },
+  {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "relevan": true,
+   "teks_ringkas": "Harga RAM akan turun drastis, namun itu tidak menyenangkan bagi pengguna saat ini."
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true,
+   "teks_ringkas": "Komputer mungkin terlarang bagi publik pada suatu hari."
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true,
+   "teks_ringkas": "Masalah utama adalah permintaan yang tidak sebandung dengan produksi."
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Dampak AI/HBM",
+   "relevan": true,
+   "teks_ringkas": "Ringkasan: Penulis mengerti sekarang, AI mempengaruhi harga DDR karena perusahaan memproduksi semuanya untuk AI."
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Performa/Teknis",
+   "relevan": true,
+   "teks_ringkas": "Software terlalu berat padahal komputer cepat."
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true,
+   "teks_ringkas": "AI rivals crescono, Google ingatkan"
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Dampak AI/HBM",
+   "relevan": true
+  },
+  {
+   "sentimen": "Positif",
+   "aspek_utama": "Harga",
+   "relevan": true,
+   "teks_ringkas": "DDR5 akan turun harga dalam 24 bulan ke depan."
+  },
+  {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  {
+   "sentimen": "Positif",
+   "aspek_utama": "Harga",
+   "relevan": true,
+   "teks_ringkas": "Penulis menganalisis peluang bisnis DRAM dengan variasi penjualan."
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true,
+   "teks_ringkas": "Harga naik drastis dalam 2 minggu."
+  },
+  {
+   "sentimen": "Positif",
+   "aspek_utama": "Harga",
+   "relevan": true,
+   "teks_ringkas": "Peningkatan investasi ke RAM 6400 mengubah skala operasional."
+  },
+  {
+   "sentimen": "Netral",
+   "aspek_utama": "Dampak AI/HBM",
+   "relevan": true,
+   "teks_ringkas": "Komentar mengkritik validitas perbandingan kapasitas wafer."
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  {
+   "sentimen": "Positif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  {
+   "sentimen": "Positif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  {
+   "sentimen": "Netral",
+   "aspek_utama": "Dampak AI/HBM",
+   "relevan": true,
+   "teks_ringkas": "AI bubble turun, infra HBM siap, GPU kembali ke HBM dengan bandwidth tinggi."
+  },
+  {
+   "sentimen": "Positif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Dampak AI/HBM",
+   "relevan": true
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  {
+   "sentimen": "Positif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  {
+   "sentimen": "Positif",
+   "aspek_utama": "Harga",
+   "relevan": true,
+   "teks_ringkas": "Ringkasan: Komentar positif, pesan teknik kreatif, mudah dipahami, cepat, dan berkontribusi positif."
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Dampak AI/HBM",
+   "relevan": true,
+   "teks_ringkas": "Banyak sumber daya diborak hanya untuk AI yang kurang memuaskan."
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  {
+   "sentimen": "Positif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true,
+   "teks_ringkas": "Hati penulis benar sakit kecewa, gagalnya impian membuatnya nangis."
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  {
+   "sentimen": "Positif",
+   "aspek_utama": "Harga",
+   "relevan": true,
+   "teks_ringkas": "Upgrade PC besar bikin nyambung, puas dengan performa gaming."
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true,
+   "teks_ringkas": "AI menggantikan peran dokter karena kurang kerja keras."
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true,
+   "teks_ringkas": "AI harga akan pecah karena hanya satu pembeli besar."
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true,
+   "teks_ringkas": "Belanja hp mid-range atau flagship sekarang untuk jangka panjang."
+  },
+  {
+   "sentimen": "Positif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  {
+   "sentimen": "Positif",
+   "aspek_utama": "Harga",
+   "relevan": true,
+   "teks_ringkas": "Harapan China membuat chip dan RAM sendiri untung banyak konsumen dunia."
+  },
+  {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "relevan": true,
+   "teks_ringkas": "Sangat beruntung, terima kasih."
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true,
+   "teks_ringkas": "Harga RAM jutaan dalam waktu 3 tahun naik signifikan."
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "relevan": true,
+   "teks_ringkas": "Skhynix, Samsung, dan Micron diprotes karena dituduh kolusi membatasi produksi RAM. Jika benar, harga chip NAND bisa normal kembali, tapi jika terbukti, bisa sangat merugikan."
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true,
+   "teks_ringkas": "Teknologi terlalu mahal, produsen memanipulasi harga."
+  },
+  {
+   "sentimen": "Positif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true,
+   "teks_ringkas": "Harga RAM jadi sangat ekstrim dalam waktu singkat."
+  },
+  {
+   "sentimen": "Netral",
+   "aspek_utama": "Stok & Suplai",
+   "relevan": true,
+   "teks_ringkas": "Keterbatasan komponen seperti microchip, kartu grafis, dan RAM menyebabkan keterlambatan AI."
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true,
+   "teks_ringkas": "Harga semuanya naik karena kekurangan perangkat keras, terutama RAM karena AI."
+  },
+  {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "relevan": true,
+   "teks_ringkas": "Suka-main-main harga, gay, cuma main Skyrim saja."
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true,
+   "teks_ringkas": "Times are interesting but not embarrassing"
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Stok & Suplai",
+   "relevan": true
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Dampak AI/HBM",
+   "relevan": true,
+   "teks_ringkas": "Perusahaan AI* menyebabkan kekurangan RAM, dihukum AI* global."
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  {
+   "sentimen": "Positif",
+   "aspek_utama": "Stok & Suplai",
+   "relevan": true
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true,
+   "teks_ringkas": "PC saya juga punya CPU 12 gen, GPU 4090, dan 32GB RAM."
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true,
+   "teks_ringkas": "Harga RAM kini lebih mahal dibanding tahun lalu."
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true,
+   "teks_ringkas": "Harga RAM dan SSD naik drastis 2025 akibat permintaan AI yang melonjak."
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "relevan": false
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true,
+   "teks_ringkas": "Harga RAM server naik drastis karena permintaan AI global yang meningkat."
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true,
+   "teks_ringkas": "Komentar mengatakan RAM kekurangan serius hingga orang membeli DDR3 yang sudah lama."
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Stok & Suplai",
+   "relevan": true,
+   "teks_ringkas": "Subreddit Kirby terhambat karena keterbatasan RAM, semua membahas tentang kartu kunci game saja. Terlalu menyedihkan."
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  {
+   "sentimen": "Positif",
+   "aspek_utama": "Harga",
+   "relevan": true,
+   "teks_ringkas": "Terima kasih kebijaksanaan keuangan yang selalu ada untukku."
+  },
+  {
+   "sentimen": "Netral",
+   "aspek_utama": "Stok & Suplai",
+   "relevan": true
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Stok & Suplai",
+   "relevan": true
+  },
+  {
+   "sentimen": "Positif",
+   "aspek_utama": "Harga",
+   "relevan": true,
+   "teks_ringkas": "RAM krisis bisa berakhir sekitar 2028 menurut beberapa produsen."
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Dampak AI/HBM",
+   "relevan": true
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true,
+   "teks_ringkas": "MU: Micron mengakui penutupan Crucial di Desember 2025, Samsung, SK Hynix dituding curang"
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true,
+   "teks_ringkas": "Keterbatasan harga membuat banyak perangkat game tidak tersedia."
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true,
+   "teks_ringkas": "Gamer memboikot RAM karena kenaikan harga yang tidak masuk akal."
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Stok & Suplai",
+   "relevan": true
+  },
+  {
+   "sentimen": "Netral",
+   "aspek_utama": "Stok & Suplai",
+   "relevan": true
+  },
+  {
+   "sentimen": "Netral",
+   "aspek_utama": "Dampak AI/HBM",
+   "relevan": true
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true,
+   "teks_ringkas": "Pusing dengan kebijakan finansial dari atasan."
+  },
+  {
+   "sentimen": "Netral",
+   "aspek_utama": "Dampak AI/HBM",
+   "relevan": true
+  },
+  {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "relevan": true,
+   "teks_ringkas": "CTO AMD mengatakan harga RAM tinggi akan membebaskan lebih banyak memori untuk server karena pasar PC desktop mengalami penurunan."
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true,
+   "teks_ringkas": "Laptop 5 tahun sudah tua, saatnya beli PC tapi harga komponen naik. Minta komisi 50 dollar."
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  {
+   "sentimen": "Positif",
+   "aspek_utama": "Harga",
+   "relevan": true,
+   "teks_ringkas": "Memori kekurangan bisa berakhir lebih awal, menurut TrendForce 2027-2028 RAM akan stabil dan turun."
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true,
+   "teks_ringkas": "Banana Pi dan iPod modern: ATmega2560 DIY mini laptop."
+  },
+  {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true,
+   "teks_ringkas": "Raspberry Pi naik harga karena RAM shortage, termasuk Pi 4 dan Pi 5."
+  },
+  {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "relevan": true,
+   "teks_ringkas": "Linux script mengirim Sam Altman info RAM kosong PC harian"
+  },
+  {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "relevan": true,
+   "teks_ringkas": "Pendapat penulis tetap pada RAM lama, sekarang harga RAM baru juga tinggi."
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true,
+   "teks_ringkas": "Harga RAM terus naik, CPU-Z menunjukkan 16GB dan DDR4 meningkatkan pasar."
+  },
+  {
+   "sentimen": "Positif",
+   "aspek_utama": "Harga",
+   "relevan": true,
+   "teks_ringkas": "Diskon RAM dan Pi di Berrybase, Berlin."
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true,
+   "teks_ringkas": "Pengadilan menolak gugatan penggugat dalam kasus penyesat harga RAM."
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true,
+   "teks_ringkas": "Ia adalah clickbait."
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true,
+   "teks_ringkas": "Apple membeli komponen lebih banyak untuk memastikan pasokan, harga RAM dan NAND mungkin tinggi hingga 2027. Pengguna PC, server, dan smartphone akan terkena dampak."
+  },
+  {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "relevan": true,
+   "teks_ringkas": "Samsung naik harga DRAM, tapi pasar ritel justru turun. Ini paradox baru 2026."
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true,
+   "teks_ringkas": "AI sudah bisa membahayakan perusahaan, jelas penulis."
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true,
+   "teks_ringkas": "Oh tidak, RAM kekurangan bisa berlangsung lama! Harap berbelanja dan menyimpan stick RAM mahal seolah-olah esok hari adalah hari kiamat!"
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Dampak AI/HBM",
+   "relevan": true,
+   "teks_ringkas": "AI memicu kekurangan chip memori global."
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true,
+   "teks_ringkas": "Pemrograman harus menggunakan framework yang lebih efisien."
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true,
+   "teks_ringkas": "Cerah RAM memang lebih parah dari perkiraan. Update segera! #RAMshortage #TechUrgency"
+  },
+  {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "relevan": true,
+   "teks_ringkas": "Kenaikan harga DRAM di kontrak resmi terbalik dengan penurunan di pasar retail."
+  },
+  {
+   "sentimen": "Netral",
+   "aspek_utama": "Dampak AI/HBM",
+   "relevan": true,
+   "teks_ringkas": "Tech Bros merasa dihakimi karena AI mereka yang cantik."
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true,
+   "teks_ringkas": "Harga RAM DDR5 jeblok dalam beberapa bulan."
+  },
+  {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "relevan": true,
+   "teks_ringkas": "Amnesty International terlihat diskriminatif dan cenderung korup."
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true,
+   "teks_ringkas": "60% gamer PC tidak akan membangun PC baru dalam 2 tahun ke depan karena kekurangan RAM dan komponen lain akibat AI harga"
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true,
+   "teks_ringkas": "Bilioner mempengaruhi komputer, mirip dengan Google."
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Dampak AI/HBM",
+   "relevan": true,
+   "teks_ringkas": "CEO OpenAI mengkritik RAM PC, Sam Altman mencontohkan data center lebih efisien."
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true,
+   "teks_ringkas": "Tiga perusahaan memori Samsung, SK Hynix, dan Micron diproses hukum karena gagal suplai RAM, menyebabkan harga mencapai puncak sejarah."
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true,
+   "teks_ringkas": "Harga RAM Raspberry Pi naik drastis, TechRadar."
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true,
+   "teks_ringkas": "Harga RAM naik tajam dalam 10 bulan."
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true,
+   "teks_ringkas": "Harga RAM naik sementara layanan data center mengambilnya. Pendapat penulis negatif."
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true,
+   "teks_ringkas": "Harga DDR4 justru naik drastis dibanding DDR5 dalam beberapa bulan terakhir."
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true,
+   "teks_ringkas": "Bilioner membeli bahan untuk memperkecil pasar komputer, hindari Windows."
+  },
+  {
+   "sentimen": "Netral",
+   "aspek_utama": "Performa/Teknis",
+   "relevan": true
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Stok & Suplai",
+   "relevan": true,
+   "teks_ringkas": "Kritik kebijakan konsumen terhadap perusahaan."
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true,
+   "teks_ringkas": "AYANEO membatalkan pre-order karena harga RAM dan penyimpanan naik. AYANEO NEXT 2 mahal dan kuat."
+  },
+  {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "relevan": true,
+   "teks_ringkas": "Samsung naik harga DRAM 30% untuk kontrak, namun pasar ritel justru turun."
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true,
+   "teks_ringkas": "Butuh PC gaming baru, RAM dan GPU jatuh harga"
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true,
+   "teks_ringkas": "Penulis khawatir harga RAM turun karena AI data center, tapi harga tidak stabil untuk konsumen."
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Dampak AI/HBM",
+   "relevan": true,
+   "teks_ringkas": "AI benar-benar menggantikan pekerjaan manusia."
+  },
+  {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "relevan": true,
+   "teks_ringkas": "Krisis RAM mengajarkan kita recycle barang lama."
+  },
+  {
+   "sentimen": "Netral",
+   "aspek_utama": "Dampak AI/HBM",
+   "relevan": true,
+   "teks_ringkas": "AI memicu kekurangan RAM, harga naik, memori sulit didapat."
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Stok & Suplai",
+   "relevan": true,
+   "teks_ringkas": "Sony membatalkan pemesanan kartu memori dan CFexpress karena kekurangan stok global."
+  },
+  {
+   "sentimen": "Netral",
+   "aspek_utama": "Performa/Teknis",
+   "relevan": true
+  },
+  {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Stok & Suplai",
+   "relevan": true
+  },
+  {
+   "sentimen": "Netral",
+   "aspek_utama": "Dampak AI/HBM",
+   "relevan": true,
+   "teks_ringkas": "Google menyarankan pengembang Android optimalkan kode seperti dulu karena #RAM kekurangan."
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true,
+   "teks_ringkas": "Billionaires meneleminir harga RAM dan Hard Drive dengan cara maling."
+  },
+  {
+   "sentimen": "Netral",
+   "aspek_utama": "Dampak AI/HBM",
+   "relevan": true
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Dampak AI/HBM",
+   "relevan": true,
+   "teks_ringkas": "Perusahaan memprioritaskan klien AI besar, seperti seniman yang hanya fokus pada klien kaya."
+  }
+ ]
+}

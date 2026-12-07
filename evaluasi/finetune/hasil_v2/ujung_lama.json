@@ -1,0 +1,367 @@
+{
+ "mode": "lama",
+ "detik_total": 187.51345682144165,
+ "detik_per_item": 3.1252242803573607,
+ "hasil": [
+  {
+   "sentimen": "Netral",
+   "aspek_utama": "Stok & Suplai",
+   "teks_ringkas": "Komentator berharap peningkatan kapasitas produksi di China akan mengatasi krisis RAM.",
+   "relevan": true
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Komentator khawatir harga hardware naik karena krisis RAM.",
+   "relevan": true
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Komentator kecewa karena harga RAM DDR5 sangat mahal, membatalkan rencana upgrade PC.",
+   "relevan": true
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Kenaikan harga DRAM berdampak besar pada biaya komputasi perusahaan.",
+   "relevan": true
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Komentator marah karena kenaikan harga RAM membuat komputing menjadi mahal.",
+   "relevan": true
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Pengguna mengalami kenaikan harga RAM yang signifikan dan mengalami sticker shock di toko.",
+   "relevan": true
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Stok & Suplai",
+   "teks_ringkas": "Komentator mengkritik kartel DRAM yang menaikkan harga tanpa meningkatkan produksi.",
+   "relevan": true
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Stok & Suplai",
+   "teks_ringkas": "Komentator marah jika kartel DRAM terbukti melakukan price fixing lagi.",
+   "relevan": true
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Dampak AI/HBM",
+   "teks_ringkas": "Komentator marah pada dampak negatif AI terhadap industri elektronik.",
+   "relevan": true
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Harga RAM tidak akan kembali normal dan produsen akan meningkatkan harga secara diam-diam.",
+   "relevan": true
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Stok & Suplai",
+   "teks_ringkas": "Komentar khawatir jika produsen membatasi penjualan ke AS.",
+   "relevan": true
+  },
+  {
+   "sentimen": "Netral",
+   "aspek_utama": "Stok & Suplai",
+   "teks_ringkas": "Keterbatasan rantai pasok mungkin disebabkan keraguan produsen tentang keberlanjutan permintaan.",
+   "relevan": true
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Harapan Electron apps menjadi mahal karena kenaikan harga RAM.",
+   "relevan": true
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Harga SSD dan rotary drive melonjak tinggi dalam 12 bulan terakhir.",
+   "relevan": true
+  },
+  {
+   "sentimen": "Positif",
+   "aspek_utama": "Dampak AI/HBM",
+   "teks_ringkas": "Harapan penelitian baru menghasilkan sistem compute-in-memory yang meningkatkan efisiensi AI.",
+   "relevan": true
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Tanpa kompetisi China, konsumen akan terkena harga mahal dari korporasi besar.",
+   "relevan": true
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Stok & Suplai",
+   "teks_ringkas": "Komentator menuding ada kartel harga DRAM",
+   "relevan": true
+  },
+  {
+   "sentimen": "Netral",
+   "aspek_utama": "Stok & Suplai",
+   "teks_ringkas": "Cara mengatasi masalah ini adalah dengan pasokan dari China.",
+   "relevan": true
+  },
+  {
+   "sentimen": "Netral",
+   "aspek_utama": "Stok & Suplai",
+   "teks_ringkas": "Komentar membahas produksi dan stok RAM Apple untuk model Mac Studio baru.",
+   "relevan": true
+  },
+  {
+   "sentimen": "Positif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Komentator optimis harga RAM akan turun dalam beberapa bulan ke depan.",
+   "relevan": true
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Komunitas mengejek kenaikan harga DRAM sebagai fenomena sementara",
+   "relevan": true
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Stok & Suplai",
+   "teks_ringkas": "Kekurangan stok RAM membuat harga naik, mempengaruhi produksi perangkat seperti Apple TV.",
+   "relevan": true
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Komentator mengeluhkan kenaikan harga RAM hingga setara dengan harga laptop mahal.",
+   "relevan": true
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Komentator khawatir harga elektronik akan tetap tinggi meski harga RAM turun.",
+   "relevan": true
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Komentar mengkritik manipulasi harga RAM oleh kartel.",
+   "relevan": true
+  },
+  {
+   "sentimen": "Netral",
+   "aspek_utama": "Dampak AI/HBM",
+   "teks_ringkas": "Komentator menyarankan pengembang software untuk mempertimbangkan penggunaan memori secara efisien",
+   "relevan": true
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Harap harga RAM turun lagi karena desktop sudah tua",
+   "relevan": true
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Dampak AI/HBM",
+   "teks_ringkas": "Komentator meragukan tuduhan kartel DRAM dan menuding perusahaan AI membeli stok RAM untuk menekan kompetisi.",
+   "relevan": true
+  },
+  {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Komentator memberi tahu orang lain untuk membeli RAM sekarang karena kemungkinan harga naik.",
+   "relevan": true
+  },
+  {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Komentar tentang pasar sekunder dan efisiensi perangkat lunak.",
+   "relevan": true
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Komentator mengecam peningkatan harga RAM yang dianggap merugikan konsumen.",
+   "relevan": true
+  },
+  {
+   "sentimen": "Netral",
+   "aspek_utama": "Stok & Suplai",
+   "teks_ringkas": "Komentator penasaran dengan hasil sidang kasus price fixing DRAM.",
+   "relevan": true
+  },
+  {
+   "sentimen": "Netral",
+   "aspek_utama": "Dampak AI/HBM",
+   "teks_ringkas": "Komentator meragukan keberlanjutan permintaan tinggi RAM untuk AI.",
+   "relevan": true
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Stok & Suplai",
+   "teks_ringkas": "Komentator khawatir perang dengan Iran bisa memperparah kekurangan RAM dan menghambat rollout data center.",
+   "relevan": true
+  },
+  {
+   "sentimen": "Netral",
+   "aspek_utama": "Stok & Suplai",
+   "teks_ringkas": "Produksi DDR4 oleh produsen Tiongkok meningkat untuk mengklaim pasar",
+   "relevan": true
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Stok & Suplai",
+   "teks_ringkas": "Komentator menyebutkan kemungkinan kelangkaan RAM dan kenaikan harga yang mempengaruhi konsumen.",
+   "relevan": true
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Stok & Suplai",
+   "teks_ringkas": "Stok Mac Studio dan Mac Mini sangat terbatas, estimasi pengiriman April/Mei.",
+   "relevan": true
+  },
+  {
+   "sentimen": "Netral",
+   "aspek_utama": "Stok & Suplai",
+   "teks_ringkas": "Komentator berharap pasokan akan memenuhi permintaan di masa depan namun merasa kasihan bagi yang membutuhkan sekarang.",
+   "relevan": true
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Komentator khawatir harga komponen naik membuat umum terpaksa tidak bisa membeli komputer.",
+   "relevan": true
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Stok & Suplai",
+   "teks_ringkas": "Penjelasan sindiran tentang kelangkaan RAM karena permintaan palsu.",
+   "relevan": true
+  },
+  {
+   "sentimen": "Netral",
+   "aspek_utama": "Dampak AI/HBM",
+   "teks_ringkas": "Komentator mencari penjelasan mengapa permintaan AI mempengaruhi harga DDR.",
+   "relevan": true
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Performa/Teknis",
+   "teks_ringkas": "Komentator mengeluhkan konsumsi memori yang tinggi oleh aplikasi yang tidak efisien.",
+   "relevan": true
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Komentator marah karena kenaikan harga DRAM yang diduga sengaja dilakukan untuk mempengaruhi pasar AI.",
+   "relevan": true
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Dampak AI/HBM",
+   "teks_ringkas": "Komentator mengkritik dampak perusahaan AI terhadap krisis memory.",
+   "relevan": true
+  },
+  {
+   "sentimen": "Positif",
+   "aspek_utama": "Stok & Suplai",
+   "teks_ringkas": "Harga DDR5 akan turun dalam 24 bulan karena penambahan kapasitas wafer di beberapa fab.",
+   "relevan": true
+  },
+  {
+   "sentimen": "Netral",
+   "aspek_utama": "Stok & Suplai",
+   "teks_ringkas": "Komentator mengejek pendukung pasar bebas yang sekarang ragu dengan pendiriannya.",
+   "relevan": true
+  },
+  {
+   "sentimen": "Positif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Mengusulkan pendirian perusahaan DRAM non-profit untuk memproduksi chip dengan harga terjangkau.",
+   "relevan": true
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Komentator mengeluhkan kenaikan harga RAM yang drastis dalam waktu singkat.",
+   "relevan": true
+  },
+  {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Komentator menjual RAM DDR5 dengan keuntungan besar, menunjukkan kenaikan harga yang signifikan.",
+   "relevan": true
+  },
+  {
+   "sentimen": "Netral",
+   "aspek_utama": "Dampak AI/HBM",
+   "teks_ringkas": "Komentar mencurigai apakah krisis HBM disebabkan oleh masalah kapasitas wafer atau proses produksi.",
+   "relevan": true
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Stok & Suplai",
+   "teks_ringkas": "Komentator menuding penimbunan RAM.",
+   "relevan": true
+  },
+  {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Komentar tentang keefektifan pengadilan Indonesia dalam menangani kasus harga RAM yang naik tinggi.",
+   "relevan": true
+  },
+  {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Komentar menunggu momen untuk mendapatkan RAM murah.",
+   "relevan": true
+  },
+  {
+   "sentimen": "Positif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Komentator menganggap orang yang sudah membeli PC sebelum kenaikan harga sebagai beruntung.",
+   "relevan": true
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Komentar mengkritik kenaikan harga RAM yang dianggap tidak adil.",
+   "relevan": true
+  },
+  {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Komentar mengaitkan kenaikan harga RAM dengan kenaikan harga telur saat liburan sekolah berakhir.",
+   "relevan": true
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Harga memory storage melonjak tinggi membuat pembeli merasa kecewa.",
+   "relevan": true
+  },
+  {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Komentar mengenai kenaikan harga RAM sebagai hal yang wajar dalam perkembangan zaman.",
+   "relevan": true
+  },
+  {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "teks_ringkas": "Komentator merasa harus membeli RAM sekarang karena khawatir harga akan terus naik.",
+   "relevan": true
+  },
+  {
+   "sentimen": "Netral",
+   "aspek_utama": "Dampak AI/HBM",
+   "teks_ringkas": "Komentar membahas kemungkinan penurunan AI dan penggunaan kembali HBM dalam GPU.",
+   "relevan": true
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+
+== Acuan Claude (n=200)
+  qwen asli (run 30 mnt)                     acc  78.5%  kappa 0.59  macroF1  71.2  PosF1 65 NetF1 61 NegF1 88
+  qwen2.5:14b-krisis-ram [full]              acc  79.0%  kappa 0.62  macroF1  74.9  PosF1 75 NetF1 64 NegF1 87
+  qwen2.5:14b-krisis-ram-v2 [judge]          acc  80.5%  kappa 0.64  macroF1  75.9  PosF1 73 NetF1 66 NegF1 88
+  qwen2.5:7b-krisis-ram [judge]              acc  78.5%  kappa 0.60  macroF1  72.1  PosF1 64 NetF1 65 NegF1 88
+
+== Acuan Gemini (n=200)
+  qwen asli (run 30 mnt)                     acc  75.5%  kappa 0.53  macroF1  64.8  PosF1 56 NetF1 51 NegF1 88
+  qwen2.5:14b-krisis-ram [full]              acc  76.0%  kappa 0.56  macroF1  69.5  PosF1 68 NetF1 55 NegF1 86
+  qwen2.5:14b-krisis-ram-v2 [judge]          acc  77.0%  kappa 0.57  macroF1  69.8  PosF1 67 NetF1 56 NegF1 87
+  qwen2.5:7b-krisis-ram [judge]              acc  74.5%  kappa 0.53  macroF1  66.5  PosF1 62 NetF1 51 NegF1 87
+
+== Acuan Konsensus (n=165)
+  qwen asli (run 30 mnt)                     acc  83.6%  kappa 0.66  macroF1  74.8  PosF1 70 NetF1 62 NegF1 92
+  qwen2.5:14b-krisis-ram [full]              acc  84.2%  kappa 0.69  macroF1  80.1  PosF1 84 NetF1 67 NegF1 90
+  qwen2.5:14b-krisis-ram-v2 [judge]          acc  85.5%  kappa 0.71  macroF1  80.3  PosF1 81 NetF1 69 NegF1 91
+  qwen2.5:7b-krisis-ram [judge]              acc  82.4%  kappa 0.64  macroF1  74.6  PosF1 72 NetF1 61 NegF1 91
+
+== Kecepatan (konkurensi 4)
+  qwen2.5:14b-krisis-ram [full]              1.76 dtk/item, output rata 53 tok
+  qwen2.5:14b-krisis-ram-v2 [judge]          1.16 dtk/item, output rata 27 tok
+  qwen2.5:7b-krisis-ram [judge]              0.53 dtk/item, output rata 27 tok

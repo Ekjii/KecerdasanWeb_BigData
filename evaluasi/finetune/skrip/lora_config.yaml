@@ -1,0 +1,21 @@
+model: /Users/xsmac/.cache/huggingface/hub/models--mlx-community--Qwen2.5-14B-Instruct-4bit/snapshots/dad510143ae5cdb1466778bde3161460f9e9f604
+train: true
+data: /private/tmp/claude-501/s/807917444443/scratchpad/ft/data
+fine_tune_type: lora
+mask_prompt: true
+num_layers: 16
+batch_size: 1
+iters: 1380
+learning_rate: 2.0e-5
+steps_per_report: 10
+steps_per_eval: 230
+val_batches: -1
+save_every: 100
+max_seq_length: 1024
+grad_checkpoint: true
+seed: 30
+adapter_path: /private/tmp/claude-501/s/807917444443/scratchpad/ft/adapters
+lora_parameters:
+  rank: 8
+  scale: 20.0
+  dropout: 0.05
