@@ -48,7 +48,7 @@ sentimen, sedangkan ringkasan cukup pakai model kecil 3B (5–6× lebih cepat). 
 | `n8n/workflow_sentimenlab_crawler.json` | Crawler multi-source (YouTube, Hacker News, Google News, Bluesky, Mastodon; Reddit menunggu persetujuan Reddit for Researchers) yang dijalankan app Sentimen Lab untuk topik bebas; permintaan & API key lewat env, hasil mentah ke `database/sentimenlab_crawl/` |
 | `mac-app/` | Source app macOS **Sentimen Lab** (SwiftUI): analisis sentimen topik bebas lewat chat, crawling via workflow n8n di atas, klasifikasi multi-model Ollama otomatis. Build: `mac-app/build.sh` |
 | `evaluasi/` | Uji akurasi klasifikasi (vs label Claude & Gemini) + fine-tune LoRA model penilai `qwen2.5:14b-krisis-ram`; laporan di `evaluasi/LAPORAN_AKURASI.md` |
-| `database/krisis_ram_komentar.csv` | **Dataset utama**: 2.663 komentar asli + sentimen (YouTube, HN, Bluesky, Mastodon) |
+| `database/krisis_ram_komentar.csv` | **Dataset utama**: 2.674 komentar asli + sentimen (YouTube, HN, Bluesky, Mastodon) |
 | `database/krisis_ram_berita.csv` | Dataset acuan: 149 judul berita + sentimen (Google News, HN Stories) |
 | `database/youtube/youtube_komentar_crawl.csv` | Versi awal: hasil workflow YouTube terpisah (tidak dipakai workflow utama lagi) |
 | `dashboard/app.py` | Dashboard lokal (Streamlit) |
@@ -60,12 +60,14 @@ sentimen, sedangkan ringkasan cukup pakai model kecil 3B (5–6× lebih cepat). 
 
 ## Asal dataset di `database/`
 
-Dataset yang ada di repo adalah hasil **run Lengkap** tanggal 7 Des 2026 (durasi 81,5 menit):
+Dataset yang ada di repo adalah hasil **run Lengkap** tanggal 7–8 Des 2026 (durasi ±106 menit), dijalankan dari app Sentimen Lab dengan preset Krisis RAM:
 
-- **Crawling lewat n8n**, dengan node crawler yang sama dengan workflow tugas di atas (dipanggil app Sentimen Lab). Sumbernya YouTube, Hacker News, Bluesky, Mastodon, dan Google News.
-- 3.125 item terkumpul, 313 dibuang karena dinilai tidak relevan, 2.812 dianalisis (2.663 komentar + 149 berita), 0 gagal.
+- **Crawling lewat n8n**, dengan node crawler yang sama dengan workflow tugas di atas. Sumbernya YouTube, Hacker News, Bluesky, Mastodon, dan Google News.
+- 3.119 item unik terkumpul, 299 dibuang karena dinilai tidak relevan, 2.820 dianalisis (2.674 komentar + 146 berita), 0 gagal.
 - **Klasifikasi multi-model Ollama lokal:** `qwen2.5:14b-krisis-ram` menilai sentimen & aspek, `qwen2.5:3b` meringkas komentar > 25 kata.
-- Hasil: Negatif 1.293 (49%), Netral 1.160 (44%), Positif 210 (8%).
+- Komentar per sumber: YouTube 937, Hacker News 827, Bluesky 732, Mastodon 178.
+- Hasil: Negatif 1.272 (48%), Netral 1.152 (43%), Positif 250 (9%).
+- Cek konsistensi dengan run Lengkap sebelumnya (7 Des siang, 2.663 komentar): 2.341 komentar muncul di kedua run, dan 99,9% label sentimen & aspeknya sama. Bedanya terutama dari 317 komentar YouTube baru (video yang terpilih berbeda).
 
 Menjalankan `./jalankan_n8n.sh execute` memakai alur yang sama dan **menimpa** kedua CSV dengan hasil crawling terbaru
 (jumlahnya bisa beda karena komentar di internet terus bertambah). Untuk uji cepat tanpa menimpa dataset, arahkan

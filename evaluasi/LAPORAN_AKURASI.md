@@ -180,7 +180,7 @@ Klasifikasi jadi sekitar **2× lebih cepat**, dan akurasinya naik. Pada 200 kome
 
 ## Uji 5: uji ulang pipeline multi-model di dataset tugas final (7 Des 2026)
 
-**Yang diuji:** label yang benar-benar tersimpan di `database/krisis_ram_komentar.csv` (run Lengkap, 2.663 komentar).
+**Yang diuji:** label yang benar-benar tersimpan di `database/krisis_ram_komentar.csv` (run Lengkap 7 Des siang, 2.663 komentar). Dataset di repo kemudian diganti run Lengkap 7–8 Des (2.674 komentar, alur & model sama): 176 dari 200 sampel Uji 5 ada di dataset baru dan labelnya 100% sama, jadi hasil Uji 5 tetap berlaku. Label yang diuji disimpan di `uji5/kunci_qwen.csv`.
 Label itu dibuat pipeline **multi-model lokal**:
 - penilai `qwen2.5:14b-krisis-ram` (model Uji 4) untuk sentimen, aspek, dan relevansi;
 - peringkas `qwen2.5:3b` untuk `teks_ringkas`.

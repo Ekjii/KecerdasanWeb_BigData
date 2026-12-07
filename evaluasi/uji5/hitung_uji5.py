@@ -1,5 +1,5 @@
 """Uji 5: label pipeline multi-model lokal (qwen2.5:14b-krisis-ram + qwen2.5:3b) vs Claude, Gemini, dan konsensus.
-Label qwen = label yang benar-benar tersimpan di dataset tugas (database/krisis_ram_komentar.csv).
+Label qwen = label yang tersimpan di dataset tugas saat sampel diambil (run Lengkap 7 Des siang), disalin ke kunci_qwen.csv.
 Jalankan: ~/.venvs/krisis-ram/bin/python evaluasi/uji5/hitung_uji5.py
 """
 import csv
