@@ -1,6 +1,10 @@
-# Evaluasi Akurasi Klasifikasi Sentimen (qwen2.5:14b)
+# Evaluasi Akurasi Klasifikasi Sentimen (Ollama lokal)
 
-**Data yang diuji:** seluruh `database/krisis_ram_komentar.csv`, yaitu 220 komentar asli (YouTube 140, Hacker News 80) hasil workflow n8n tugas.
+> **Ringkasan terbaru ada di [Uji 5](#uji-5-uji-ulang-pipeline-multi-model-di-dataset-tugas-final-7-des-2026)**: pipeline multi-model lokal di dataset tugas final, dibandingkan dengan Claude dan Gemini.
+
+## Uji 1: dataset tugas versi awal
+
+**Data yang diuji:** seluruh `database/krisis_ram_komentar.csv` versi awal, yaitu 220 komentar asli (YouTube 140, Hacker News 80) hasil workflow n8n tugas. Dataset ini sudah diganti hasil run Lengkap (lihat Uji 5).
 **Model yang diuji:** qwen2.5:14b lewat Ollama lokal (temperature 0, output JSON).
 **Pembanding:** label independen dari Claude Opus 5.5.
 - Claude melabeli 220 komentar yang sama **tanpa melihat label qwen** (blind).
@@ -173,6 +177,105 @@ Klasifikasi jadi sekitar **2× lebih cepat**, dan akurasinya naik. Pada 200 kome
 **Yang belum dikerjakan**
 - Requant layer Q8_0 di model 14B ke Q4_K_M. Butuh `llama-quantize`, yang tidak terpasang. Efek yang diharapkan: model 10 → 9 GB, sedikit lebih cepat.
 - `OLLAMA_NUM_PARALLEL=4` dipasang lewat `launchctl setenv`, jadi hilang setelah restart Mac. Tanpa setting ini, app tetap jalan, hanya lebih lambat karena Ollama mengantrekan permintaan.
+
+## Uji 5: uji ulang pipeline multi-model di dataset tugas final (7 Des 2026)
+
+**Yang diuji:** label yang benar-benar tersimpan di `database/krisis_ram_komentar.csv` (run Lengkap, 2.663 komentar).
+Label itu dibuat pipeline **multi-model lokal**:
+- penilai `qwen2.5:14b-krisis-ram` (model Uji 4) untuk sentimen, aspek, dan relevansi;
+- peringkas `qwen2.5:3b` untuk `teks_ringkas`.
+
+Alur yang sama sekarang juga dipakai workflow n8n tugas.
+
+**Sampel:** 200 komentar acak berlapis per sumber (`uji5/buat_sampel.py`, seed 5).
+- Komentar yang pernah masuk data latih fine-tune atau sampel uji lama **dibuang dulu**, dicek dari teksnya. Ada 791 komentar yang dibuang, sisanya 1.872 komentar.
+- Mastodon hanya punya 41 komentar yang belum pernah dipakai, jadi semuanya diambil. Kekurangannya dibagi rata ke sumber lain: YouTube 53, HN 53, Bluesky 53, Mastodon 41.
+
+**Pembanding**
+- Claude Opus 5.5 dan Gemini melabeli sampel yang sama **tanpa melihat label qwen**.
+- Panduannya sama persis dengan prompt pipeline (`uji5/PROMPT-GEMINI.md`).
+- Konsensus = komentar yang label Claude dan Gemini-nya sama.
+
+| Acuan | n | Akurasi qwen | κ | Macro-F1 (CI 95% bootstrap) |
+|---|---:|---:|---:|---:|
+| Claude | 200 | 78,5% (157/200, ±5,7%) | 0,63 | 75,3% (66,9–82,1%) |
+| Gemini | 200 | 77,5% (155/200, ±5,8%) | 0,61 | 72,9% (63,9–80,5%) |
+| **Konsensus Claude+Gemini** | **179** | **81,6%** (146/179, ±5,7%) | **0,68** | **77,5%** (68,7–84,8%) |
+| *Gemini vs Claude (sesama pembanding)* | 200 | 89,5% | 0,82 | 89,3% |
+
+Distribusi label di sampel:
+- qwen: Negatif 95, Netral 93, Positif 12.
+- Claude: Negatif 93, Netral 83, Positif 24.
+- Gemini: Negatif 88, Netral 91, Positif 21.
+
+**Per kelas vs konsensus**
+
+| Kelas | Precision | Recall | F1 |
+|---|---:|---:|---:|
+| Positif | 100,0% | 50,0% | 66,7% |
+| Netral | 77,6% | 85,7% | 81,5% |
+| Negatif | 83,3% | 85,4% | 84,3% |
+
+**Confusion matrix vs konsensus** (baris = konsensus, kolom = qwen)
+
+| | qwen Positif | qwen Netral | qwen Negatif |
+|---|---:|---:|---:|
+| **Positif** | 10 | 7 | 3 |
+| **Netral** | 0 | 66 | 11 |
+| **Negatif** | 0 | 12 | 70 |
+
+Akurasi per sumber:
+- vs konsensus: YouTube 83,0%, Hacker News 80,4%, Bluesky 87,0%, Mastodon 75,0%.
+- vs Gemini: YouTube 83,0%, Hacker News 69,8%, Bluesky 83,0%, Mastodon 73,2%.
+
+**Per kelas vs Claude**
+
+| Kelas | Precision | Recall | F1 |
+|---|---:|---:|---:|
+| Positif | 100,0% | 50,0% | 66,7% |
+| Netral | 74,2% | 83,1% | 78,4% |
+| Negatif | 80,0% | 81,7% | 80,9% |
+
+**Confusion matrix vs Claude** (baris = Claude, kolom = qwen)
+
+| | qwen Positif | qwen Netral | qwen Negatif |
+|---|---:|---:|---:|
+| **Positif** | 12 | 7 | 5 |
+| **Netral** | 0 | 69 | 14 |
+| **Negatif** | 0 | 17 | 76 |
+
+Akurasi per sumber vs Claude: YouTube 73,6%, Hacker News 83,0%, Bluesky 81,1%, Mastodon 75,6%.
+
+**Pola ketidaksesuaian dengan Claude (43 komentar)**. Polanya sama dengan Gemini.
+- **Berita faktual soal harga naik → qwen Netral, Claude Negatif (±10 kasus).** Contohnya postingan berita "Nanya raising DRAM contract prices 20%" dan "HBM4 prices could triple". Panduannya menyebut "harga naik" sebagai Negatif, tapi model membacanya sebagai informasi faktual.
+- **Kalimat harapan/saran → qwen Negatif, Claude Positif (5 kasus).** Contohnya "semoga lekas normal lagi harga RAM" dan "ada saatnya gelembung itu pecah". Model menangkap keluhan di baliknya, sedangkan panduan menghitung harapan sebagai Positif.
+- **Candaan dan komentar di luar topik → qwen Negatif, Claude Netral (±6 kasus).**
+- **Positif tidak pernah salah tebak** (precision 100%). Kalau qwen bilang Positif, Claude selalu setuju. Kelemahannya ada di recall: setengah komentar Positif terbaca Netral/Negatif.
+- Salah arah (Positif↔Negatif) hanya 5 dari 200, semuanya kalimat harapan/saran di atas.
+
+**Dibanding Uji 4** (model penilai sama, sampel beda)
+
+| Model penilai `qwen2.5:14b-krisis-ram` | vs Claude macro-F1 | vs Gemini macro-F1 | vs konsensus akurasi | κ | macro-F1 |
+|---|---:|---:|---:|---:|---:|
+| Uji 4: 200 komentar sampel lama | 75,9% | 69,8% | 85,5% | 0,71 | 80,3% |
+| **Uji 5: 200 komentar dataset final** | **75,3%** | **72,9%** | **81,6%** | **0,68** | **77,5%** |
+
+Ringkasnya:
+- Terhadap Claude dan Gemini, angkanya **stabil**: selisihnya masih di dalam rentang CI.
+- Terhadap konsensus, akurasinya turun 3,9 poin. Kemungkinan karena konsensus Uji 5 mencakup lebih banyak komentar (179 vs 165), termasuk kasus perbatasan yang di Uji 4 tersaring karena Claude dan Gemini tidak sepakat.
+- Claude dan Gemini lebih sering sepakat di Uji 5: 89,5% (κ 0,82), naik dari 82,5% (κ 0,69) di Uji 4.
+- Jadi performa model penilai tetap terjaga di data baru yang tidak pernah dilihat saat training.
+- Selisihnya dengan dua model cloud masih ada, tapi pipeline ini **100% lokal**.
+
+**Kecepatan pipeline multi-model:** run Lengkap 2.812 item selesai dalam 81,5 menit, termasuk crawling, klasifikasi, ringkasan, dan kesimpulan. Rata-ratanya 1,74 detik/item, 100% lokal di Mac.
+
+**File Uji 5** (`evaluasi/uji5/`)
+- `buat_sampel.py`: membuat sampel.
+- `komentar_uji5_200.csv`: teks tanpa label, untuk pembanding.
+- `kunci_qwen.csv`: label pipeline.
+- `label_claude.csv`, `hasil_gemini.csv`: label pembanding.
+- `PROMPT-GEMINI.md`: prompt untuk Gemini.
+- `hitung_uji5.py`: menghitung semua metrik di atas.
 
 ## Catatan metodologi (penting disampaikan)
 
