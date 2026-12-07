@@ -52,3 +52,7 @@ Build di-cache di `~/Library/Caches/SentimenLab-build` (di luar iCloud). Ikon di
 | `Services.swift` | Start & monitor Ollama, n8n, koneksi internet |
 | `Support.swift` | Preferensi, API key (file lokal), HTTP retry, util teks/tanggal |
 | `Views/` | Beranda, form analisis, progres, dashboard, pengaturan, komponen |
+
+## Logo sumber
+
+`Resources/Logos/` berisi logo resmi YouTube, Hacker News, Google News, Bluesky, Mastodon, dan Reddit, diambil dari situs masing-masing. Logo cuma dipakai buat menandai asal data di app. Semua merek dan logo milik pemiliknya masing-masing.

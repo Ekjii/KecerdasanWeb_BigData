@@ -26,7 +26,7 @@ struct HomeView: View {
         }
         .navigationTitle("Beranda")
         .toolbar {
-            ToolbarItem {
+            ToolbarItem(placement: .primaryAction) {
                 Button { Task { await services.refreshAll() } } label: { Label("Periksa ulang", systemImage: "arrow.clockwise") }
                     .help("Periksa ulang status layanan (Shift+Cmd+R)")
             }
@@ -37,50 +37,33 @@ struct HomeView: View {
     // MARK: Hero
 
     private var hero: some View {
-        ZStack(alignment: .bottomLeading) {
-            RoundedRectangle(cornerRadius: 20, style: .continuous).fill(Brand.gradient)
-            Canvas { ctx, size in
-                // ornamen batang chart tipis
-                let bars: [(CGFloat, Color)] = [(0.55, .white.opacity(0.18)), (0.8, .white.opacity(0.25)), (0.4, .white.opacity(0.15)),
-                                                (0.95, .white.opacity(0.3)), (0.65, .white.opacity(0.2)), (0.75, .white.opacity(0.22))]
-                let w: CGFloat = 22, gap: CGFloat = 12
-                for (i, b) in bars.enumerated() {
-                    let h = size.height * 0.7 * b.0
-                    let x = size.width - CGFloat(bars.count - i) * (w + gap) - 20
-                    ctx.fill(Path(roundedRect: CGRect(x: x, y: size.height - h - 20, width: w, height: h), cornerRadius: 6), with: .color(b.1))
+        VStack(alignment: .leading, spacing: 14) {
+            HStack(spacing: 14) {
+                GlassIcon(symbol: "waveform.badge.magnifyingglass", size: 56, tint: .accentColor)
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("Sentimen Lab").font(.system(size: 30, weight: .bold))
+                    Text("Crawl opini publik lewat API resmi, lalu simpulkan sisi positif, netral, dan negatifnya dengan LLM lokal. Semua berjalan di Mac ini.")
+                        .font(.title3).foregroundStyle(.secondary).frame(maxWidth: 680, alignment: .leading)
                 }
             }
-            VStack(alignment: .leading, spacing: 10) {
-                HStack(spacing: 8) {
-                    Image(systemName: "waveform.badge.magnifyingglass").font(.title2)
-                    Text("Sentimen Lab").font(.system(size: 30, weight: .bold, design: .rounded))
-                }
-                Text("Crawl opini publik dari YouTube, Hacker News, Bluesky, Mastodon & berita, lalu simpulkan sisi positif, netral, dan negatifnya dengan LLM lokal. Semua berjalan di Mac ini.")
-                    .font(.title3).opacity(0.92).frame(maxWidth: 640, alignment: .leading)
-                HStack(spacing: 10) {
-                    Button { model.route = .chat } label: {
-                        Label("Tanya lewat chat", systemImage: "bubble.left.and.text.bubble.right").padding(.horizontal, 6)
-                    }
-                    .buttonStyle(.borderedProminent).tint(.white).foregroundStyle(Brand.indigo).controlSize(.large)
-                    Button { model.route = .new } label: {
-                        Label("Analisis lanjutan", systemImage: "slider.horizontal.3")
-                    }
-                    .buttonStyle(.bordered).tint(.white).controlSize(.large)
-                    Button { model.draft = presetRAM(); model.route = .new } label: {
-                        Label("Preset: Krisis RAM", systemImage: "memorychip")
-                    }
-                    .buttonStyle(.bordered).tint(.white).controlSize(.large)
-                    Button { model.importTaskDataset() } label: {
-                        Label("Buka dataset tugas (n8n)", systemImage: "tray.and.arrow.down")
-                    }
-                    .buttonStyle(.bordered).tint(.white).controlSize(.large)
-                }
-                .padding(.top, 4)
+            HStack(spacing: 6) {
+                ForEach(["YouTube", "Hacker News", "Google News", "Bluesky", "Mastodon"], id: \.self) { SourceChip(source: $0) }
             }
-            .foregroundStyle(.white)
-            .padding(26)
+            HStack(spacing: 10) {
+                Button { model.route = .chat } label: {
+                    Label("Tanya lewat chat", systemImage: "bubble.left.and.text.bubble.right")
+                }
+                .buttonStyle(.glassProminent)
+                Button { model.route = .new } label: { Label("Analisis lanjutan", systemImage: "slider.horizontal.3") }
+                    .buttonStyle(.glass)
+                Button { model.draft = presetRAM(); model.route = .new } label: { Label("Preset: Krisis RAM", systemImage: "memorychip") }
+                    .buttonStyle(.glass)
+                Button { model.importTaskDataset() } label: { Label("Buka dataset tugas (n8n)", systemImage: "tray.and.arrow.down") }
+                    .buttonStyle(.glass)
+            }
+            .controlSize(.large)
         }
-        .frame(height: 230)
+        .padding(.vertical, 8)
     }
 
     private func presetRAM() -> RunConfig {
@@ -100,7 +83,7 @@ struct HomeView: View {
             if services.ollama == .running {
                 HStack(spacing: 6) {
                     Image(systemName: services.modelReady ? "checkmark.seal.fill" : "exclamationmark.triangle.fill")
-                        .foregroundStyle(services.modelReady ? .green : .orange)
+                        .foregroundStyle(services.modelReady ? Color.accentColor : .orange)
                     Text(Pref.defaultModel).font(.callout.monospaced())
                     Text(services.modelReady ? "siap" : "belum diunduh").font(.caption).foregroundStyle(.secondary)
                 }
@@ -136,8 +119,15 @@ struct HomeView: View {
 
     private var internetCard: some View {
         ServiceCard(title: "Sumber data", symbol: "globe", status: services.internet,
-                    lines: ["HN · Google News · Bluesky · Mastodon", ApiKeys.youtubeKey == nil ? "YouTube: API key belum diisi" : "YouTube Data API: siap",
-                             ApiKeys.redditReady ? "Reddit Data API: siap" : "Reddit: menunggu persetujuan RFR"]) {
+                    lines: [ApiKeys.youtubeKey == nil ? "YouTube: API key belum diisi" : "YouTube Data API: siap",
+                            ApiKeys.redditReady ? "Reddit Data API: siap" : "Reddit: menunggu persetujuan RFR"]) {
+            HStack(spacing: 8) {
+                ForEach(["YouTube", "Hacker News", "Google News", "Bluesky", "Mastodon", "Reddit"], id: \.self) { src in
+                    SourceLogo(source: src, size: 16)
+                        .opacity(src == "Reddit" && !ApiKeys.redditReady ? 0.35 : 1)
+                        .help(src)
+                }
+            }
             if ApiKeys.youtubeKey == nil {
                 SettingsLink { Text("Isi API key YouTube…") }
             }
@@ -170,9 +160,7 @@ struct HomeView: View {
 
     private func step(_ symbol: String, _ title: String, _ desc: String) -> some View {
         VStack(spacing: 6) {
-            Image(systemName: symbol).font(.title2).foregroundStyle(Brand.gradient)
-                .frame(width: 44, height: 44)
-                .background(Circle().fill(Brand.indigo.opacity(0.1)))
+            GlassIcon(symbol: symbol, size: 44)
             Text(title).font(.callout.weight(.semibold))
             Text(desc).font(.caption).foregroundStyle(.secondary).multilineTextAlignment(.center).lineLimit(3)
         }
@@ -210,8 +198,7 @@ struct ServiceCard<Actions: View>: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 10) {
-                Image(systemName: symbol).font(.title3).foregroundStyle(Brand.indigo)
-                    .frame(width: 34, height: 34).background(RoundedRectangle(cornerRadius: 9).fill(Brand.indigo.opacity(0.1)))
+                GlassIcon(symbol: symbol, size: 34)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(title).font(.headline)
                     HStack(spacing: 6) {
@@ -224,7 +211,7 @@ struct ServiceCard<Actions: View>: View {
             }
             ForEach(lines, id: \.self) { Text($0).font(.caption).foregroundStyle(.secondary) }
             Spacer(minLength: 0)
-            actions.controlSize(.small)
+            actions.controlSize(.small).buttonStyle(.glass)
         }
         .frame(maxWidth: .infinity, minHeight: 150, alignment: .topLeading)
         .card()
@@ -241,7 +228,7 @@ struct RunCard: View {
             HStack {
                 Text(run.judul).font(.headline).lineLimit(1)
                 Spacer()
-                Pill(text: run.status.rawValue, tint: run.status == .dibatalkan ? .orange : Brand.indigo)
+                Pill(text: run.status.rawValue, tint: run.status == .dibatalkan ? .orange : .secondary)
             }
             Text(run.dibuat, format: .dateTime.day().month().year().hour().minute())
                 .font(.caption).foregroundStyle(.secondary)
@@ -258,6 +245,7 @@ struct RunCard: View {
             }
         }
         .card()
+        .textSelection(.disabled)   // kartu bisa diklik untuk membuka hasil
         .scaleEffect(hover ? 1.015 : 1)
         .animation(.snappy(duration: 0.2), value: hover)
         .onHover { hover = $0 }

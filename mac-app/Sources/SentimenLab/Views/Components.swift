@@ -1,22 +1,26 @@
+import AppKit
 import SwiftUI
 
-// MARK: - Gaya dasar
+// MARK: - Gaya dasar (bahasa desain Apple: Liquid Glass untuk kontrol, konten polos, warna seperlunya)
 
+/// Satu warna aksen (warna aksen sistem macOS) untuk tombol, ikon tombol, dan penanda aktif.
+/// Selain itu semua netral; warna isi lain hanya hijau/putih/merah untuk sentimen.
 enum Brand {
-    static let indigo = Color(hex: 0x5B5BD6)
-    static let violet = Color(hex: 0x8E4EC6)
-    static let gradient = LinearGradient(colors: [indigo, violet], startPoint: .topLeading, endPoint: .bottomTrailing)
-    static let card = Color(nsColor: .controlBackgroundColor)
+    static let indigo = Color.accentColor
+    static let violet = Color.accentColor
+    static let gradient = Color.accentColor
+    static let card = Color.primary.opacity(0.045)
 }
 
+/// Kartu konten gaya macOS 26: latar abu tipis, sudut membulat kontinu, tanpa bayangan.
+/// Liquid Glass dipakai di lapisan kontrol/navigasi (toolbar, tombol, input), bukan di konten, sesuai HIG.
 struct CardStyle: ViewModifier {
     var padding: CGFloat = 16
     func body(content: Content) -> some View {
         content
             .padding(padding)
-            .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(Brand.card))
-            .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).strokeBorder(Color.primary.opacity(0.07)))
-            .shadow(color: .black.opacity(0.04), radius: 6, y: 2)
+            .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(Brand.card))
+            .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(Color.primary.opacity(0.06), lineWidth: 0.5))
     }
 }
 
@@ -31,11 +35,64 @@ struct SectionTitle: View {
 
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: 8) {
-            if let symbol { Image(systemName: symbol).foregroundStyle(Brand.indigo) }
+            if let symbol { Image(systemName: symbol).foregroundStyle(.secondary) }
             Text(title).font(.headline)
             if let subtitle { Text(subtitle).font(.subheadline).foregroundStyle(.secondary) }
             Spacer(minLength: 0)
         }
+    }
+}
+
+/// Ikon bulat berlapis Liquid Glass (pengganti kotak gradien warna-warni).
+struct GlassIcon: View {
+    let symbol: String
+    var size: CGFloat = 34
+    var tint: Color = .secondary
+
+    var body: some View {
+        Image(systemName: symbol)
+            .font(.system(size: size * 0.42, weight: .semibold))
+            .foregroundStyle(tint)
+            .frame(width: size, height: size)
+            .glassEffect(.regular, in: Circle())
+    }
+}
+
+// MARK: - Logo resmi sumber
+
+struct SourceLogo: View {
+    let source: String
+    var size: CGFloat = 14
+
+    var body: some View {
+        if let img = SourceKind.logo(for: source) {
+            Image(nsImage: img)
+                .resizable()
+                .interpolation(.high)
+                .aspectRatio(contentMode: .fit)
+                .frame(width: size, height: size)
+                .accessibilityLabel(source)
+        } else {
+            Image(systemName: "globe").font(.system(size: size * 0.85)).foregroundStyle(.secondary)
+                .frame(width: size, height: size)
+        }
+    }
+}
+
+/// Chip netral berisi logo + nama sumber.
+struct SourceChip: View {
+    let source: String
+    var count: Int?
+
+    var body: some View {
+        HStack(spacing: 5) {
+            SourceLogo(source: source, size: 13)
+            Text(count.map { "\($0)" } ?? source).monospacedDigit()
+        }
+        .font(.caption.weight(.medium))
+        .padding(.horizontal, 8).padding(.vertical, 4)
+        .background(Capsule().fill(Color.primary.opacity(0.06)))
+        .help(source)
     }
 }
 
@@ -105,8 +162,8 @@ struct SourceBadge: View {
     let source: String
 
     var body: some View {
-        HStack(spacing: 4) {
-            Image(systemName: SourceKind.symbol(for: source)).foregroundStyle(SourceKind.color(for: source))
+        HStack(spacing: 5) {
+            SourceLogo(source: source, size: 13)
             Text(source).lineLimit(1)
         }
         .font(.caption)
@@ -125,8 +182,8 @@ struct Pill: View {
         }
         .font(.caption.weight(.medium))
         .padding(.horizontal, 8).padding(.vertical, 4)
-        .foregroundStyle(tint)
-        .background(Capsule().fill(tint.opacity(0.12)))
+        .foregroundStyle(tint == .secondary ? Color.primary.opacity(0.75) : tint)
+        .background(Capsule().fill(tint == .secondary ? Color.primary.opacity(0.06) : tint.opacity(0.12)))
     }
 }
 
@@ -137,16 +194,12 @@ struct StatCard: View {
     let value: String
     var caption: String?
     var symbol: String
-    var tint: Color = Brand.indigo
+    var tint: Color = .secondary
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack {
-                Image(systemName: symbol)
-                    .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(.white)
-                    .frame(width: 26, height: 26)
-                    .background(RoundedRectangle(cornerRadius: 7).fill(tint.gradient))
+                GlassIcon(symbol: symbol, size: 28, tint: tint)
                 Text(title).font(.subheadline).foregroundStyle(.secondary)
                 Spacer(minLength: 0)
             }
@@ -187,7 +240,7 @@ struct ChipEditor: View {
     let title: String
     var hint: String = ""
     var placeholder: String = "Ketik lalu Enter…"
-    var tint: Color = Brand.indigo
+    var tint: Color = .secondary
     @Binding var values: [String]
     @State private var input = ""
 
@@ -215,8 +268,7 @@ struct ChipEditor: View {
                     }
                     .font(.callout)
                     .padding(.leading, 9).padding(.trailing, 7).padding(.vertical, 4)
-                    .background(Capsule().fill(tint.opacity(0.13)))
-                    .overlay(Capsule().strokeBorder(tint.opacity(0.25)))
+                    .background(Capsule().fill(Color.primary.opacity(0.07)))
                     .transition(.scale.combined(with: .opacity))
                 }
                 TextField(placeholder, text: $input)
@@ -226,8 +278,8 @@ struct ChipEditor: View {
                     .onSubmit(add)
             }
             .padding(8)
-            .background(RoundedRectangle(cornerRadius: 9).fill(Color(nsColor: .textBackgroundColor)))
-            .overlay(RoundedRectangle(cornerRadius: 9).strokeBorder(Color.primary.opacity(0.1)))
+            .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(Color(nsColor: .textBackgroundColor)))
+            .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(Color.primary.opacity(0.1)))
             if !hint.isEmpty { Text(hint).font(.caption).foregroundStyle(.secondary) }
         }
     }
@@ -285,7 +337,7 @@ struct ItemRow: View {
                     Text("·").foregroundStyle(.tertiary)
                     Text(item.tanggal).font(.caption).foregroundStyle(.secondary)
                     Spacer(minLength: 4)
-                    Pill(text: item.aspek, tint: Brand.indigo)
+                    Pill(text: item.aspek)
                     SentimentBadge(sentimen: item.sentimen)
                 }
                 Text(item.kategori == .komentar ? item.isi : item.judul)
@@ -294,6 +346,6 @@ struct ItemRow: View {
             }
         }
         .padding(10)
-        .background(RoundedRectangle(cornerRadius: 10).fill(Color.primary.opacity(0.035)))
+        .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(Color.primary.opacity(0.035)))
     }
 }

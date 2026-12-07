@@ -18,7 +18,7 @@ struct SentimenLabApp: App {
                 .frame(minWidth: 1080, minHeight: 700)
                 .task { await model.bootstrap() }
         }
-        .windowToolbarStyle(.unified(showsTitle: false))
+        .windowToolbarStyle(.unified)
         .defaultSize(width: 1360, height: 860)
         .commands {
             CommandGroup(replacing: .newItem) {

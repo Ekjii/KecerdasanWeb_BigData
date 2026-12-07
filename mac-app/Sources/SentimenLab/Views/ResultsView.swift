@@ -28,7 +28,7 @@ struct ResultsView: View {
     var body: some View {
         VStack(spacing: 0) {
             header
-                .padding(.horizontal, 24).padding(.top, 18).padding(.bottom, 12)
+                .padding(.horizontal, 24).padding(.top, 12).padding(.bottom, 10)
             Divider()
             Group {
                 switch tab {
@@ -53,6 +53,7 @@ struct ResultsView: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
         .navigationTitle(run.judul)
+        .navigationSubtitle(subtitle)
         .toolbar {
             ToolbarItem(placement: .principal) {
                 Picker("Tampilan", selection: $tab) {
@@ -62,7 +63,7 @@ struct ResultsView: View {
                 .labelStyle(.titleOnly)
                 .frame(width: 560)
             }
-            ToolbarItemGroup {
+            ToolbarItemGroup(placement: .primaryAction) {
                 Button {
                     var cfg = run.config
                     cfg.model = Pref.defaultModel
@@ -73,6 +74,9 @@ struct ResultsView: View {
                     .help("Muat konfigurasi analisis ini ke formulir untuk dijalankan ulang / diubah")
                 Button { exportCSV() } label: { Label("Ekspor CSV", systemImage: "square.and.arrow.up") }
                     .help("Ekspor komentar & berita ke CSV (skema sama dengan workflow n8n)")
+            }
+            ToolbarSpacer(.fixed, placement: .primaryAction)
+            ToolbarItem(placement: .primaryAction) {
                 Button(role: .destructive) { confirmDelete = true } label: { Label("Hapus", systemImage: "trash") }
                     .help("Hapus dari riwayat")
             }
@@ -82,38 +86,23 @@ struct ResultsView: View {
         } message: { Text("File CSV yang sudah diekspor tidak ikut terhapus.") }
     }
 
+    private var subtitle: String {
+        var parts = [run.dibuat.formatted(.dateTime.day().month(.wide).year().hour().minute())]
+        if run.durasi > 0 { parts.append(Dates.durasi(run.durasi)) }
+        parts.append(run.stats.modelKlasifikasi ?? run.config.model)
+        return parts.joined(separator: " · ")
+    }
+
     private var header: some View {
-        HStack(alignment: .center, spacing: 14) {
-            Image(systemName: run.status == .impor ? "tray.and.arrow.down.fill" : "chart.pie.fill")
-                .font(.title2).foregroundStyle(.white)
-                .frame(width: 46, height: 46).background(RoundedRectangle(cornerRadius: 12).fill(Brand.gradient))
-            VStack(alignment: .leading, spacing: 4) {
-                Text(run.judul).font(.title2.bold()).lineLimit(1)
-                HStack(spacing: 8) {
-                    Text(run.dibuat, format: .dateTime.day().month(.wide).year().hour().minute())
-                    if run.durasi > 0 { Text("· \(Dates.durasi(run.durasi))") }
-                    Text("· \(run.stats.modelKlasifikasi ?? run.config.model)")
-                }
-                .font(.callout).foregroundStyle(.secondary)
+        HStack(alignment: .center, spacing: 8) {
+            ForEach(run.stats.perSumber.sorted(by: { $0.value > $1.value }), id: \.key) { k, v in
+                SourceChip(source: k, count: v)
             }
             Spacer()
-            HStack(spacing: 6) {
-                ForEach(run.stats.perSumber.sorted(by: { $0.value > $1.value }), id: \.key) { k, v in
-                    HStack(spacing: 4) {
-                        Image(systemName: SourceKind.symbol(for: k)).foregroundStyle(SourceKind.color(for: k))
-                        Text("\(v)").monospacedDigit()
-                    }
-                    .font(.caption)
-                    .padding(.horizontal, 8).padding(.vertical, 4)
-                    .background(Capsule().fill(Color.primary.opacity(0.06)))
-                    .help(k)
-                }
-            }
             if let m = run.stats.mesin {
-                Pill(text: m == "n8n" ? "Crawling via n8n" : "Crawler bawaan", symbol: m == "n8n" ? "point.3.connected.trianglepath.dotted" : "gearshape",
-                     tint: m == "n8n" ? Color(hex: 0xEA4B71) : .secondary)
+                Pill(text: m == "n8n" ? "Crawling via n8n" : "Crawler bawaan", symbol: m == "n8n" ? "point.3.connected.trianglepath.dotted" : "gearshape")
             }
-            Pill(text: run.status.rawValue, tint: run.status == .dibatalkan ? .orange : Brand.indigo)
+            Pill(text: run.status.rawValue, tint: run.status == .dibatalkan ? .orange : .secondary)
         }
     }
 
@@ -155,7 +144,7 @@ struct SummaryTab: View {
                 HStack(alignment: .top, spacing: 18) {
                     DonutCard(items: base, open: openComments).frame(width: 380)
                     GroupBars(title: "Sentimen per source", symbol: "square.stack.3d.up",
-                              items: base, key: \.source, order: nil)
+                              items: base, key: \.source, order: nil, logos: true)
                 }
                 HStack(alignment: .top, spacing: 18) {
                     GroupBars(title: "Sentimen per aspek", symbol: "tag", items: base, key: \.aspek, order: run.config.aspek)
@@ -178,10 +167,10 @@ struct SummaryTab: View {
                      caption: "dari \(Set(base.map(\.source)).count) source · \(run.berita.count) berita acuan", symbol: "text.bubble.fill")
             ForEach(Sentimen.allCases) { s in
                 StatCard(title: s.rawValue, value: "\(Int((base.share(s) * 100).rounded()))%",
-                         caption: "\(base.count(s)) item", symbol: s.symbol, tint: s.color)
+                         caption: "\(base.count(s)) item", symbol: s.symbol, tint: s == .netral ? .secondary : s.color)
             }
             StatCard(title: "Aspek dominan", value: base.dominantAspek ?? "–",
-                     caption: base.dominantAspek.map { a in "\(base.filter { $0.aspek == a }.count) item" }, symbol: "tag.fill", tint: Brand.violet)
+                     caption: base.dominantAspek.map { a in "\(base.filter { $0.aspek == a }.count) item" }, symbol: "tag.fill")
         }
     }
 
@@ -292,6 +281,7 @@ struct DonutCard: View {
                         .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
+                    .textSelection(.disabled)
                     .onHover { hovered = $0 ? d.s : (hovered == d.s ? nil : hovered) }
                     .help("Lihat komentar \(d.s.rawValue.lowercased())")
                 }
@@ -310,6 +300,7 @@ struct GroupBars: View {
     let items: [AnalyzedItem]
     let key: KeyPath<AnalyzedItem, String>
     let order: [String]?
+    var logos = false
     @State private var showPercent = false
 
     private struct Row: Identifiable { let group: String; let s: Sentimen; let n: Int; let pct: Double; var id: String { group + s.rawValue } }
@@ -346,7 +337,19 @@ struct GroupBars: View {
             }
             .chartForegroundStyleScale(domain: Sentimen.allCases.map(\.rawValue), range: Sentimen.allCases.map(\.color))
             .chartLegend(position: .top, alignment: .trailing)
-            .chartYAxis { AxisMarks { _ in AxisValueLabel().font(.callout) } }
+            .chartYAxis {
+                AxisMarks { v in
+                    AxisValueLabel {
+                        if let g = v.as(String.self) {
+                            HStack(spacing: 5) {
+                                if logos { SourceLogo(source: g, size: 13) }
+                                Text(g)
+                            }
+                            .font(.callout)
+                        }
+                    }
+                }
+            }
             .frame(height: max(150, CGFloat(groups.count) * 46 + 40))
             .animation(.snappy, value: showPercent)
         }
@@ -427,8 +430,7 @@ struct TrendCard: View {
         }
         .padding(8)
         .frame(width: 140)
-        .background(RoundedRectangle(cornerRadius: 8).fill(.regularMaterial))
-        .shadow(radius: 4, y: 2)
+        .glassEffect(.regular, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
     }
 }
 
@@ -534,6 +536,7 @@ struct ItemsTable: View {
                         .overlay(Capsule().strokeBorder(on ? s.color.opacity(0.6) : .clear))
                     }
                     .buttonStyle(.plain)
+                    .textSelection(.disabled)
                 }
             }
 
@@ -545,7 +548,38 @@ struct ItemsTable: View {
         }
     }
 
+    private func copyText(_ ids: Set<NumberedItem.ID>) -> String {
+        rows.filter { ids.contains($0.id) }.sorted { $0.nomor < $1.nomor }.map { r in
+            mode == .komentar
+                ? "\(r.nomor)\t\(r.judul)\t\(r.isi)\t\(r.item.sentimen.rawValue)\t\(r.source)"
+                : "\(r.nomor)\t\(r.tanggal)\t\(r.judul)\t\(r.item.sentimen.rawValue)\t\(r.aspek)\t\(r.source)"
+        }.joined(separator: "\n")
+    }
+
+    private func copy(_ text: String) {
+        NSPasteboard.general.clearContents()
+        NSPasteboard.general.setString(text, forType: .string)
+    }
+
     @ViewBuilder private var table: some View {
+        tableBody
+            .textSelection(.disabled)   // klik memilih baris; teks disalin lewat Cmd+C, menu klik kanan, atau panel detail
+            .contextMenu(forSelectionType: NumberedItem.ID.self) { ids in
+                if let id = ids.first, let r = rows.first(where: { $0.id == id }), ids.count == 1 {
+                    if mode == .komentar { Button("Salin isi komentar") { copy(r.isi) } }
+                    Button("Salin judul berita") { copy(r.judul) }
+                    Button("Salin ringkasan") { copy(r.item.ringkas) }
+                }
+                Button(ids.count > 1 ? "Salin \(ids.count) baris" : "Salin baris") { copy(copyText(ids)) }
+                    .disabled(ids.isEmpty)
+            }
+            .onCopyCommand {
+                guard let id = selection else { return [] }
+                return [NSItemProvider(object: copyText([id]) as NSString)]
+            }
+    }
+
+    @ViewBuilder private var tableBody: some View {
         switch mode {
         case .komentar:
             Table(filtered, selection: $selection, sortOrder: $sort) {
@@ -598,14 +632,14 @@ struct DetailPanel: View {
                 VStack(alignment: .leading, spacing: 4) {
                     Text("Ringkasan LLM").font(.caption.weight(.semibold)).foregroundStyle(.secondary)
                     HStack(alignment: .top, spacing: 8) {
-                        Image(systemName: "text.quote").foregroundStyle(Brand.violet)
+                        Image(systemName: "text.quote").foregroundStyle(.secondary)
                         Text(it.ringkas).textSelection(.enabled)
                     }
                     .padding(10)
-                    .background(RoundedRectangle(cornerRadius: 8).fill(Brand.violet.opacity(0.08)))
+                    .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(Color.primary.opacity(0.05)))
                 }
                 Grid(alignment: .leading, horizontalSpacing: 14, verticalSpacing: 8) {
-                    GridRow { Text("Aspek").foregroundStyle(.secondary); Pill(text: it.aspek, tint: Brand.indigo) }
+                    GridRow { Text("Aspek").foregroundStyle(.secondary); Pill(text: it.aspek) }
                     GridRow { Text("Tanggal").foregroundStyle(.secondary); Text(it.tanggal).monospacedDigit() }
                     GridRow { Text("Engagement").foregroundStyle(.secondary); Text("\(it.engagement)").monospacedDigit() }
                     GridRow { Text("ID").foregroundStyle(.secondary); Text(it.id).font(.caption.monospaced()).textSelection(.enabled) }
@@ -653,19 +687,19 @@ struct MethodTab: View {
                             : run.stats.mesin == "bawaan" ? "Crawler bawaan app (cadangan saat n8n tidak tersedia)" : "Workflow n8n tugas (impor CSV)")
                         GridRow {
                             Text("Kata kunci EN").foregroundStyle(.secondary)
-                            FlowLayout { ForEach(c.keywordsEN, id: \.self) { Pill(text: $0, tint: Brand.indigo) } }
+                            FlowLayout { ForEach(c.keywordsEN, id: \.self) { Pill(text: $0) } }
                         }
                         GridRow {
                             Text("Kata kunci ID").foregroundStyle(.secondary)
-                            FlowLayout { ForEach(c.keywordsID, id: \.self) { Pill(text: $0, tint: .teal) } }
+                            FlowLayout { ForEach(c.keywordsID, id: \.self) { Pill(text: $0) } }
                         }
                         GridRow {
                             Text("Filter judul").foregroundStyle(.secondary)
-                            FlowLayout { ForEach(c.filterTerms, id: \.self) { Pill(text: $0, tint: .orange) } }
+                            FlowLayout { ForEach(c.filterTerms, id: \.self) { Pill(text: $0) } }
                         }
                         GridRow {
                             Text("Aspek").foregroundStyle(.secondary)
-                            FlowLayout { ForEach(c.aspek, id: \.self) { Pill(text: $0, tint: Brand.violet) } }
+                            FlowLayout { ForEach(c.aspek, id: \.self) { Pill(text: $0) } }
                         }
                     }
                     .font(.callout)
@@ -674,10 +708,11 @@ struct MethodTab: View {
                 VStack(alignment: .leading, spacing: 10) {
                     HStack {
                         SectionTitle(title: "Prompt sistem", symbol: "text.quote")
-                        Button("Salin") {
+                        Button { 
                             NSPasteboard.general.clearContents()
                             NSPasteboard.general.setString(c.systemPrompt(), forType: .string)
-                        }
+                        } label: { Label("Salin", systemImage: "doc.on.doc") }
+                            .buttonStyle(.glass).controlSize(.small)
                     }
                     Text(c.systemPrompt()).font(.system(.callout, design: .monospaced)).textSelection(.enabled)
                         .frame(maxWidth: .infinity, alignment: .leading)
@@ -706,9 +741,9 @@ struct MethodTab: View {
     private var funnel: some View {
         let s = run.stats
         let steps: [(String, Int, Color)] = [
-            ("Terkumpul setelah filter", s.dikumpulkan, Brand.indigo),
-            ("Dianalisis LLM", s.dianalisis, Brand.violet),
-            ("Relevan (masuk dataset)", run.items.count, .green),
+            ("Terkumpul setelah filter", s.dikumpulkan, Color.primary.opacity(0.18)),
+            ("Dianalisis LLM", s.dianalisis, Color.primary.opacity(0.3)),
+            ("Relevan (masuk dataset)", run.items.count, Color.accentColor),
         ]
         let maxV = max(1, steps.map(\.1).max() ?? 1)
         return VStack(alignment: .leading, spacing: 12) {
@@ -717,7 +752,7 @@ struct MethodTab: View {
                 VStack(alignment: .leading, spacing: 4) {
                     HStack { Text(st.0).font(.callout); Spacer(); Text("\(st.1)").font(.callout.bold().monospacedDigit()) }
                     GeometryReader { g in
-                        RoundedRectangle(cornerRadius: 5).fill(st.2.gradient)
+                        RoundedRectangle(cornerRadius: 6, style: .continuous).fill(st.2)
                             .frame(width: g.size.width * CGFloat(st.1) / CGFloat(maxV))
                     }
                     .frame(height: 12)
@@ -739,11 +774,18 @@ struct MethodTab: View {
             SectionTitle(title: "Item per source", symbol: "antenna.radiowaves.left.and.right")
             Chart(data, id: \.key) { d in
                 BarMark(x: .value("Jumlah", d.value), y: .value("Source", d.key))
-                    .foregroundStyle(SourceKind.color(for: d.key).gradient)
-                    .cornerRadius(4)
+                    .foregroundStyle(Color.primary.opacity(0.22))
+                    .cornerRadius(5)
                     .annotation(position: .trailing) { Text("\(d.value)").font(.caption.monospacedDigit()) }
             }
             .chartXAxis(.hidden)
+            .chartYAxis {
+                AxisMarks { v in
+                    AxisValueLabel {
+                        if let k = v.as(String.self) { HStack(spacing: 5) { SourceLogo(source: k, size: 13); Text(k) } }
+                    }
+                }
+            }
             .frame(height: max(120, CGFloat(data.count) * 36))
         }
         .frame(maxWidth: .infinity)

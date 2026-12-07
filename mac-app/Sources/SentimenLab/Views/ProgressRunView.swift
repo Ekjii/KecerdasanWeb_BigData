@@ -38,6 +38,23 @@ struct ProgressRunView: View {
                 .frame(maxWidth: .infinity)
             }
             .navigationTitle("Proses analisis")
+            .navigationSubtitle(runner.config?.topik ?? "")
+            .toolbar {
+                if runner.isRunning {
+                    ToolbarItem(placement: .primaryAction) {
+                        Button(role: .destructive) { confirmCancel = true } label: { Label("Batalkan", systemImage: "stop.fill") }
+                            .labelStyle(.titleAndIcon)
+                            .buttonStyle(.glass)
+                            .disabled(runner.cancelled)
+                    }
+                } else if let id = runner.finishedRunID {
+                    ToolbarItem(placement: .primaryAction) {
+                        Button { model.route = .run(id) } label: { Label("Buka hasil", systemImage: "chart.pie.fill") }
+                            .labelStyle(.titleAndIcon)
+                            .buttonStyle(.glassProminent)
+                    }
+                }
+            }
             .confirmationDialog("Batalkan analisis?", isPresented: $confirmCancel) {
                 Button("Batalkan & simpan hasil parsial", role: .destructive) { runner.cancel() }
                 Button("Lanjutkan", role: .cancel) {}
@@ -54,7 +71,7 @@ struct ProgressRunView: View {
             ZStack {
                 Circle().stroke(Color.primary.opacity(0.08), lineWidth: 7)
                 Circle().trim(from: 0, to: runner.fraction)
-                    .stroke(Brand.gradient, style: StrokeStyle(lineWidth: 7, lineCap: .round))
+                    .stroke(Color.accentColor, style: StrokeStyle(lineWidth: 7, lineCap: .round))
                     .rotationEffect(.degrees(-90))
                     .animation(.snappy, value: runner.fraction)
                 Text("\(Int((runner.fraction * 100).rounded()))%").font(.callout.bold().monospacedDigit())
@@ -74,18 +91,13 @@ struct ProgressRunView: View {
                 }
             }
             Spacer()
-            if runner.isRunning {
-                Button(role: .destructive) { confirmCancel = true } label: { Label("Batalkan", systemImage: "stop.fill") }
-                    .controlSize(.large)
-                    .disabled(runner.cancelled)
-            }
         }
     }
 
     private var finishedBanner: some View {
         HStack(spacing: 12) {
-            Image(systemName: runner.cancelled ? "pause.circle.fill" : "checkmark.seal.fill").font(.title)
-                .foregroundStyle(runner.cancelled ? .orange : .green)
+            GlassIcon(symbol: runner.cancelled ? "pause.fill" : "checkmark", size: 40,
+                      tint: runner.cancelled ? .orange : .accentColor)
             VStack(alignment: .leading, spacing: 2) {
                 Text(runner.cancelled ? "Analisis dibatalkan" : "Analisis selesai").font(.headline)
                 Text("\(runner.analyzed.count) item relevan · \(runner.tidakRelevan) tidak relevan · \(runner.gagal) gagal")
@@ -94,9 +106,9 @@ struct ProgressRunView: View {
             Spacer()
             if let id = runner.finishedRunID {
                 Button { model.route = .run(id) } label: { Label("Buka dashboard hasil", systemImage: "chart.pie.fill") }
-                    .buttonStyle(.borderedProminent).tint(Brand.indigo).controlSize(.large)
+                    .buttonStyle(.glassProminent).controlSize(.large)
             }
-            Button("Analisis baru") { model.route = .new }.controlSize(.large)
+            Button("Analisis baru") { model.route = .new }.buttonStyle(.glass).controlSize(.large)
         }
         .card()
         .transition(.move(edge: .top).combined(with: .opacity))
@@ -114,8 +126,16 @@ struct ProgressRunView: View {
                         .frame(width: 22, height: 22)
                     VStack(alignment: .leading, spacing: 2) {
                         HStack {
-                            Label(s.id.rawValue, systemImage: s.id.symbol).font(.callout.weight(.medium))
-                                .foregroundStyle(s.state == .skipped ? .secondary : .primary)
+                            HStack(spacing: 7) {
+                                if SourceKind.logoName(for: s.id.rawValue) != nil {
+                                    SourceLogo(source: s.id.rawValue, size: 15).opacity(s.state == .skipped ? 0.4 : 1)
+                                } else {
+                                    Image(systemName: s.id.symbol).foregroundStyle(.secondary).frame(width: 15)
+                                }
+                                Text(s.id.rawValue)
+                            }
+                            .font(.callout.weight(.medium))
+                            .foregroundStyle(s.state == .skipped ? .secondary : .primary)
                             Spacer()
                             if let n = s.count { Text("\(n)").font(.callout.bold().monospacedDigit()) }
                         }
@@ -135,7 +155,7 @@ struct ProgressRunView: View {
         switch st {
         case .pending: Image(systemName: "circle").foregroundStyle(.tertiary)
         case .running: ProgressView().controlSize(.small)
-        case .done: Image(systemName: "checkmark.circle.fill").foregroundStyle(.green)
+        case .done: Image(systemName: "checkmark.circle.fill").foregroundStyle(Color.accentColor)
         case .skipped: Image(systemName: "minus.circle").foregroundStyle(.secondary)
         case .failed: Image(systemName: "xmark.octagon.fill").foregroundStyle(.red)
         }
@@ -149,9 +169,9 @@ struct ProgressRunView: View {
             ProgressView(value: runner.fraction) {
                 Text("\(runner.done) dari \(runner.total) item").font(.callout.monospacedDigit())
             }
-            .tint(Brand.indigo)
+            .tint(.accentColor)
             HStack(spacing: 10) {
-                miniStat("Relevan", runner.analyzed.count, .green)
+                miniStat("Relevan", runner.analyzed.count, .secondary)
                 miniStat("Tidak relevan", runner.tidakRelevan, .secondary)
                 miniStat("Gagal", runner.gagal, .red)
             }
@@ -163,7 +183,7 @@ struct ProgressRunView: View {
                 }
                 .padding(10)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .background(RoundedRectangle(cornerRadius: 10).fill(Brand.indigo.opacity(0.07)))
+                .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(Color.primary.opacity(0.05)))
                 .transition(.opacity)
             }
         }

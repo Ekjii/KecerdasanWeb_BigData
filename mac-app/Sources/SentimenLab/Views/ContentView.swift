@@ -1,3 +1,4 @@
+import AppKit
 import SwiftUI
 
 struct ContentView: View {
@@ -14,12 +15,12 @@ struct ContentView: View {
             ZStack(alignment: .top) {
                 detail
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .textSelection(.enabled)   // semua teks konten bisa diblok & disalin
                 if let banner = model.banner {
                     Text(banner)
                         .font(.callout.weight(.medium))
-                        .padding(.horizontal, 14).padding(.vertical, 9)
-                        .background(.regularMaterial, in: Capsule())
-                        .shadow(radius: 8, y: 3)
+                        .padding(.horizontal, 16).padding(.vertical, 10)
+                        .glassEffect(.regular, in: Capsule())
                         .padding(.top, 10)
                         .transition(.move(edge: .top).combined(with: .opacity))
                 }
@@ -86,7 +87,7 @@ struct Sidebar: View {
                     VStack(alignment: .leading, spacing: 4) {
                         HStack(spacing: 6) {
                             Image(systemName: r.status == .impor ? "tray.and.arrow.down" : "chart.bar.doc.horizontal")
-                                .foregroundStyle(Brand.indigo)
+                                .foregroundStyle(.secondary)
                             Text(r.judul).lineLimit(1)
                         }
                         HStack(spacing: 6) {
@@ -111,6 +112,10 @@ struct Sidebar: View {
                     .padding(.vertical, 3)
                     .tag(AppModel.Route.run(r.id))
                     .contextMenu {
+                        Button("Salin judul") {
+                            NSPasteboard.general.clearContents()
+                            NSPasteboard.general.setString(r.judul, forType: .string)
+                        }
                         Button("Ganti nama…") { newName = r.judul; renaming = r }
                         Button("Hapus", role: .destructive) {
                             if model.route == .run(r.id) { model.route = .home }
@@ -131,12 +136,13 @@ struct Sidebar: View {
 
     private var serviceFooter: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Divider()
             footerRow("Ollama", services.ollama, detail: services.modelReady ? Pref.defaultModel : "model belum ada")
             footerRow("n8n", services.n8n, detail: services.n8n == .running ? "localhost:5678" : nil)
             footerRow("Internet", services.internet, detail: nil)
         }
-        .padding(.horizontal, 14).padding(.bottom, 10)
+        .padding(.horizontal, 12).padding(.vertical, 10)
+        .glassEffect(.regular, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .padding(.horizontal, 10).padding(.bottom, 10)
         .contentShape(Rectangle())
         .onTapGesture { model.route = .home }
         .help("Klik untuk melihat status layanan")

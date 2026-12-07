@@ -9,41 +9,43 @@ enum Sentimen: String, Codable, CaseIterable, Identifiable, Hashable {
 
     var id: String { rawValue }
 
-    /// Warna tanda/chart: hijau – abu terang – merah.
+    /// Warna sentimen = satu-satunya warna "isi" di app: hijau, putih, merah (warna sistem Apple).
+    /// Netral putih; di mode terang dibuat abu sangat muda supaya chart tetap kelihatan di atas latar putih.
     var color: Color {
         switch self {
-        case .positif: Color(hex: 0x1F9D55)
-        case .netral: Color(hex: 0xC4C4C4)
-        case .negatif: Color(hex: 0xE5484D)
+        case .positif: Color(nsColor: .systemGreen)
+        case .netral: Color(nsColor: NSColor(name: nil) { a in
+            a.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua ? NSColor(white: 0.97, alpha: 1) : NSColor(white: 0.86, alpha: 1)
+        })
+        case .negatif: Color(nsColor: .systemRed)
         }
     }
 
     /// Kotak kesimpulan: hijau, putih, merah.
     var boxFill: Color {
         switch self {
-        case .positif: Color(hex: 0x1F9D55, opacity: 0.10)
+        case .positif: Color(hex: 0x34C759, opacity: 0.12)
         case .netral: Color.white
-        case .negatif: Color(hex: 0xE5484D, opacity: 0.10)
+        case .negatif: Color(hex: 0xFF3B30, opacity: 0.10)
         }
     }
 
     var boxStroke: Color {
         switch self {
-        case .positif: Color(hex: 0x1F9D55, opacity: 0.55)
-        case .netral: Color(hex: 0xBDBDBD)
-        case .negatif: Color(hex: 0xE5484D, opacity: 0.55)
+        case .positif: Color(hex: 0x34C759, opacity: 0.6)
+        case .netral: Color(hex: 0xC7C7CC)
+        case .negatif: Color(hex: 0xFF3B30, opacity: 0.55)
         }
     }
 
     /// Warna teks/ikon yang tetap terbaca di atas putih.
     var ink: Color {
         switch self {
-        case .positif: Color(hex: 0x17803F)
-        case .netral: Color(hex: 0x5F5F5F)
-        case .negatif: Color(hex: 0xC9353A)
+        case .positif: Color(hex: 0x248A3D)
+        case .netral: Color(hex: 0x6E6E73)
+        case .negatif: Color(hex: 0xD70015)
         }
     }
-
 
     var symbol: String {
         switch self {
@@ -68,23 +70,30 @@ enum Kategori: String, Codable, Hashable {
 }
 
 enum SourceKind {
-    static func symbol(for source: String) -> String {
-        if source.contains("YouTube") { return "play.rectangle.fill" }
-        if source.contains("Bluesky") { return "cloud.fill" }
-        if source.contains("Mastodon") { return "bubble.left.and.bubble.right.fill" }
-        if source.contains("Reddit") { return "r.circle.fill" }
-        if source.contains("Google") { return "newspaper.fill" }
-        if source.contains("Comment") { return "bubble.left.and.text.bubble.right.fill" }
-        return "flame.fill"
+    /// Nama file logo resmi di Resources/Logos (diunduh dari domain resmi tiap layanan).
+    static func logoName(for source: String) -> String? {
+        if source.contains("YouTube") { return "youtube" }
+        if source.contains("Bluesky") { return "bluesky" }
+        if source.contains("Mastodon") { return "mastodon" }
+        if source.contains("Reddit") { return "reddit" }
+        if source.contains("Google") { return "googlenews" }
+        if source.contains("Hacker News") || source.hasPrefix("HN") { return "hackernews" }
+        return nil
     }
 
-    static func color(for source: String) -> Color {
-        if source.contains("YouTube") { return Color(hex: 0xE5352B) }
-        if source.contains("Bluesky") { return Color(hex: 0x1185FE) }
-        if source.contains("Mastodon") { return Color(hex: 0x6364FF) }
-        if source.contains("Reddit") { return Color(hex: 0xFF4500) }
-        if source.contains("Google") { return Color(hex: 0x1A73E8) }
-        return Color(hex: 0xFF6600)
+    private static var cache: [String: NSImage] = [:]
+
+    static func logo(for source: String) -> NSImage? {
+        guard let name = logoName(for: source) else { return nil }
+        if let img = cache[name] { return img }
+        for ext in ["svg", "png"] {
+            if let url = Bundle.main.url(forResource: name, withExtension: ext, subdirectory: "Logos"),
+               let img = NSImage(contentsOf: url) {
+                cache[name] = img
+                return img
+            }
+        }
+        return nil
     }
 }
 

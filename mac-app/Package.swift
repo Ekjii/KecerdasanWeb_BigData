@@ -3,7 +3,7 @@ import PackageDescription
 
 let package = Package(
     name: "SentimenLab",
-    platforms: [.macOS(.v14)],
+    platforms: [.macOS("26.0")],  // Liquid Glass (glassEffect, glass button style)
     targets: [
         .executableTarget(
             name: "SentimenLab",

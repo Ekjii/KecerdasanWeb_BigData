@@ -94,7 +94,7 @@ private struct YouTubeSettings: View {
                     if !key.isEmpty {
                         Button("Hapus", role: .destructive) { key = ""; ApiKeys.setYoutubeKey(nil); saved = false }
                     }
-                    if saved { Label("Tersimpan", systemImage: "checkmark.circle.fill").foregroundStyle(.green) }
+                    if saved { Label("Tersimpan", systemImage: "checkmark.circle.fill").foregroundStyle(Color.accentColor) }
                 }
                 Text("API key disimpan di file lokal (Application Support/SentimenLab/config.json) yang hanya bisa dibaca akun Mac ini, tidak masuk repo. Buat key di Google Cloud Console, menu APIs & Services, lalu YouTube Data API v3.")
                     .font(.caption).foregroundStyle(.secondary)

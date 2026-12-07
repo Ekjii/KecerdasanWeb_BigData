@@ -166,13 +166,12 @@ struct ChatView: View {
                 .onChange(of: chat.messages.count) { _, _ in
                     withAnimation(.snappy) { proxy.scrollTo("bottom", anchor: .bottom) }
                 }
+                .safeAreaInset(edge: .bottom, spacing: 0) { inputBar }
             }
-            Divider()
-            inputBar
         }
         .navigationTitle("Tanya")
         .toolbar {
-            ToolbarItem {
+            ToolbarItem(placement: .primaryAction) {
                 Button { chat.reset(); input = "" } label: { Label("Percakapan baru", systemImage: "square.and.pencil") }
                     .help("Mulai topik baru")
                     .disabled(chat.phase == .running)
@@ -186,8 +185,7 @@ struct ChatView: View {
 
     private var welcome: some View {
         VStack(spacing: 18) {
-            Image(systemName: "bubble.left.and.text.bubble.right.fill")
-                .font(.system(size: 44)).foregroundStyle(Brand.gradient)
+            GlassIcon(symbol: "bubble.left.and.text.bubble.right.fill", size: 76, tint: .accentColor)
                 .padding(.top, 40)
             Text("Mau cari tahu opini publik soal apa?").font(.system(size: 26, weight: .bold, design: .rounded))
             Text("Tulis pertanyaanmu. Sentimen Lab akan memahami maksudmu, menunjukkan rencananya untuk kamu setujui, lalu mencari komentar dari YouTube, Hacker News, Bluesky, Mastodon & berita, dan menyimpulkan sisi positif, netral, dan negatifnya.")
@@ -208,7 +206,7 @@ struct ChatView: View {
     private var trendingSection: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 8) {
-                Image(systemName: isLive ? "chart.line.uptrend.xyaxis" : "text.bubble").foregroundStyle(Brand.indigo)
+                Image(systemName: isLive ? "chart.line.uptrend.xyaxis" : "text.bubble").foregroundStyle(.secondary)
                 Text(isLive ? "Lagi ramai dibahas" : "Contoh pertanyaan").font(.headline)
                 if let t = trends.updatedAt, isLive {
                     Text("diperbarui \(t.formatted(date: .omitted, time: .shortened)) · Google Trends & Google News")
@@ -219,7 +217,7 @@ struct ChatView: View {
                     HStack(spacing: 6) { ProgressView().controlSize(.small); Text("Mengambil topik tren…").font(.caption).foregroundStyle(.secondary) }
                 } else {
                     Button { Task { await trends.refresh(force: true) } } label: { Label("Perbarui", systemImage: "arrow.clockwise") }
-                        .buttonStyle(.link).font(.callout)
+                        .buttonStyle(.glass).controlSize(.small)
                         .disabled(services.ollama != .running)
                         .help("Ambil ulang topik yang sedang tren")
                 }
@@ -244,15 +242,16 @@ struct ChatView: View {
                                 }
                             }
                             Spacer()
-                            Image(systemName: "arrow.up.right").foregroundStyle(Brand.indigo)
+                            Image(systemName: "arrow.up.right").foregroundStyle(Color.accentColor)
                         }
                         .padding(12)
                         .frame(maxWidth: .infinity, minHeight: 58, alignment: .topLeading)
-                        .background(RoundedRectangle(cornerRadius: 12).fill(Brand.card))
-                        .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(Color.primary.opacity(0.08)))
+                        .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Brand.card))
+                        .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
                         .redacted(reason: trends.loading && !isLive ? .placeholder : [])
                     }
                     .buttonStyle(.plain)
+                    .textSelection(.disabled)
                     .disabled(services.ollama != .running || chat.busy)
                 }
             }
@@ -261,31 +260,30 @@ struct ChatView: View {
     }
 
     private var inputBar: some View {
-        HStack(alignment: .bottom, spacing: 10) {
+        HStack(alignment: .bottom, spacing: 8) {
             TextField(chat.placeholder, text: $input, axis: .vertical)
                 .textFieldStyle(.plain)
                 .lineLimit(1...5)
                 .focused($focused)
-                .padding(.horizontal, 14).padding(.vertical, 10)
-                .background(RoundedRectangle(cornerRadius: 14).fill(Color(nsColor: .textBackgroundColor)))
-                .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(focused ? Brand.indigo.opacity(0.6) : Color.primary.opacity(0.12)))
+                .padding(.leading, 18).padding(.vertical, 12)
                 .onSubmit(submit)
                 .disabled(chat.busy || chat.phase == .running)
             Button(action: submit) {
                 Image(systemName: chat.busy ? "ellipsis" : "arrow.up")
-                    .font(.system(size: 15, weight: .bold))
-                    .foregroundStyle(.white)
-                    .frame(width: 36, height: 36)
-                    .background(Circle().fill(canSend ? AnyShapeStyle(Brand.gradient) : AnyShapeStyle(Color.gray.opacity(0.35))))
+                    .font(.system(size: 14, weight: .bold))
+                    .frame(width: 22, height: 22)
             }
-            .buttonStyle(.plain)
+            .buttonStyle(.glassProminent)
+            .buttonBorderShape(.circle)
+            .controlSize(.large)
             .disabled(!canSend)
             .keyboardShortcut(.return, modifiers: .command)
+            .padding(6)
         }
-        .padding(.horizontal, 24).padding(.vertical, 14)
+        .glassEffect(.regular.interactive(), in: RoundedRectangle(cornerRadius: 26, style: .continuous))
+        .padding(.horizontal, 24).padding(.bottom, 16).padding(.top, 6)
         .frame(maxWidth: 980)
         .frame(maxWidth: .infinity)
-        .background(.bar)
     }
 
     private var canSend: Bool {
@@ -309,9 +307,7 @@ struct MessageRow: View {
         HStack(alignment: .top, spacing: 10) {
             if message.role == .user { Spacer(minLength: 120) }
             if message.role == .assistant {
-                Image(systemName: "waveform.badge.magnifyingglass")
-                    .font(.system(size: 13, weight: .semibold)).foregroundStyle(.white)
-                    .frame(width: 30, height: 30).background(Circle().fill(Brand.gradient))
+                GlassIcon(symbol: "waveform.badge.magnifyingglass", size: 30, tint: .accentColor)
             }
             content
             if message.role == .assistant { Spacer(minLength: 40) }
@@ -326,14 +322,12 @@ struct MessageRow: View {
                 .textSelection(.enabled)
                 .padding(.horizontal, 14).padding(.vertical, 10)
                 .foregroundStyle(message.role == .user ? Color.white : Color.primary)
-                .background(RoundedRectangle(cornerRadius: 16, style: .continuous)
-                    .fill(message.role == .user ? AnyShapeStyle(Brand.gradient) : AnyShapeStyle(Brand.card)))
-                .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous)
-                    .strokeBorder(message.role == .user ? .clear : Color.primary.opacity(0.07)))
+                .background(RoundedRectangle(cornerRadius: 18, style: .continuous)
+                    .fill(message.role == .user ? AnyShapeStyle(Color.accentColor) : AnyShapeStyle(Brand.card)))
         case let .thinking(t):
             HStack(spacing: 8) { ProgressView().controlSize(.small); Text(t).foregroundStyle(.secondary) }
                 .padding(.horizontal, 14).padding(.vertical, 10)
-                .background(RoundedRectangle(cornerRadius: 16).fill(Brand.card))
+                .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(Brand.card))
         case let .error(t):
             Label(t, systemImage: "exclamationmark.triangle.fill")
                 .foregroundStyle(.orange)
@@ -370,17 +364,17 @@ struct PlanCard: View {
                     label("Sudut pandang"); Text(c.perspektif).font(.callout)
                 }
                 GridRow {
-                    label("Aspek"); FlowLayout { ForEach(c.aspek, id: \.self) { Pill(text: $0, tint: Brand.violet) } }
+                    label("Aspek"); FlowLayout { ForEach(c.aspek, id: \.self) { Pill(text: $0) } }
                 }
                 GridRow {
                     label("Kata kunci"); FlowLayout {
-                        ForEach(c.keywordsID, id: \.self) { Pill(text: $0, tint: .teal) }
-                        ForEach(c.keywordsEN, id: \.self) { Pill(text: $0, tint: Brand.indigo) }
+                        ForEach(c.keywordsID, id: \.self) { Pill(text: $0) }
+                        ForEach(c.keywordsEN, id: \.self) { Pill(text: $0) }
                     }
                 }
                 GridRow {
                     label("Sumber"); FlowLayout {
-                        ForEach(c.sumberAktif, id: \.self) { s in Pill(text: s, symbol: SourceKind.symbol(for: s), tint: SourceKind.color(for: s)) }
+                        ForEach(c.sumberAktif, id: \.self) { s in SourceChip(source: s) }
                     }
                 }
                 GridRow {
@@ -407,12 +401,12 @@ struct PlanCard: View {
                     Button { chat.confirm(app: model) } label: {
                         Label("Ya, betul. Jalankan", systemImage: "play.fill").padding(.horizontal, 4)
                     }
-                    .buttonStyle(.borderedProminent).tint(Brand.indigo).controlSize(.large)
+                    .buttonStyle(.glassProminent).controlSize(.large)
                     Button {
                         model.draft = plan.config
                         model.route = .new
                     } label: { Label("Ubah detail…", systemImage: "slider.horizontal.3") }
-                        .controlSize(.large)
+                        .buttonStyle(.glass).controlSize(.large)
                     Spacer()
                 }
                 Text("Kurang pas? Ketik koreksinya di bawah, mis. “fokus ke harga aja” atau “tambah sudut pandang pemerintah”.")
@@ -421,8 +415,8 @@ struct PlanCard: View {
         }
         .padding(18)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Brand.card))
-        .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(isCurrent ? Brand.indigo.opacity(0.5) : Color.primary.opacity(0.07), lineWidth: isCurrent ? 1.5 : 1))
+        .background(RoundedRectangle(cornerRadius: 20, style: .continuous).fill(Brand.card))
+        .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).strokeBorder(isCurrent ? Color.accentColor.opacity(0.5) : Color.primary.opacity(0.06), lineWidth: isCurrent ? 1.5 : 0.5))
         .opacity(isCurrent || chat.phase != .confirming ? 1 : 0.6)
     }
 
@@ -441,10 +435,10 @@ struct ProgressCard: View {
         let current = runner.steps.first { $0.state == .running }
         VStack(alignment: .leading, spacing: 10) {
             HStack {
-                if runner.isRunning { ProgressView().controlSize(.small) } else { Image(systemName: "checkmark.circle.fill").foregroundStyle(.green) }
+                if runner.isRunning { ProgressView().controlSize(.small) } else { Image(systemName: "checkmark.circle.fill").foregroundStyle(Color.accentColor) }
                 Text(runner.isRunning ? (current?.id.rawValue ?? "Menyiapkan…") : "Proses selesai").font(.headline)
                 Spacer()
-                Button("Detail proses") { model.route = .progress }.buttonStyle(.link)
+                Button("Detail proses") { model.route = .progress }.buttonStyle(.glass).controlSize(.small)
             }
             if let d = current?.detail, !d.isEmpty { Text(d).font(.callout).foregroundStyle(.secondary).lineLimit(2) }
             HStack(spacing: 6) {
@@ -457,21 +451,19 @@ struct ProgressCard: View {
                     Text("Klasifikasi \(runner.done)/\(runner.total) · \(runner.analyzed.count) relevan" + (runner.eta.map { " · sisa ± \(Dates.durasi($0))" } ?? ""))
                         .font(.caption.monospacedDigit())
                 }
-                .tint(Brand.indigo)
+                .tint(.accentColor)
                 let kom = runner.analyzed.filter { $0.kategori == .komentar }
                 if !kom.isEmpty { RatioBar(items: kom, height: 14, showLegend: true) }
             }
         }
-        .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(RoundedRectangle(cornerRadius: 16).fill(Brand.card))
-        .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(Color.primary.opacity(0.07)))
+        .card()
     }
 
     private func color(_ s: PipelineRunner.StepState) -> Color {
         switch s {
-        case .done: .green
-        case .running: Brand.indigo
+        case .done: Color.accentColor
+        case .running: Color.accentColor.opacity(0.5)
         case .failed: .red
         case .skipped: Color.primary.opacity(0.12)
         case .pending: Color.primary.opacity(0.08)
@@ -508,16 +500,15 @@ struct ResultCard: View {
                 .fixedSize(horizontal: false, vertical: true)
                 HStack(spacing: 10) {
                     Button { model.route = .run(run.id) } label: { Label("Buka hasil lengkap", systemImage: "chart.pie.fill") }
-                        .buttonStyle(.borderedProminent).tint(Brand.indigo)
+                        .buttonStyle(.glassProminent)
                     Button { chat.reset() } label: { Label("Topik baru", systemImage: "square.and.pencil") }
+                        .buttonStyle(.glass)
                     Spacer()
                     Text("Tanya lanjut di kolom bawah").font(.caption).foregroundStyle(.secondary)
                 }
             }
-            .padding(18)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(RoundedRectangle(cornerRadius: 16).fill(Brand.card))
-            .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(Color.primary.opacity(0.07)))
+            .card(padding: 18)
         }
     }
 }

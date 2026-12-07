@@ -15,6 +15,7 @@ mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$BIN" "$APP/Contents/MacOS/SentimenLab"
 cp Resources/Info.plist "$APP/Contents/Info.plist"
 [ -f Resources/AppIcon.icns ] && cp Resources/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
+mkdir -p "$APP/Contents/Resources/Logos" && cp Resources/Logos/* "$APP/Contents/Resources/Logos/"   # logo resmi tiap sumber
 xattr -cr "$APP"   # buang metadata iCloud/Finder supaya codesign tidak menolak
 codesign --force --sign - "$APP" >/dev/null
 

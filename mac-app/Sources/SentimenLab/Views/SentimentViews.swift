@@ -132,6 +132,7 @@ struct SentimentBox: View {
                 }
                 .buttonStyle(.link)
                 .tint(sentimen.ink)
+                .textSelection(.disabled)
             }
         }
         .padding(compact ? 14 : 18)
@@ -164,7 +165,7 @@ struct ConclusionTab: View {
             VStack(alignment: .leading, spacing: 18) {
                 if let q = run.pertanyaan, !q.isEmpty {
                     HStack(alignment: .top, spacing: 10) {
-                        Image(systemName: "quote.opening").foregroundStyle(Brand.indigo)
+                        Image(systemName: "quote.opening").foregroundStyle(.secondary)
                         Text(q).font(.title3.weight(.medium))
                     }
                 }
@@ -182,7 +183,7 @@ struct ConclusionTab: View {
 
                 if let s = run.ringkasan, !s.kesimpulanUmum.isEmpty {
                     HStack(alignment: .top, spacing: 12) {
-                        Image(systemName: "text.alignleft").font(.title2).foregroundStyle(Brand.indigo)
+                        Image(systemName: "text.alignleft").font(.title2).foregroundStyle(.secondary)
                         VStack(alignment: .leading, spacing: 6) {
                             Text("Kesimpulan").font(.headline)
                             Text(s.kesimpulanUmum).font(.body).textSelection(.enabled).fixedSize(horizontal: false, vertical: true)
@@ -213,7 +214,7 @@ struct ConclusionTab: View {
 
     @ViewBuilder private var summaryMissing: some View {
         HStack(spacing: 12) {
-            Image(systemName: "text.alignleft").font(.title2).foregroundStyle(Brand.indigo)
+            Image(systemName: "text.alignleft").font(.title2).foregroundStyle(.secondary)
             VStack(alignment: .leading, spacing: 3) {
                 Text("Kesimpulan AI belum dibuat").font(.headline)
                 Text(store.summarizing[run.id] ?? "Ollama akan merangkum alasan di balik tiap sentimen (±1–2 menit).")
@@ -224,7 +225,7 @@ struct ConclusionTab: View {
                 ProgressView().controlSize(.small)
             } else {
                 Button { Task { await store.summarize(run.id) } } label: { Label("Buat kesimpulan", systemImage: "wand.and.stars") }
-                    .buttonStyle(.borderedProminent).tint(Brand.indigo)
+                    .buttonStyle(.glassProminent)
             }
         }
         .card()

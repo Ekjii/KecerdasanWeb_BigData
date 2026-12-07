@@ -14,7 +14,8 @@ struct NewAnalysisView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
-                header
+                Text("Atur sendiri topik, kata kunci, aspek, dan sumber. Cara cepat: pakai menu Tanya (chat).")
+                    .foregroundStyle(.secondary)
                 HStack(alignment: .top, spacing: 18) {
                     VStack(spacing: 18) {
                         topicCard
@@ -34,13 +35,23 @@ struct NewAnalysisView: View {
             .frame(maxWidth: .infinity)
         }
         .navigationTitle("Analisis lanjutan")
+        .navigationSubtitle(model.draft.topik.isEmpty ? "Formulir baru" : model.draft.topik)
         .toolbar {
-            ToolbarItem {
+            ToolbarItem(placement: .primaryAction) {
                 Menu {
                     Button("Krisis RAM & Memory (dataset tugas)") { applyPreset(.krisisRAM) }
                     Button("Kosong") { applyPreset(.kosong) }
                 } label: { Label("Preset", systemImage: "square.stack.3d.up") }
                     .help("Isi formulir dari preset")
+            }
+            ToolbarSpacer(.fixed, placement: .primaryAction)
+            ToolbarItem(placement: .primaryAction) {
+                Button { model.startAnalysis() } label: { Label("Mulai analisis", systemImage: "play.fill") }
+                    .labelStyle(.titleAndIcon)
+                    .buttonStyle(.glassProminent)
+                    .keyboardShortcut(.return, modifiers: .command)
+                    .disabled(!blockers.isEmpty)
+                    .help(blockers.isEmpty ? "Mulai crawl & analisis (Cmd+Enter)" : blockers.joined(separator: ", "))
             }
         }
         .sheet(isPresented: $showPrompt) { PromptSheet(prompt: model.draft.systemPrompt()) }
@@ -50,21 +61,6 @@ struct NewAnalysisView: View {
         var x = p
         x.model = Pref.defaultModel
         withAnimation { model.draft = x }
-    }
-
-    // MARK: Header
-
-    private var header: some View {
-        HStack(alignment: .center, spacing: 14) {
-            Image(systemName: "plus.magnifyingglass").font(.title).foregroundStyle(.white)
-                .frame(width: 52, height: 52).background(RoundedRectangle(cornerRadius: 14).fill(Brand.gradient))
-            VStack(alignment: .leading, spacing: 3) {
-                Text("Analisis lanjutan").font(.title2.bold())
-                Text("Atur sendiri topik, kata kunci, aspek & sumber. Cara cepat: pakai menu Tanya (chat).")
-                    .foregroundStyle(.secondary)
-            }
-            Spacer()
-        }
     }
 
     // MARK: Topik
@@ -86,7 +82,7 @@ struct NewAnalysisView: View {
                         Label("Sarankan kata kunci & aspek dengan AI", systemImage: "lightbulb")
                     }
                 }
-                .buttonStyle(.borderedProminent).tint(Brand.violet)
+                .buttonStyle(.glass)
                 .disabled(suggesting || model.draft.topik.trimmingCharacters(in: .whitespaces).isEmpty || services.ollama != .running)
                 if let suggestError { Text(suggestError).font(.caption).foregroundStyle(.red).lineLimit(2) }
                 Spacer()
@@ -124,10 +120,10 @@ struct NewAnalysisView: View {
         VStack(alignment: .leading, spacing: 16) {
             SectionTitle(title: "Kata kunci pencarian", symbol: "key")
             ChipEditor(title: "Bahasa Inggris", hint: "Dipakai untuk Hacker News & Google News (EN).", values: c.keywordsEN)
-            ChipEditor(title: "Bahasa Indonesia", hint: "Dipakai untuk Google News (ID) & YouTube.", tint: .teal, values: c.keywordsID)
+            ChipEditor(title: "Bahasa Indonesia", hint: "Dipakai untuk Google News (ID) & YouTube.", values: c.keywordsID)
             ChipEditor(title: "Filter relevansi judul",
                        hint: "Judul harus mengandung salah satu kata ini (toleran bentuk jamak/angka, mis. ddr juga cocok dengan ddr5). Kosongkan = tanpa filter.",
-                       tint: .orange, values: c.filterTerms)
+                       values: c.filterTerms)
         }
         .card()
     }
@@ -137,7 +133,7 @@ struct NewAnalysisView: View {
     private var analysisCard: some View {
         VStack(alignment: .leading, spacing: 14) {
             SectionTitle(title: "Analisis LLM", symbol: "brain")
-            ChipEditor(title: "Aspek", hint: "LLM wajib memilih salah satu aspek ini untuk tiap teks (ideal 3–6).", tint: Brand.violet, values: c.aspek)
+            ChipEditor(title: "Aspek", hint: "LLM wajib memilih salah satu aspek ini untuk tiap teks (ideal 3–6).", values: c.aspek)
             HStack(spacing: 12) {
                 VStack(alignment: .leading, spacing: 4) {
                     Text("Sudut pandang penilaian").font(.subheadline.weight(.medium))
@@ -184,24 +180,24 @@ struct NewAnalysisView: View {
                 Text("Lengkap (ribuan)").tag(true)
             }
             .pickerStyle(.segmented)
-            sourceToggle("Hacker News · Komentar", "bubble.left.and.text.bubble.right.fill", Color(hex: 0xFF6600), c.pakaiHNComments,
+            sourceToggle("Hacker News · Komentar", c.pakaiHNComments,
                          note: "komentar asli dari diskusi berita") {
                 Stepper("Story: \(model.draft.commentStories)", value: c.commentStories, in: 1...60)
                 Stepper("Komentar / story: \(model.draft.commentsPerStory)", value: c.commentsPerStory, in: 1...60)
             }
-            sourceToggle("YouTube · Komentar", "play.rectangle.fill", Color(hex: 0xE5352B), c.pakaiYouTube,
+            sourceToggle("YouTube · Komentar", c.pakaiYouTube,
                          note: ApiKeys.youtubeKey == nil ? "butuh API key YouTube (Pengaturan)" : "YouTube Data API v3") {
                 Stepper("Video / kata kunci: \(model.draft.ytVideosPerQuery)", value: c.ytVideosPerQuery, in: 1...20)
                 Stepper("Komentar / video: \(model.draft.ytCommentsPerVideo)", value: c.ytCommentsPerVideo, in: 5...500, step: 5)
                 if ApiKeys.youtubeKey == nil { SettingsLink { Text("Isi API key…") }.font(.caption) }
             }
-            sourceToggle("Bluesky · Postingan", "cloud.fill", Color(hex: 0x1185FE),
+            sourceToggle("Bluesky · Postingan",
                          Binding(get: { model.draft.bluesky }, set: { model.draft.pakaiBluesky = $0 }),
                          note: "API publik resmi, EN & ID") { EmptyView() }
-            sourceToggle("Mastodon · Postingan", "bubble.left.and.bubble.right.fill", Color(hex: 0x6364FF),
+            sourceToggle("Mastodon · Postingan",
                          Binding(get: { model.draft.mastodon }, set: { model.draft.pakaiMastodon = $0 }),
                          note: "hashtag di mastodon.social") { EmptyView() }
-            sourceToggle("Reddit · Komentar", "r.circle.fill", Color(hex: 0xFF4500),
+            sourceToggle("Reddit · Komentar",
                          Binding(get: { model.draft.reddit }, set: { model.draft.pakaiReddit = $0 }),
                          note: ApiKeys.redditReady ? "Reddit Data API (via n8n)" : "menunggu persetujuan Reddit for Researchers, dilewati") { EmptyView() }
             Stepper("Batas komentar unik per sumber: \(model.draft.batas)",
@@ -211,13 +207,13 @@ struct NewAnalysisView: View {
                 .font(.caption2).foregroundStyle(.secondary)
             Divider()
             Text("Berita (acuan, tanpa komentar)").font(.caption.weight(.semibold)).foregroundStyle(.secondary)
-            sourceToggle("Hacker News · Stories", "flame.fill", Color(hex: 0xFF6600), c.pakaiHNStories, note: "judul story + engagement") {
+            sourceToggle("Hacker News · Stories", c.pakaiHNStories, note: "judul story + engagement") {
                 Stepper("Maks story: \(model.draft.maxStories)", value: c.maxStories, in: 5...100, step: 5)
             }
-            sourceToggle("Google News · English", "newspaper.fill", Color(hex: 0x1A73E8), c.pakaiGNEN, note: "RSS resmi, judul berita") {
+            sourceToggle("Google News · English", c.pakaiGNEN, note: "RSS resmi, judul berita") {
                 Stepper("Berita: \(model.draft.newsPerLang)", value: c.newsPerLang, in: 5...60, step: 5)
             }
-            sourceToggle("Google News · Indonesia", "newspaper.fill", Color(hex: 0x1A73E8), c.pakaiGNID, note: "RSS resmi, judul berita") {
+            sourceToggle("Google News · Indonesia", c.pakaiGNID, note: "RSS resmi, judul berita") {
                 Stepper("Berita: \(model.draft.newsPerLang)", value: c.newsPerLang, in: 5...60, step: 5)
             }
             Divider()
@@ -226,12 +222,12 @@ struct NewAnalysisView: View {
         .card()
     }
 
-    private func sourceToggle<Extra: View>(_ title: String, _ symbol: String, _ color: Color, _ on: Binding<Bool>,
+    private func sourceToggle<Extra: View>(_ title: String, _ on: Binding<Bool>,
                                            note: String, @ViewBuilder extra: () -> Extra) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             Toggle(isOn: on.animation(.snappy)) {
                 HStack(spacing: 8) {
-                    Image(systemName: symbol).foregroundStyle(color).frame(width: 18)
+                    SourceLogo(source: title, size: 18)
                     VStack(alignment: .leading, spacing: 1) {
                         Text(title).font(.callout.weight(.medium))
                         Text(note).font(.caption).foregroundStyle(.secondary)
@@ -275,19 +271,11 @@ struct NewAnalysisView: View {
             LabeledContent("Perkiraan waktu", value: "± \(Dates.durasi(model.draft.estimasiDetik))")
             Divider()
             if blockers.isEmpty {
-                Label("Siap dijalankan", systemImage: "checkmark.circle.fill").foregroundStyle(.green).font(.callout)
+                Label("Siap dijalankan", systemImage: "checkmark.circle.fill").foregroundStyle(Color.accentColor).font(.callout)
             } else {
                 ForEach(blockers, id: \.self) { Label($0, systemImage: "exclamationmark.circle").foregroundStyle(.orange).font(.callout) }
             }
-            Button {
-                model.startAnalysis()
-            } label: {
-                Label("Mulai crawl & analisis", systemImage: "play.fill").frame(maxWidth: .infinity).padding(.vertical, 4)
-            }
-            .buttonStyle(.borderedProminent).tint(Brand.indigo).controlSize(.large)
-            .keyboardShortcut(.return, modifiers: .command)
-            .disabled(!blockers.isEmpty)
-            Text("Cmd+Enter untuk mulai. Proses bisa dibatalkan kapan saja; hasil parsial tetap disimpan.")
+            Text("Tekan Mulai analisis di toolbar atau Cmd+Enter. Proses bisa dibatalkan kapan saja; hasil parsial tetap disimpan.")
                 .font(.caption).foregroundStyle(.secondary)
         }
         .font(.callout)
