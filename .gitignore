@@ -18,11 +18,18 @@ database/eksperimen/
 KecerdasanWeb_BigData.swift
 yolov8n.mlpackage/
 
-# app macOS (proyek terpisah dari tugas)
-mac-app/
+# app macOS Sentimen Lab: hasil build tidak ikut (build.sh menaruhnya di luar repo)
+mac-app/.build/
+mac-app/.swiftpm/
+mac-app/dist/
 
 # hasil crawl mentah dari app Sentimen Lab (bukan bagian tugas)
 database/sentimenlab_crawl/
 
 # data Reddit for Researchers: dilarang disebar (Responsible Builder Policy), jangan pernah di-commit
 database/reddit_rfr/
+
+# adapter LoRA yang tidak dipakai (diganti adapter_judge14); disimpan lokal saja
+evaluasi/finetune/adapter_epoch1/
+evaluasi/finetune/adapter_epoch2/
+evaluasi/finetune/adapter_judge7/

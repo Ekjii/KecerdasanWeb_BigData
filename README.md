@@ -39,7 +39,9 @@ Mulai ─► Konfigurasi ─ Google News RSS (EN + ID) ─► Parse RSS ──�
 |---|---|
 | `n8n/workflow_krisis_ram_multisource.json` | **Workflow utama** (4 sumber → Ollama → 2 CSV) |
 | `n8n/workflow_krisis_ram_youtube.json` | Workflow crawling komentar YouTube (YouTube Data API v3, butuh API key sendiri) |
-| `n8n/workflow_sentimenlab_crawler.json` | Crawler multi-source (YouTube, Hacker News, Google News, Bluesky, Mastodon, Reddit opsional) yang dijalankan app dashboard Sentimen Lab untuk topik bebas; permintaan & API key lewat env, hasil mentah ke `database/sentimenlab_crawl/` |
+| `n8n/workflow_sentimenlab_crawler.json` | Crawler multi-source (YouTube, Hacker News, Google News, Bluesky, Mastodon; Reddit menunggu persetujuan Reddit for Researchers) yang dijalankan app Sentimen Lab untuk topik bebas; permintaan & API key lewat env, hasil mentah ke `database/sentimenlab_crawl/` |
+| `mac-app/` | Source app macOS **Sentimen Lab** (SwiftUI): analisis sentimen topik bebas lewat chat, crawling via workflow n8n di atas, klasifikasi multi-model Ollama otomatis. Build: `mac-app/build.sh` |
+| `evaluasi/` | Uji akurasi klasifikasi (vs label Claude & Gemini) + fine-tune LoRA model penilai `qwen2.5:14b-krisis-ram`; laporan di `evaluasi/LAPORAN_AKURASI.md` |
 | `database/krisis_ram_komentar.csv` | **Dataset utama**: komentar asli + sentimen |
 | `database/krisis_ram_berita.csv` | Dataset acuan: judul berita + sentimen |
 | `database/youtube/youtube_komentar_crawl.csv` | Hasil crawling komentar YouTube (input workflow utama) |
