@@ -64,6 +64,8 @@ final class PipelineRunner: ObservableObject {
     @Published var finishedRunID: UUID?
     @Published var cancelled = false
     @Published var question: String?
+    /// model yang benar-benar dipakai klasifikasi (dipilih otomatis, bisa beda dari config.model)
+    @Published var modelKlasifikasi: String?
 
     private var task: Task<Void, Never>?
     /// mencegah Mac tidur selama crawling & klasifikasi (run Lengkap bisa berjam-jam)
@@ -82,7 +84,7 @@ final class PipelineRunner: ObservableObject {
         cancelled = false
         startedAt = .now
         finishedAt = nil
-        total = 0; done = 0; tidakRelevan = 0; gagal = 0; avgSeconds = 0
+        total = 0; done = 0; tidakRelevan = 0; gagal = 0; avgSeconds = 0; modelKlasifikasi = nil
         analyzed = []
         current = nil
         finishedRunID = nil
@@ -256,6 +258,7 @@ final class PipelineRunner: ObservableObject {
         total = raw.count
         let pilihan = await Classifier.pilihModel(config: config, baseURL: Pref.ollamaURL)
         let modelKlasifikasi = pilihan.deskripsi
+        self.modelKlasifikasi = modelKlasifikasi
         let classifier = Classifier(baseURL: Pref.ollamaURL, config: config, pilihan: pilihan)
         if raw.isEmpty {
             set(.classify, .skipped, "Tidak ada item untuk dianalisis")

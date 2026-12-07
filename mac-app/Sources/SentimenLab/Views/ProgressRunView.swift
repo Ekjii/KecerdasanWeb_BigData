@@ -165,7 +165,7 @@ struct ProgressRunView: View {
 
     private var classifyCard: some View {
         VStack(alignment: .leading, spacing: 10) {
-            SectionTitle(title: "Klasifikasi Ollama", subtitle: runner.config?.model, symbol: "brain")
+            SectionTitle(title: "Klasifikasi Ollama", subtitle: runner.modelKlasifikasi ?? "memilih model…", symbol: "brain")
             ProgressView(value: runner.fraction) {
                 Text("\(runner.done) dari \(runner.total) item").font(.callout.monospacedDigit())
             }

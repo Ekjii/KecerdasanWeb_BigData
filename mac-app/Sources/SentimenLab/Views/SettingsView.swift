@@ -71,11 +71,31 @@ private struct OllamaSettings: View {
                 }
                 .onChange(of: defaultModel) { _, new in model.draft.model = new }
                 .onAppear { if Classifier.spesialisKrisisRAM.contains(defaultModel) { defaultModel = Pref.defaultModel } }
-                Text("Dipakai untuk chat dan kesimpulan. Klasifikasi topik Krisis RAM otomatis memakai model spesialis (qwen2.5:14b-krisis-ram) dan ringkasan komentar panjang memakai qwen2.5:3b.")
+                Text("Dipakai untuk chat dan kesimpulan, juga klasifikasi topik selain Krisis RAM.")
+                    .font(.caption).foregroundStyle(.secondary)
+            }
+            Section {
+                modelOtomatis("Penilai sentimen Krisis RAM", Classifier.spesialisKrisisRAM[0], cadangan: "qwen2.5:14b")
+                modelOtomatis("Peringkas komentar panjang", Classifier.modelPeringkas, cadangan: defaultModel)
+            } header: {
+                Text("Model otomatis (klasifikasi)")
+            } footer: {
+                Text("Dipilih app sendiri saat analisis, jadi tidak muncul di daftar model bawaan. Model penilai dipakai kalau topiknya mengandung “Krisis RAM”.")
                     .font(.caption).foregroundStyle(.secondary)
             }
         }
         .formStyle(.grouped)
+    }
+
+    private func modelOtomatis(_ judul: String, _ nama: String, cadangan: String) -> some View {
+        let ada = services.models.contains(nama)
+        return LabeledContent(judul) {
+            VStack(alignment: .trailing, spacing: 2) {
+                Text(nama).font(.callout.monospaced()).textSelection(.enabled)
+                Text(ada ? "terpasang" : "belum terpasang, memakai \(cadangan)")
+                    .font(.caption).foregroundStyle(ada ? Color.secondary : Color.orange)
+            }
+        }
     }
 }
 

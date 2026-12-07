@@ -680,7 +680,8 @@ struct MethodTab: View {
                         row("Topik", c.topik)
                         row("Konteks", c.konteks.isEmpty ? "–" : c.konteks)
                         row("Sudut pandang", c.perspektif)
-                        row("Model", "\(c.model) · format JSON · temperature 0 · num_ctx 4096")
+                        row("Model klasifikasi", "\(run.stats.modelKlasifikasi ?? c.model) · format JSON · temperature 0 · num_ctx 4096")
+                        row("Model kesimpulan & chat", c.model)
                         row("Data sejak", Dates.ymd.string(from: c.sejak))
                         row("Sumber", c.sumberAktif.joined(separator: ", "))
                         row("Mesin crawling", run.stats.mesin == "n8n" ? "n8n: workflow “Sentimen Lab - Crawler Multi-Source” (n8n/workflow_sentimenlab_crawler.json)"
