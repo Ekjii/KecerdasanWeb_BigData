@@ -7,9 +7,10 @@
 #   n8n       → http://localhost:5678
 #   dashboard → http://localhost:8501
 #
-# Ollama TIDAK dijalankan di container: model qwen2.5:14b dipakai dari aplikasi Ollama di host (Mac),
-# diakses lewat http://host.docker.internal:11434. Workflow membaca OLLAMA_URL & KRISIS_DATA_DIR
-# dari environment di bawah, jadi tidak perlu ada yang diubah di node "Konfigurasi".
+# Ollama TIDAK dijalankan di container: model qwen2.5:14b-krisis-ram (penilai) + qwen2.5:3b (peringkas)
+# dipakai dari aplikasi Ollama di host (Mac), diakses lewat http://host.docker.internal:11434.
+# Workflow membaca OLLAMA_URL, KRISIS_DATA_DIR, KRISIS_SKALA & SENTIMENLAB_YT_KEY dari environment di bawah.
+# API key YouTube diambil dari shell host:  SENTIMENLAB_YT_KEY=... docker compose up -d
 
 services:
   n8n:
@@ -28,12 +29,14 @@ services:
       - OLLAMA_URL=http://host.docker.internal:11434
       - KRISIS_DATA_DIR=/home/node/database
       - N8N_RESTRICT_FILE_ACCESS_TO=/home/node/database   # n8n hanya boleh baca/tulis di folder database/
-      - N8N_BLOCK_ENV_ACCESS_IN_NODE=false                # workflow membaca OLLAMA_URL & KRISIS_DATA_DIR
+      - N8N_BLOCK_ENV_ACCESS_IN_NODE=false                # workflow membaca variabel di atas & di bawah
+      - KRISIS_SKALA=${KRISIS_SKALA:-lengkap}             # lengkap | demo
+      - SENTIMENLAB_YT_KEY=${SENTIMENLAB_YT_KEY:-}         # API key YouTube dari shell host, tidak disimpan di repo
     extra_hosts:
       - "host.docker.internal:host-gateway"
     volumes:
       - n8n_data:/home/node/.n8n          # akun, workflow & riwayat eksekusi n8n
-      - ./database:/home/node/database    # input YouTube + output CSV langsung di folder database/
+      - ./database:/home/node/database    # output CSV langsung di folder database/
       - ./n8n:/workflows:ro               # file workflow .json untuk di-import
 
   dashboard:

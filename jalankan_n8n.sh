@@ -4,8 +4,12 @@
 #   ./jalankan_n8n.sh                 → buka UI n8n di http://localhost:5678
 #   ./jalankan_n8n.sh import          → import workflow dari folder n8n/
 #   ./jalankan_n8n.sh execute         → jalankan workflow utama tanpa UI (CLI)
+#   KRISIS_SKALA=demo ./jalankan_n8n.sh execute   → uji cepat (ratusan komentar, ±15 menit)
 #
-# Prasyarat: n8n terpasang (npm i -g n8n) dan aplikasi Ollama menyala dengan model qwen2.5:14b.
+# Prasyarat: n8n terpasang (npm i -g n8n) dan aplikasi Ollama menyala dengan model
+# qwen2.5:14b-krisis-ram (penilai) + qwen2.5:3b (peringkas). Kalau belum ada, workflow memakai qwen2.5:14b.
+# API key YouTube dibaca dari env SENTIMENLAB_YT_KEY, atau dari config lokal app Sentimen Lab
+# (~/Library/Application Support/SentimenLab/config.json). Key tidak pernah ditulis ke repo/workflow.
 set -euo pipefail
 cd "$(dirname "$0")"
 
@@ -18,6 +22,16 @@ export GENERIC_TIMEZONE="Asia/Jakarta"
 export N8N_DIAGNOSTICS_ENABLED=false            # matikan telemetry n8n
 export N8N_VERSION_NOTIFICATIONS_ENABLED=false
 export N8N_TEMPLATES_ENABLED=false
+export KRISIS_SKALA="${KRISIS_SKALA:-lengkap}"   # lengkap (default) | demo
+
+if [ -z "${SENTIMENLAB_YT_KEY:-}" ]; then
+  CFG="$HOME/Library/Application Support/SentimenLab/config.json"
+  if [ -f "$CFG" ]; then
+    SENTIMENLAB_YT_KEY="$(plutil -extract youtubeApiKey raw -o - "$CFG" 2>/dev/null || true)"
+  fi
+fi
+export SENTIMENLAB_YT_KEY="${SENTIMENLAB_YT_KEY:-}"
+[ -n "$SENTIMENLAB_YT_KEY" ] || echo "Peringatan: API key YouTube kosong, sumber YouTube dilewati." >&2
 
 case "${1:-start}" in
   start)

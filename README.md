@@ -7,25 +7,30 @@ menampilkannya di **dashboard lokal**.
 
 Semua proses berjalan di komputer sendiri (macOS). Internet hanya dipakai untuk mengambil data dari API/feed resmi.
 
-## Arsitektur (1 workflow n8n)
+## Arsitektur (1 workflow n8n, multi-model lokal)
 
 ```
-             ┌─ HN Search API: Stories ─► Normalisasi ─┬───────────────────────────────┐
-             │                                          └► Pilih story ─► HN Comments ─┤
-Mulai ─► Konfigurasi ─ Google News RSS (EN + ID) ─► Parse RSS ─────────────────────────┤
-             └─ Baca CSV YouTube ─► Extract CSV ─► Normalisasi ────────────────────────┤
-                                                                                         ▼
-                                                                     Gabung 4 Sumber (Merge)
-                                                                                         ▼
-                                                     Ollama qwen2.5:14b (format JSON, temperature 0)
-                                                     → sentimen, aspek_utama, teks_ringkas, relevan
-                                                                                         ▼
-                                                                        Validasi skema
-                                                       ┌─────────────────────┴─────────────────────┐
-                                           Komentar asli (YouTube, HN)                 Berita acuan (Google News, HN Story)
-                                    database/krisis_ram_komentar.csv              database/krisis_ram_berita.csv
-                                                       └──────────────► dashboard/app.py ◄──────────┘
+Mulai ─► Konfigurasi Krisis RAM (kata kunci, filter, skala lengkap/demo)
+            ▼
+         Crawl HN Stories ─► Crawl HN Comments ─► Crawl Google News (EN + ID) ─► Crawl YouTube ─► Crawl Bluesky ─► Crawl Mastodon
+            ▼                                    (semua lewat API/RSS resmi, filter kata kunci di tiap sumber)
+         Data Inti: buang ID ganda, gabungkan komentar yang isinya mirip
+            ▼
+         Penilai Sentimen ─ Ollama qwen2.5:14b-krisis-ram (fine-tune LoRA, JSON, temperature 0, 4 paralel)
+            │               → sentimen, aspek_utama, relevan   (teks tidak relevan dibuang)
+            ▼
+         Peringkas ──────── Ollama qwen2.5:3b, hanya untuk teks > 25 kata → teks_ringkas
+            ▼               (teks ≤ 25 kata dipakai apa adanya)
+         Gabungkan & validasi skema
+            ┌──────────────────────┴──────────────────────┐
+  Komentar asli (YouTube, HN, Bluesky, Mastodon)    Berita acuan (Google News, HN Story)
+  database/krisis_ram_komentar.csv                  database/krisis_ram_berita.csv
+            └─────────────────► dashboard/app.py ◄────────┘
 ```
+
+Workflow ini dibangun dari node crawler yang sama dengan app Sentimen Lab (`n8n/bangun_workflow_tugas.py`), jadi hasil
+workflow tugas dan app konsisten. Kenapa dua model: model penilai 14B yang sudah di-fine-tune paling akurat untuk
+sentimen, sedangkan ringkasan cukup pakai model kecil 3B (5–6× lebih cepat). Hasil ukur di `evaluasi/LAPORAN_AKURASI.md`.
 
 - **Sentimen:** `Positif` / `Netral` / `Negatif`, dinilai dari sudut pandang konsumen.
 - **Aspek:** `Harga` / `Stok & Suplai` / `Dampak AI/HBM` / `Performa/Teknis`.
@@ -37,14 +42,15 @@ Mulai ─► Konfigurasi ─ Google News RSS (EN + ID) ─► Parse RSS ──�
 
 | Path | Isi |
 |---|---|
-| `n8n/workflow_krisis_ram_multisource.json` | **Workflow utama** (4 sumber → Ollama → 2 CSV) |
-| `n8n/workflow_krisis_ram_youtube.json` | Workflow crawling komentar YouTube (YouTube Data API v3, butuh API key sendiri) |
+| `n8n/workflow_krisis_ram_multisource.json` | **Workflow utama**: 6 sumber → Ollama multi-model lokal → 2 CSV |
+| `n8n/bangun_workflow_tugas.py` | Membangun workflow utama dari node crawler terbaru (jalankan ulang kalau crawler diubah) |
+| `n8n/workflow_krisis_ram_youtube.json` | Versi awal: crawling komentar YouTube terpisah. Sekarang YouTube sudah di-crawl langsung di workflow utama |
 | `n8n/workflow_sentimenlab_crawler.json` | Crawler multi-source (YouTube, Hacker News, Google News, Bluesky, Mastodon; Reddit menunggu persetujuan Reddit for Researchers) yang dijalankan app Sentimen Lab untuk topik bebas; permintaan & API key lewat env, hasil mentah ke `database/sentimenlab_crawl/` |
 | `mac-app/` | Source app macOS **Sentimen Lab** (SwiftUI): analisis sentimen topik bebas lewat chat, crawling via workflow n8n di atas, klasifikasi multi-model Ollama otomatis. Build: `mac-app/build.sh` |
 | `evaluasi/` | Uji akurasi klasifikasi (vs label Claude & Gemini) + fine-tune LoRA model penilai `qwen2.5:14b-krisis-ram`; laporan di `evaluasi/LAPORAN_AKURASI.md` |
 | `database/krisis_ram_komentar.csv` | **Dataset utama**: 2.663 komentar asli + sentimen (YouTube, HN, Bluesky, Mastodon) |
 | `database/krisis_ram_berita.csv` | Dataset acuan: 149 judul berita + sentimen (Google News, HN Stories) |
-| `database/youtube/youtube_komentar_crawl.csv` | Hasil crawling komentar YouTube (input workflow utama) |
+| `database/youtube/youtube_komentar_crawl.csv` | Versi awal: hasil workflow YouTube terpisah (tidak dipakai workflow utama lagi) |
 | `dashboard/app.py` | Dashboard lokal (Streamlit) |
 | `dashboard/screenshots/` | Screenshot dashboard |
 | `jalankan_n8n.sh` | Menjalankan n8n lokal di macOS dengan setting yang benar |
@@ -56,14 +62,14 @@ Mulai ─► Konfigurasi ─ Google News RSS (EN + ID) ─► Parse RSS ──�
 
 Dataset yang ada di repo adalah hasil **run Lengkap** tanggal 7 Des 2026 (durasi 81,5 menit):
 
-- **Crawling lewat n8n**, workflow `n8n/workflow_sentimenlab_crawler.json`, dipanggil oleh app Sentimen Lab. Sumbernya YouTube, Hacker News, Bluesky, Mastodon, dan Google News.
+- **Crawling lewat n8n**, dengan node crawler yang sama dengan workflow tugas di atas (dipanggil app Sentimen Lab). Sumbernya YouTube, Hacker News, Bluesky, Mastodon, dan Google News.
 - 3.125 item terkumpul, 313 dibuang karena dinilai tidak relevan, 2.812 dianalisis (2.663 komentar + 149 berita), 0 gagal.
-- **Klasifikasi pakai Ollama lokal**, model `qwen2.5:14b-krisis-ram` (fine-tune LoRA dari `qwen2.5:14b`, lihat `evaluasi/`). `teks_ringkas`: komentar ≤25 kata memakai teks aslinya, yang lebih panjang diringkas `qwen2.5:3b`.
+- **Klasifikasi multi-model Ollama lokal:** `qwen2.5:14b-krisis-ram` menilai sentimen & aspek, `qwen2.5:3b` meringkas komentar > 25 kata.
 - Hasil: Negatif 1.293 (49%), Netral 1.160 (44%), Positif 210 (8%).
 
-Workflow `n8n/workflow_krisis_ram_multisource.json` (diagram di atas) tetap bisa dijalankan sendiri. **Perhatian:** run itu
-menimpa kedua CSV di `database/` dengan hasil yang lebih kecil (versi awal tugas, 220 komentar dari YouTube + HN).
-Uji akurasi di `evaluasi/` memakai 220 komentar versi awal tersebut.
+Menjalankan `./jalankan_n8n.sh execute` memakai alur yang sama dan **menimpa** kedua CSV dengan hasil crawling terbaru
+(jumlahnya bisa beda karena komentar di internet terus bertambah). Untuk uji cepat tanpa menimpa dataset, arahkan
+`KRISIS_DATA_DIR` ke folder lain dan pakai `KRISIS_SKALA=demo`.
 
 ## Skema CSV
 
@@ -89,7 +95,9 @@ Tabel wajib di dashboard = `Nomor, Judul berita, Isi Komentar, Sentimen Komentar
 
 ## Cara menjalankan (macOS, lokal)
 
-Prasyarat: [Ollama](https://ollama.com) (`ollama pull qwen2.5:14b`), Node.js 20 + `npm i -g n8n`, Python 3.
+Prasyarat: [Ollama](https://ollama.com) dengan model `qwen2.5:14b-krisis-ram` (dibangun dari adapter di `evaluasi/`, lihat
+`evaluasi/LAPORAN_AKURASI.md`) dan `qwen2.5:3b` (`ollama pull qwen2.5:3b`), Node.js 20 + `npm i -g n8n`, Python 3,
+dan API key YouTube Data API v3. Kalau model fine-tune belum ada, cukup `ollama pull qwen2.5:14b`.
 
 ```bash
 # 1. import workflow ke n8n lokal
@@ -98,8 +106,11 @@ Prasyarat: [Ollama](https://ollama.com) (`ollama pull qwen2.5:14b`), Node.js 20 
 # 2a. jalankan lewat UI: buka http://localhost:5678 lalu klik "Execute workflow"
 ./jalankan_n8n.sh
 
-# 2b. atau tanpa UI (CLI)
+# 2b. atau tanpa UI (CLI), skala lengkap (±1,5–2 jam)
 ./jalankan_n8n.sh execute
+
+# 2c. uji cepat (±15 menit, ratusan komentar)
+KRISIS_SKALA=demo ./jalankan_n8n.sh execute
 
 # 3. dashboard
 python3 -m venv ~/.venvs/krisis-ram
@@ -107,13 +118,14 @@ python3 -m venv ~/.venvs/krisis-ram
 ~/.venvs/krisis-ram/bin/streamlit run dashboard/app.py     # buka http://localhost:8501
 ```
 
-`jalankan_n8n.sh` mengatur `KRISIS_DATA_DIR`, `OLLAMA_URL`, `N8N_RESTRICT_FILE_ACCESS_TO`, dan
-`N8N_BLOCK_ENV_ACCESS_IN_NODE`, sehingga n8n bisa membaca dan menulis CSV langsung di folder `database/`.
+`jalankan_n8n.sh` mengatur `KRISIS_DATA_DIR`, `OLLAMA_URL`, `KRISIS_SKALA`, `N8N_RESTRICT_FILE_ACCESS_TO`, dan
+`N8N_BLOCK_ENV_ACCESS_IN_NODE`, sehingga n8n bisa menulis CSV langsung di folder `database/`. API key YouTube dibaca dari
+env `SENTIMENLAB_YT_KEY` atau dari config lokal app Sentimen Lab, dan tidak pernah ditulis ke repo.
 
 ## Cara menjalankan (Docker Compose)
 
 ```bash
-docker compose up -d
+SENTIMENLAB_YT_KEY=<api key> docker compose up -d
 docker compose exec n8n n8n import:workflow --input=/workflows/workflow_krisis_ram_multisource.json
 docker compose exec -e N8N_RUNNERS_BROKER_PORT=5691 n8n n8n execute --id=KrsRamMultiSrc01
 ```
@@ -137,5 +149,6 @@ lewat `host.docker.internal:11434`.
 
 ## Catatan metode
 - Item yang dinilai LLM **tidak relevan** (`relevan: false`) dibuang.
-- Kalau balasan LLM gagal di-parse, workflow memakai fallback rule-based (kata kunci) supaya baris tetap valid.
-- Request ke Ollama diberi jeda 1,5 detik dan timeout 30 menit. Node HTTP Request n8n mengirim semua item secara paralel, jadi tanpa jeda dan timeout panjang Ollama bisa kewalahan.
+- Jawaban model yang tidak bisa dibaca (bukan JSON, sentimen/aspek di luar pilihan) dihitung **gagal** dan tidak ditulis ke CSV.
+- Node HTTP Request Ollama mengirim 4 permintaan sekaligus (sesuai `OLLAMA_NUM_PARALLEL=4`), timeout 5 menit, dicoba ulang sekali kalau gagal.
+- Kalau `qwen2.5:14b-krisis-ram` atau `qwen2.5:3b` belum terpasang di Ollama, workflow otomatis memakai `qwen2.5:14b`.

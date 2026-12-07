@@ -1,17 +1,172 @@
 {
   "id": "KrsRamMultiSrc01",
-  "name": "Krisis RAM - Pipeline Sentimen Multi-Source (Ollama qwen2.5:14b)",
+  "name": "Krisis RAM - Pipeline Sentimen Multi-Source (Ollama multi-model lokal)",
   "nodes": [
     {
       "parameters": {},
-      "id": "c3f0c003-0000-4000-8000-000000000001",
       "name": "Mulai",
       "type": "n8n-nodes-base.manualTrigger",
       "typeVersion": 1,
       "position": [
         0,
-        460
-      ]
+        300
+      ],
+      "id": "krs-00"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Konfigurasi topik Krisis RAM, sama dengan preset \"Krisis RAM\" di app Sentimen Lab.\n// KRISIS_SKALA=lengkap (default, ribuan komentar, ±1,5–2 jam) atau demo (ratusan komentar, ±15 menit).\nconst skala = String($env.KRISIS_SKALA || 'lengkap').toLowerCase() === 'demo' ? 'demo' : 'lengkap';\nconst lengkap = skala === 'lengkap';\nconst cfg = {\n  topik: 'Krisis RAM & Memory',\n  konteks: 'lonjakan harga DRAM/NAND, kelangkaan stok karena serapan server AI/HBM, dampak ke rakitan PC dan gadget',\n  perspektif: 'konsumen/pembeli PC & gadget',\n  panduan: [\n    '- Negatif: harga naik, stok langka, kartel/price fixing, produk jadi mahal/spek turun, krisis berlanjut, kekecewaan/kemarahan/keluhan, sindiran atau pesimisme tentang kondisi ini.',\n    '- Positif: harga turun/diskon, pasokan membaik, kapasitas produksi bertambah, solusi/alternatif yang menguntungkan konsumen, harapan atau optimisme bahwa kondisi akan membaik, merasa beruntung/lega karena sudah membeli lebih dulu.',\n    '- Netral: informasi faktual/teknis atau penjelasan sebab tanpa penilaian, pertanyaan, candaan yang tidak menilai, iklan biasa, komentar di luar topik, atau campuran positif dan negatif yang seimbang.',\n  ].join('\\n'),\n  aspek: ['Harga', 'Stok & Suplai', 'Dampak AI/HBM', 'Performa/Teknis'],\n  keywordsEN: ['RAM shortage', 'RAM prices', 'DRAM price', 'DRAM shortage', 'memory prices', 'memory shortage',\n               'memory crisis', 'HBM memory', 'DDR5 price', 'NAND price', 'SSD prices'],\n  keywordsID: ['harga RAM', 'krisis RAM', 'kelangkaan memori', 'harga SSD naik', 'HBM AI memori'],\n  filterTerms: ['ram', 'dram', 'nand', 'hbm', 'ddr', 'lpddr', 'gddr', 'ssd', 'micron', 'hynix', 'cxmt', 'ymtc',\n                'memori', 'memory chip', 'memory price', 'memory shortage', 'memory crisis', 'memory market', 'memory supply'],\n  sejak: '2025-01-01T00:00:00.000Z',\n  // Reddit tidak dipakai: riset dengan data Reddit wajib lewat program Reddit for Researchers (menunggu persetujuan)\n  sumber: { hnStories: true, hnComments: true, gnEN: true, gnID: true, youtube: true, bluesky: true, mastodon: true, reddit: false },\n  lengkap,\n  ...(lengkap\n    ? { maxStories: 60, commentStories: 40, commentsPerStory: 40, newsPerLang: 50, ytVideosPerQuery: 10, ytCommentsPerVideo: 300, batas: 1000, halaman: 6, ytKandidat: 25 }\n    : { maxStories: 30, commentStories: 8, commentsPerStory: 6, newsPerLang: 20, ytVideosPerQuery: 4, ytCommentsPerVideo: 60, batas: 100, halaman: 1, ytKandidat: 15 }),\n};\nconst setting = {\n  skala,\n  OLLAMA_URL: String($env.OLLAMA_URL || 'http://127.0.0.1:11434').replace(/\\/+$/, ''),\n  DATA_DIR: $env.KRISIS_DATA_DIR || 'database',\n  MODEL_PENILAI: 'qwen2.5:14b-krisis-ram',   // fine-tune LoRA, lihat evaluasi/\n  MODEL_PERINGKAS: 'qwen2.5:3b',\n  MODEL_CADANGAN: 'qwen2.5:14b',            // dipakai kalau model di atas belum terpasang di Ollama\n  BATAS_KATA_ASLI: 25,\n};\nreturn [{ json: { cfg, setting, items: [], log: [], stories: [], mulai: new Date().toISOString() } }];\n"
+      },
+      "name": "Konfigurasi Krisis RAM",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        300
+      ],
+      "id": "krs-01"
+    },
+    {
+      "parameters": {
+        "jsCode": "const state = $input.first().json;\nconst cfg = state.cfg;\nconst items = state.items || [];\nconst log = state.log || [];\nconst http = (opts) => this.helpers.httpRequest(Object.assign(\n  { json: true, timeout: 30000, headers: { 'User-Agent': 'SentimenLab/1.0 (riset akademik non-komersial)' } }, opts));\nconst strip = s => String(s || '')\n  .replace(/<p>/gi, ' ').replace(/<br\\s*\\/?>/gi, ' ').replace(/<[^>]+>/g, ' ')\n  .replace(/&#x27;/g, \"'\").replace(/&#39;/g, \"'\").replace(/&quot;/g, '\"').replace(/&#x2F;/g, '/')\n  .replace(/&gt;/g, '>').replace(/&lt;/g, '<').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&')\n  .replace(/\\s+/g, ' ').trim();\nconst terms = (cfg.filterTerms || []).map(t => String(t).trim().toLowerCase()).filter(Boolean)\n  .map(t => t.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&').replace(/ /g, '\\\\s+'));\nconst matcher = terms.length ? new RegExp('\\\\b(' + terms.join('|') + ')(s|es|\\\\d\\\\w*)?\\\\b', 'i') : null;\nconst relevant = s => !matcher || matcher.test(s);\nconst minUnix = Math.floor(new Date(cfg.sejak).getTime() / 1000);\nconst minDate = new Date(cfg.sejak).toISOString().slice(0, 10);\nconst djb2 = s => { let h = 5381; for (const c of s) h = ((h * 33) ^ c.charCodeAt(0)) >>> 0; return h.toString(36); };\nconst cut = (t, n = 1500) => (t.length > n ? t.slice(0, n) + '…' : t);\nconst next = (list) => [{ json: { cfg, items: items.concat(list), log, stories: state.stories || [] } }];\nconst done = (src, list, note) => { log.push({ sumber: src, jumlah: list.length, catatan: note || '' }); return next(list); };\nconst skip = (src, why) => { log.push({ sumber: src, jumlah: 0, catatan: why }); return next([]); };\n\n// Hacker News Stories (HN Search API by Algolia)\nconst s = cfg.sumber || {};\nif (!s.hnStories && !s.hnComments) return skip('Hacker News (Story)', 'tidak dipilih');\nconst seen = new Set(); const rows = [];\nfor (const q of cfg.keywordsEN || []) {\n  let r;\n  try { r = await http({ url: 'https://hn.algolia.com/api/v1/search', qs: { query: q, tags: 'story', hitsPerPage: cfg.lengkap ? 100 : 50, numericFilters: `created_at_i>${minUnix},points>=2` } }); }\n  catch (e) { continue; }\n  for (const h of r.hits || []) {\n    if (!h.objectID || seen.has(h.objectID)) continue;\n    seen.add(h.objectID);\n    const title = strip(h.title);\n    if (!title || !relevant(title)) continue;\n    rows.push({ id: h.objectID, title, body: strip(h.story_text), tanggal: String(h.created_at || '').slice(0, 10),\n                engagement: (h.points || 0) + (h.num_comments || 0), numComments: h.num_comments || 0 });\n  }\n}\nrows.sort((a, b) => b.engagement - a.engagement);\nconst stories = rows.slice(0, cfg.maxStories || 40);\nconst list = s.hnStories ? stories.map(st => ({\n  id: 'hn_s_' + st.id, tanggal: st.tanggal, kategori: 'Berita', source: 'Hacker News (Story)', judul: st.title,\n  isi: st.body ? cut(st.body) : st.title, engagement: st.engagement, url: 'https://news.ycombinator.com/item?id=' + st.id })) : [];\nlog.push({ sumber: 'Hacker News (Story)', jumlah: list.length, catatan: `${stories.length} story relevan` });\nreturn [{ json: { cfg, items: items.concat(list), log, stories } }];\n"
+      },
+      "name": "Crawl HN Stories",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        300
+      ],
+      "id": "krs-02"
+    },
+    {
+      "parameters": {
+        "jsCode": "const state = $input.first().json;\nconst cfg = state.cfg;\nconst items = state.items || [];\nconst log = state.log || [];\nconst http = (opts) => this.helpers.httpRequest(Object.assign(\n  { json: true, timeout: 30000, headers: { 'User-Agent': 'SentimenLab/1.0 (riset akademik non-komersial)' } }, opts));\nconst strip = s => String(s || '')\n  .replace(/<p>/gi, ' ').replace(/<br\\s*\\/?>/gi, ' ').replace(/<[^>]+>/g, ' ')\n  .replace(/&#x27;/g, \"'\").replace(/&#39;/g, \"'\").replace(/&quot;/g, '\"').replace(/&#x2F;/g, '/')\n  .replace(/&gt;/g, '>').replace(/&lt;/g, '<').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&')\n  .replace(/\\s+/g, ' ').trim();\nconst terms = (cfg.filterTerms || []).map(t => String(t).trim().toLowerCase()).filter(Boolean)\n  .map(t => t.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&').replace(/ /g, '\\\\s+'));\nconst matcher = terms.length ? new RegExp('\\\\b(' + terms.join('|') + ')(s|es|\\\\d\\\\w*)?\\\\b', 'i') : null;\nconst relevant = s => !matcher || matcher.test(s);\nconst minUnix = Math.floor(new Date(cfg.sejak).getTime() / 1000);\nconst minDate = new Date(cfg.sejak).toISOString().slice(0, 10);\nconst djb2 = s => { let h = 5381; for (const c of s) h = ((h * 33) ^ c.charCodeAt(0)) >>> 0; return h.toString(36); };\nconst cut = (t, n = 1500) => (t.length > n ? t.slice(0, n) + '…' : t);\nconst next = (list) => [{ json: { cfg, items: items.concat(list), log, stories: state.stories || [] } }];\nconst done = (src, list, note) => { log.push({ sumber: src, jumlah: list.length, catatan: note || '' }); return next(list); };\nconst skip = (src, why) => { log.push({ sumber: src, jumlah: 0, catatan: why }); return next([]); };\n\n// Hacker News Comments: komentar top-level di story yang relevan\nif (!(cfg.sumber || {}).hnComments) return skip('Hacker News (Comment)', 'tidak dipilih');\nconst picked = (state.stories || []).filter(s => s.numComments >= 10).slice(0, cfg.commentStories || 12);\nconst out = [];\nconst batas = cfg.batas || 80;\nfor (const st of picked) {\n  if (out.length >= batas) break;\n  let r;\n  try { r = await http({ url: 'https://hn.algolia.com/api/v1/search', qs: { tags: `comment,story_${st.id}`, hitsPerPage: cfg.lengkap ? 1000 : 300 } }); }\n  catch (e) { continue; }\n  const cands = [];\n  for (const h of r.hits || []) {\n    // mode Demo: komentar top-level saja; mode Lengkap: balasan juga ikut (tetap opini pembaca)\n    if (!h.comment_text || (!cfg.lengkap && String(h.parent_id) !== String(h.story_id))) continue;\n    const text = strip(h.comment_text);\n    if (text.length < 80 || text.length > 2500 || /^(https?:\\/\\/\\S+\\s*)+$/.test(text)) continue;\n    cands.push({ id: 'hn_c_' + h.objectID, tanggal: String(h.created_at || '').slice(0, 10), kategori: 'Komentar',\n                 source: 'Hacker News (Comment)', judul: strip(h.story_title || st.title), isi: cut(text),\n                 engagement: Array.isArray(h.children) ? h.children.length : 0, url: 'https://news.ycombinator.com/item?id=' + h.objectID });\n  }\n  cands.sort((a, b) => b.engagement - a.engagement || b.isi.length - a.isi.length);\n  out.push(...cands.slice(0, Math.min(cfg.commentsPerStory || 7, batas - out.length)));\n}\nreturn done('Hacker News (Comment)', out, `${picked.length} story` + (cfg.lengkap ? ', termasuk balasan' : ''));\n"
+      },
+      "name": "Crawl HN Comments",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        300
+      ],
+      "id": "krs-03"
+    },
+    {
+      "parameters": {
+        "jsCode": "const state = $input.first().json;\nconst cfg = state.cfg;\nconst items = state.items || [];\nconst log = state.log || [];\nconst http = (opts) => this.helpers.httpRequest(Object.assign(\n  { json: true, timeout: 30000, headers: { 'User-Agent': 'SentimenLab/1.0 (riset akademik non-komersial)' } }, opts));\nconst strip = s => String(s || '')\n  .replace(/<p>/gi, ' ').replace(/<br\\s*\\/?>/gi, ' ').replace(/<[^>]+>/g, ' ')\n  .replace(/&#x27;/g, \"'\").replace(/&#39;/g, \"'\").replace(/&quot;/g, '\"').replace(/&#x2F;/g, '/')\n  .replace(/&gt;/g, '>').replace(/&lt;/g, '<').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&')\n  .replace(/\\s+/g, ' ').trim();\nconst terms = (cfg.filterTerms || []).map(t => String(t).trim().toLowerCase()).filter(Boolean)\n  .map(t => t.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&').replace(/ /g, '\\\\s+'));\nconst matcher = terms.length ? new RegExp('\\\\b(' + terms.join('|') + ')(s|es|\\\\d\\\\w*)?\\\\b', 'i') : null;\nconst relevant = s => !matcher || matcher.test(s);\nconst minUnix = Math.floor(new Date(cfg.sejak).getTime() / 1000);\nconst minDate = new Date(cfg.sejak).toISOString().slice(0, 10);\nconst djb2 = s => { let h = 5381; for (const c of s) h = ((h * 33) ^ c.charCodeAt(0)) >>> 0; return h.toString(36); };\nconst cut = (t, n = 1500) => (t.length > n ? t.slice(0, n) + '…' : t);\nconst next = (list) => [{ json: { cfg, items: items.concat(list), log, stories: state.stories || [] } }];\nconst done = (src, list, note) => { log.push({ sumber: src, jumlah: list.length, catatan: note || '' }); return next(list); };\nconst skip = (src, why) => { log.push({ sumber: src, jumlah: 0, catatan: why }); return next([]); };\n\n// Google News RSS (EN & ID) — judul berita sebagai acuan\nconst s = cfg.sumber || {};\nconst tag = (x, t) => { const m = x.match(new RegExp('<' + t + '[^>]*>([\\\\s\\\\S]*?)</' + t + '>')); return m ? m[1].replace(/<!\\[CDATA\\[|\\]\\]>/g, '') : ''; };\nconst seen = new Set(); const out = [];\nfor (const [lang, on, qs] of [['en', s.gnEN, cfg.keywordsEN], ['id', s.gnID, cfg.keywordsID]]) {\n  if (!on) continue;\n  const rows = [];\n  for (const q of qs || []) {\n    const url = lang === 'id'\n      ? 'https://news.google.com/rss/search?q=' + encodeURIComponent(q + ' when:1y') + '&hl=id&gl=ID&ceid=ID:id'\n      : 'https://news.google.com/rss/search?q=' + encodeURIComponent(q + ' when:1y') + '&hl=en-US&gl=US&ceid=US:en';\n    let xml;\n    try { xml = await http({ url, json: false }); } catch (e) { continue; }\n    for (const it of String(xml).match(/<item>[\\s\\S]*?<\\/item>/g) || []) {\n      const rawTitle = strip(tag(it, 'title')); const pub = strip(tag(it, 'source'));\n      const title = pub && rawTitle.endsWith(' - ' + pub) ? rawTitle.slice(0, -(pub.length + 3)).trim() : rawTitle;\n      const key = title.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();\n      if (!title || seen.has(key)) continue;\n      seen.add(key);\n      const d = new Date(tag(it, 'pubDate'));\n      if (!relevant(title) || isNaN(d)) continue;\n      const tanggal = d.toISOString().slice(0, 10);\n      if (tanggal < minDate) continue;\n      rows.push({ id: 'gn_' + djb2(tag(it, 'guid') || title), tanggal, kategori: 'Berita', source: 'Google News', judul: title,\n                  isi: pub ? `${title} (${pub})` : title, engagement: 0, url: tag(it, 'link') || null });\n    }\n  }\n  rows.sort((a, b) => a.tanggal.localeCompare(b.tanggal));\n  const n = cfg.newsPerLang || 30;\n  if (rows.length > n && n > 1) {\n    const idx = new Set(Array.from({ length: n }, (_, i) => Math.round(i * (rows.length - 1) / (n - 1))));\n    out.push(...rows.filter((_, i) => idx.has(i)));\n  } else out.push(...rows);\n}\nif (!s.gnEN && !s.gnID) return skip('Google News', 'tidak dipilih');\nreturn done('Google News', out);\n"
+      },
+      "name": "Crawl Google News",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        880,
+        300
+      ],
+      "id": "krs-04"
+    },
+    {
+      "parameters": {
+        "jsCode": "const state = $input.first().json;\nconst cfg = state.cfg;\nconst items = state.items || [];\nconst log = state.log || [];\nconst http = (opts) => this.helpers.httpRequest(Object.assign(\n  { json: true, timeout: 30000, headers: { 'User-Agent': 'SentimenLab/1.0 (riset akademik non-komersial)' } }, opts));\nconst strip = s => String(s || '')\n  .replace(/<p>/gi, ' ').replace(/<br\\s*\\/?>/gi, ' ').replace(/<[^>]+>/g, ' ')\n  .replace(/&#x27;/g, \"'\").replace(/&#39;/g, \"'\").replace(/&quot;/g, '\"').replace(/&#x2F;/g, '/')\n  .replace(/&gt;/g, '>').replace(/&lt;/g, '<').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&')\n  .replace(/\\s+/g, ' ').trim();\nconst terms = (cfg.filterTerms || []).map(t => String(t).trim().toLowerCase()).filter(Boolean)\n  .map(t => t.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&').replace(/ /g, '\\\\s+'));\nconst matcher = terms.length ? new RegExp('\\\\b(' + terms.join('|') + ')(s|es|\\\\d\\\\w*)?\\\\b', 'i') : null;\nconst relevant = s => !matcher || matcher.test(s);\nconst minUnix = Math.floor(new Date(cfg.sejak).getTime() / 1000);\nconst minDate = new Date(cfg.sejak).toISOString().slice(0, 10);\nconst djb2 = s => { let h = 5381; for (const c of s) h = ((h * 33) ^ c.charCodeAt(0)) >>> 0; return h.toString(36); };\nconst cut = (t, n = 1500) => (t.length > n ? t.slice(0, n) + '…' : t);\nconst next = (list) => [{ json: { cfg, items: items.concat(list), log, stories: state.stories || [] } }];\nconst done = (src, list, note) => { log.push({ sumber: src, jumlah: list.length, catatan: note || '' }); return next(list); };\nconst skip = (src, why) => { log.push({ sumber: src, jumlah: 0, catatan: why }); return next([]); };\n\n// YouTube Data API v3 — pilih video dengan komentar terbanyak, berhenti kalau komentar baru sudah jenuh\nif (!(cfg.sumber || {}).youtube) return skip('YouTube', 'tidak dipilih');\nconst key = $env.SENTIMENLAB_YT_KEY;\nif (!key) return skip('YouTube', 'API key belum diisi');\n// key dikirim lewat header (bukan query URL) supaya tidak ikut tercatat di URL/pesan error\nconst yt = (url, qs) => http({ url, qs, headers: { 'User-Agent': 'SentimenLab/1.0 (riset akademik non-komersial)', 'X-Goog-Api-Key': key } });\nconst aman = e => String((e && e.message) || e).split(key).join('***');\nconst tok = s => new Set(String(s).toLowerCase().replace(/https?:\\/\\/\\S+/g, ' ').split(/[^\\p{L}\\p{N}]+/u).filter(w => w.length >= 3));\nconst sim = (a, b) => { if (!a.size || !b.size) return false; if (a.size < 4 || b.size < 4) return [...a].every(x => b.has(x)) && a.size === b.size;\n  let i = 0; for (const x of a) if (b.has(x)) i++; return i / (a.size + b.size - i) >= 0.6; };\nconst queries = (cfg.keywordsID || []).length ? cfg.keywordsID : (cfg.keywordsEN || []);\nconst videos = []; const seenV = new Set(); let kandidat = 0;\nfor (const q of queries) {\n  let r;\n  try { r = await yt('https://www.googleapis.com/youtube/v3/search', { part: 'snippet', type: 'video', q, maxResults: cfg.ytKandidat || 15, order: 'relevance',\n    publishedAfter: new Date(cfg.sejak).toISOString(), relevanceLanguage: (cfg.keywordsID || []).length ? 'id' : 'en' }); }\n  catch (e) { return skip('YouTube', 'gagal mencari video: ' + aman(e)); }\n  const cands = (r.items || []).map(it => ({ id: it.id && it.id.videoId, title: strip(it.snippet && it.snippet.title) }))\n    .filter(v => v.id && !seenV.has(v.id));\n  cands.forEach(v => seenV.add(v.id)); kandidat += cands.length;\n  if (!cands.length) continue;\n  let st = { items: [] };\n  try { st = await yt('https://www.googleapis.com/youtube/v3/videos', { part: 'statistics', id: cands.map(v => v.id).join(',') }); } catch (e) {}\n  const cc = {}; for (const it of st.items || []) cc[it.id] = parseInt((it.statistics || {}).commentCount || '0', 10);\n  videos.push(...cands.filter(v => (cc[v.id] || 0) >= 5).sort((a, b) => (cc[b.id] || 0) - (cc[a.id] || 0)).slice(0, cfg.ytVideosPerQuery || 4));\n}\nconst out = []; const toks = []; let low = 0; let jenuh = false;\nfor (const v of videos) {\n  if (out.length >= (cfg.batas || 80)) break;\n  // pagination: ambil halaman berikutnya (nextPageToken) sampai jatah komentar per video terpenuhi\n  const jatah = cfg.ytCommentsPerVideo || 60;\n  let pageToken = null, diambil = 0, baru = 0, total = 0;\n  do {\n  let r;\n  try { r = await yt('https://www.googleapis.com/youtube/v3/commentThreads', Object.assign({ part: 'snippet', videoId: v.id,\n    maxResults: Math.min(100, jatah - diambil), order: 'relevance', textFormat: 'plainText' }, pageToken ? { pageToken } : {})); }\n  catch (e) { break; }\n  diambil += (r.items || []).length;\n  pageToken = r.nextPageToken || null;\n  for (const it of r.items || []) {\n    const top = it.snippet && it.snippet.topLevelComment && it.snippet.topLevelComment.snippet;\n    if (!top) continue;\n    const text = String(top.textDisplay || '').replace(/\\s+/g, ' ').trim();\n    const tanggal = String(top.publishedAt || '').slice(0, 10);\n    if (text.length < 15 || tanggal < minDate) continue;\n    total++;\n    const t = tok(text); const j = toks.findIndex(x => sim(x, t));\n    if (j >= 0) { out[j].serupa = (out[j].serupa || 0) + 1; continue; }\n    out.push({ id: 'yt_' + it.id, tanggal, kategori: 'Komentar', source: 'YouTube', judul: v.title, isi: cut(text),\n               engagement: (top.likeCount || 0) + ((it.snippet && it.snippet.totalReplyCount) || 0),\n               url: `https://www.youtube.com/watch?v=${v.id}&lc=${it.id}` });\n    toks.push(t); baru++;\n    if (out.length >= (cfg.batas || 80)) break;\n  }\n  } while (pageToken && diambil < jatah && out.length < (cfg.batas || 80));\n  if (total >= 10 && baru / total < 0.25) low++; else low = 0;\n  if (low >= 2) { jenuh = true; break; }\n}\nreturn done('YouTube', out, `${videos.length} video berkomentar dari ${kandidat} kandidat` + (jenuh ? ', berhenti karena jenuh' : ''));\n"
+      },
+      "name": "Crawl YouTube",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1100,
+        300
+      ],
+      "id": "krs-05"
+    },
+    {
+      "parameters": {
+        "jsCode": "const state = $input.first().json;\nconst cfg = state.cfg;\nconst items = state.items || [];\nconst log = state.log || [];\nconst http = (opts) => this.helpers.httpRequest(Object.assign(\n  { json: true, timeout: 30000, headers: { 'User-Agent': 'SentimenLab/1.0 (riset akademik non-komersial)' } }, opts));\nconst strip = s => String(s || '')\n  .replace(/<p>/gi, ' ').replace(/<br\\s*\\/?>/gi, ' ').replace(/<[^>]+>/g, ' ')\n  .replace(/&#x27;/g, \"'\").replace(/&#39;/g, \"'\").replace(/&quot;/g, '\"').replace(/&#x2F;/g, '/')\n  .replace(/&gt;/g, '>').replace(/&lt;/g, '<').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&')\n  .replace(/\\s+/g, ' ').trim();\nconst terms = (cfg.filterTerms || []).map(t => String(t).trim().toLowerCase()).filter(Boolean)\n  .map(t => t.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&').replace(/ /g, '\\\\s+'));\nconst matcher = terms.length ? new RegExp('\\\\b(' + terms.join('|') + ')(s|es|\\\\d\\\\w*)?\\\\b', 'i') : null;\nconst relevant = s => !matcher || matcher.test(s);\nconst minUnix = Math.floor(new Date(cfg.sejak).getTime() / 1000);\nconst minDate = new Date(cfg.sejak).toISOString().slice(0, 10);\nconst djb2 = s => { let h = 5381; for (const c of s) h = ((h * 33) ^ c.charCodeAt(0)) >>> 0; return h.toString(36); };\nconst cut = (t, n = 1500) => (t.length > n ? t.slice(0, n) + '…' : t);\nconst next = (list) => [{ json: { cfg, items: items.concat(list), log, stories: state.stories || [] } }];\nconst done = (src, list, note) => { log.push({ sumber: src, jumlah: list.length, catatan: note || '' }); return next(list); };\nconst skip = (src, why) => { log.push({ sumber: src, jumlah: 0, catatan: why }); return next([]); };\n\n// Bluesky — AppView API publik resmi (app.bsky.feed.searchPosts)\nif (!(cfg.sumber || {}).bluesky) return skip('Bluesky', 'tidak dipilih');\nconst out = []; const seen = new Set();\nconst qs = (cfg.keywordsID || []).map(q => [q, 'id']).concat((cfg.keywordsEN || []).map(q => [q, 'en']));\nfor (const [q, lang] of qs) {\n  if (out.length >= (cfg.batas || 80)) break;\n  let cursor = null;\n  for (let hal = 0; hal < (cfg.halaman || 1) && out.length < (cfg.batas || 80); hal++) {   // pagination lewat cursor\n  let r;\n  try { r = await http({ url: 'https://api.bsky.app/xrpc/app.bsky.feed.searchPosts', qs: Object.assign({ q, limit: cfg.lengkap ? 100 : 50, sort: 'top', lang, since: new Date(cfg.sejak).toISOString() }, cursor ? { cursor } : {}) }); }\n  catch (e) { break; }\n  cursor = r.cursor || null;\n  for (const p of r.posts || []) {\n    const rec = p.record || {}; const text = String(rec.text || '').replace(/\\s+/g, ' ').trim();\n    const id = 'bs_' + djb2(p.uri || text);\n    if (seen.has(id) || text.length < 25 || !relevant(text)) continue;\n    const tanggal = String(rec.createdAt || '').slice(0, 10);\n    if (tanggal < minDate) continue;\n    seen.add(id);\n    out.push({ id, tanggal, kategori: 'Komentar', source: 'Bluesky', judul: `Postingan Bluesky tentang “${q}”`, isi: cut(text),\n               engagement: (p.likeCount || 0) + (p.repostCount || 0) + (p.replyCount || 0), url: null });\n    if (out.length >= (cfg.batas || 80)) break;\n  }\n  if (!cursor) break;\n  }\n}\nreturn done('Bluesky', out);\n"
+      },
+      "name": "Crawl Bluesky",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1320,
+        300
+      ],
+      "id": "krs-06"
+    },
+    {
+      "parameters": {
+        "jsCode": "const state = $input.first().json;\nconst cfg = state.cfg;\nconst items = state.items || [];\nconst log = state.log || [];\nconst http = (opts) => this.helpers.httpRequest(Object.assign(\n  { json: true, timeout: 30000, headers: { 'User-Agent': 'SentimenLab/1.0 (riset akademik non-komersial)' } }, opts));\nconst strip = s => String(s || '')\n  .replace(/<p>/gi, ' ').replace(/<br\\s*\\/?>/gi, ' ').replace(/<[^>]+>/g, ' ')\n  .replace(/&#x27;/g, \"'\").replace(/&#39;/g, \"'\").replace(/&quot;/g, '\"').replace(/&#x2F;/g, '/')\n  .replace(/&gt;/g, '>').replace(/&lt;/g, '<').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&')\n  .replace(/\\s+/g, ' ').trim();\nconst terms = (cfg.filterTerms || []).map(t => String(t).trim().toLowerCase()).filter(Boolean)\n  .map(t => t.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&').replace(/ /g, '\\\\s+'));\nconst matcher = terms.length ? new RegExp('\\\\b(' + terms.join('|') + ')(s|es|\\\\d\\\\w*)?\\\\b', 'i') : null;\nconst relevant = s => !matcher || matcher.test(s);\nconst minUnix = Math.floor(new Date(cfg.sejak).getTime() / 1000);\nconst minDate = new Date(cfg.sejak).toISOString().slice(0, 10);\nconst djb2 = s => { let h = 5381; for (const c of s) h = ((h * 33) ^ c.charCodeAt(0)) >>> 0; return h.toString(36); };\nconst cut = (t, n = 1500) => (t.length > n ? t.slice(0, n) + '…' : t);\nconst next = (list) => [{ json: { cfg, items: items.concat(list), log, stories: state.stories || [] } }];\nconst done = (src, list, note) => { log.push({ sumber: src, jumlah: list.length, catatan: note || '' }); return next(list); };\nconst skip = (src, why) => { log.push({ sumber: src, jumlah: 0, catatan: why }); return next([]); };\n\n// Mastodon — timeline hashtag publik mastodon.social (API resmi)\nif (!(cfg.sumber || {}).mastodon) return skip('Mastodon', 'tidak dipilih');\nconst tags = [];\nfor (const k of (cfg.keywordsID || []).concat(cfg.keywordsEN || [])) {\n  const t = String(k).toLowerCase().replace(/[^a-z0-9]/g, '');\n  if (t.length >= 3 && !tags.includes(t)) tags.push(t);\n}\nconst out = [];\nconst maksTag = cfg.lengkap ? 12 : 8;\nfor (const t of tags.slice(0, maksTag)) {\n  if (out.length >= (cfg.batas || 80)) break;\n  let maxId = null;\n  for (let hal = 0; hal < (cfg.halaman || 1) && out.length < (cfg.batas || 80); hal++) {   // pagination lewat max_id\n  let arr;\n  try { arr = await http({ url: `https://mastodon.social/api/v1/timelines/tag/${t}`, qs: Object.assign({ limit: 40 }, maxId ? { max_id: maxId } : {}) }); } catch (e) { break; }\n  if (!Array.isArray(arr) || !arr.length) break;\n  maxId = arr[arr.length - 1].id;\n  for (const st of arr) {\n    const text = strip(st.content);\n    const tanggal = String(st.created_at || '').slice(0, 10);\n    if (text.length < 25 || tanggal < minDate || !relevant(text)) continue;\n    if (out.length >= (cfg.batas || 80)) break;\n    out.push({ id: 'md_' + st.id, tanggal, kategori: 'Komentar', source: 'Mastodon', judul: `Postingan Mastodon #${t}`, isi: cut(text),\n               engagement: (st.favourites_count || 0) + (st.reblogs_count || 0) + (st.replies_count || 0), url: null });\n  }\n  }\n}\nreturn done('Mastodon', out, `${Math.min(maksTag, tags.length)} hashtag`);\n"
+      },
+      "name": "Crawl Mastodon",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1540,
+        300
+      ],
+      "id": "krs-07"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Data inti: buang ID ganda, gabungkan komentar yang isinya mirip (Jaccard kata >= 0,6) jadi \"+N serupa\"\nconst state = $input.first().json;\nconst tok = s => new Set(String(s).toLowerCase().replace(/https?:\\/\\/\\S+/g, ' ').split(/[^\\p{L}\\p{N}]+/u).filter(w => w.length >= 3));\nconst sim = (a, b) => { if (!a.size || !b.size) return false; if (a.size < 4 || b.size < 4) return a.size === b.size && [...a].every(x => b.has(x));\n  let i = 0; for (const x of a) if (b.has(x)) i++; return i / (a.size + b.size - i) >= 0.6; };\nconst seen = new Set(); const kom = []; const toks = []; const berita = []; let digabung = 0;\nfor (const it of state.items || []) {\n  if (seen.has(it.id)) continue;\n  seen.add(it.id);\n  if (it.kategori !== 'Komentar') { berita.push(it); continue; }\n  const t = tok(it.isi); const j = toks.findIndex(x => sim(x, t));\n  if (j >= 0) {\n    digabung++;\n    const keep = kom[j];\n    if ((it.engagement || 0) > (keep.engagement || 0)) { it.serupa = (keep.serupa || 0) + 1 + (it.serupa || 0); kom[j] = it; toks[j] = t; }\n    else keep.serupa = (keep.serupa || 0) + 1 + (it.serupa || 0);\n    continue;\n  }\n  kom.push(it); toks.push(t);\n}\nconst items = kom.concat(berita);\nconst perSumber = {}; for (const it of items) perSumber[it.source] = (perSumber[it.source] || 0) + 1;\nreturn [{ json: { topik: state.cfg.topik, selesai: new Date().toISOString(), log: state.log, digabung, perSumber, jumlah: items.length, items } }];\n"
+      },
+      "name": "Data Inti (gabung komentar mirip)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1760,
+        300
+      ],
+      "id": "krs-08"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Satu item per teks + body permintaan ke model penilai. Prompt identik dengan app Sentimen Lab\n// (Models.swift systemPromptJudge, Crawler.swift userMessage) dan data latih fine-tune.\nconst { cfg, setting } = $(\"Konfigurasi Krisis RAM\").first().json;\nconst inti = $input.first().json;\nlet tersedia = [];\ntry {\n  const tags = await this.helpers.httpRequest({ url: setting.OLLAMA_URL + '/api/tags', json: true, timeout: 15000 });\n  tersedia = (tags.models || []).map(m => m.name);\n} catch (e) {\n  throw new Error('Ollama tidak bisa dihubungi di ' + setting.OLLAMA_URL + ': ' + e.message);\n}\nconst penilai = tersedia.includes(setting.MODEL_PENILAI) ? setting.MODEL_PENILAI : setting.MODEL_CADANGAN;\nconst peringkas = tersedia.includes(setting.MODEL_PERINGKAS) ? setting.MODEL_PERINGKAS : setting.MODEL_CADANGAN;\nif (!tersedia.includes(penilai)) throw new Error('Model ' + penilai + ' belum ada di Ollama (ollama pull ' + penilai + ')');\n\nconst aspekList = cfg.aspek.map(a => '\"' + a + '\"').join(', ');\nconst system = 'Kamu analis sentimen untuk riset \"' + cfg.topik + '\" (' + cfg.konteks + ').\\n'\n  + 'Nilai teks dari sudut pandang ' + cfg.perspektif + ':\\n' + cfg.panduan + '\\n'\n  + 'Untuk komentar, nilai sentimen KOMENTARNYA (bukan judul beritanya).\\n'\n  + 'aspek_utama WAJIB salah satu dari: ' + aspekList + '.\\n'\n  + 'relevan: true jika teks membahas ' + cfg.topik + ' atau dampaknya; false jika melenceng dari topik itu.\\n'\n  + 'Balas HANYA objek JSON: {\"sentimen\":\"Positif|Netral|Negatif\",\"aspek_utama\":\"...\",\"relevan\":true}';\nconst potong = (s, n) => Array.from(String(s)).slice(0, n).join('');\nconst pesan = it => {\n  if (it.kategori === 'Komentar') return 'Sumber: ' + it.source + ' (komentar)\\nJudul berita/video: ' + it.judul + '\\nKomentar: ' + potong(it.isi, 1200);\n  let s = 'Sumber: ' + it.source + '\\nJudul: ' + it.judul;\n  if (it.isi !== it.judul && !String(it.isi).startsWith(it.judul)) s += '\\nIsi: ' + potong(it.isi, 800);\n  return s;\n};\nreturn (inti.items || []).map((it, idx) => ({ json: {\n  idx, item: it, penilai, peringkas,\n  body: { model: penilai, stream: false, keep_alive: '20m', format: 'json', options: { temperature: 0, num_ctx: 4096 },\n          messages: [{ role: 'system', content: system }, { role: 'user', content: pesan(it) }] },\n} }));\n"
+      },
+      "name": "Siapkan Penilaian",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1980,
+        300
+      ],
+      "id": "krs-09"
+    },
+    {
+      "parameters": {
+        "batchSize": 4,
+        "options": {}
+      },
+      "name": "Loop Penilai (4 per putaran)",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        2200,
+        300
+      ],
+      "id": "krs-10"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Konfigurasi Krisis RAM').first().json.setting.OLLAMA_URL }}/api/chat",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.body) }}",
+        "options": {
+          "timeout": 600000
+        }
+      },
+      "name": "Penilai Sentimen (Ollama qwen2.5:14b-krisis-ram)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2420,
+        480
+      ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 2000,
+      "onError": "continueRegularOutput",
+      "id": "krs-11"
     },
     {
       "parameters": {
@@ -19,399 +174,174 @@
         "assignments": {
           "assignments": [
             {
-              "id": "k1",
-              "name": "OLLAMA_URL",
-              "value": "={{ $env.OLLAMA_URL || 'http://127.0.0.1:11434' }}",
-              "type": "string"
-            },
-            {
-              "id": "k2",
-              "name": "DATA_DIR",
-              "value": "={{ $env.KRISIS_DATA_DIR || 'database' }}",
-              "type": "string"
-            },
-            {
-              "id": "k3",
-              "name": "MODEL",
-              "value": "qwen2.5:14b",
-              "type": "string"
-            },
-            {
-              "id": "k4",
-              "name": "MIN_DATE",
-              "value": "2025-01-01",
-              "type": "string"
-            },
-            {
-              "id": "k5",
-              "name": "HN_QUERIES",
-              "value": "RAM shortage|RAM prices|DRAM price|DRAM shortage|memory prices|memory shortage|memory crisis|HBM memory|DDR5 price|NAND price|SSD prices",
-              "type": "string"
-            },
-            {
-              "id": "k6",
-              "name": "HITS_PER_QUERY",
-              "value": 50,
+              "id": "c1",
+              "name": "idx",
+              "value": "={{ $('Loop Penilai (4 per putaran)').item.json.idx }}",
               "type": "number"
             },
             {
-              "id": "k7",
-              "name": "MAX_STORIES",
-              "value": 40,
-              "type": "number"
-            },
-            {
-              "id": "k8",
-              "name": "COMMENT_STORIES",
-              "value": 12,
-              "type": "number"
-            },
-            {
-              "id": "k9",
-              "name": "COMMENTS_PER_STORY",
-              "value": 7,
-              "type": "number"
-            },
-            {
-              "id": "k10",
-              "name": "GN_QUERIES_EN",
-              "value": "DRAM price|RAM shortage|memory chip shortage AI|HBM shortage|NAND flash price",
+              "id": "c2",
+              "name": "jawaban",
+              "value": "={{ $json.message ? $json.message.content : '' }}",
               "type": "string"
             },
             {
-              "id": "k11",
-              "name": "GN_QUERIES_ID",
-              "value": "harga RAM|krisis RAM|kelangkaan memori|harga SSD naik|HBM AI memori",
-              "type": "string"
-            },
-            {
-              "id": "k12",
-              "name": "NEWS_PER_LANG",
-              "value": 30,
-              "type": "number"
-            },
-            {
-              "id": "k13",
-              "name": "YOUTUBE_CSV",
-              "value": "youtube/youtube_komentar_crawl.csv",
+              "id": "c3",
+              "name": "error",
+              "value": "={{ $json.error ? ($json.error.message || 'error') : '' }}",
               "type": "string"
             }
           ]
         },
         "options": {}
       },
-      "id": "c3f0c003-0000-4000-8000-000000000002",
-      "name": "Konfigurasi",
+      "name": "Catat Jawaban Penilai",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        220,
-        460
-      ]
-    },
-    {
-      "parameters": {
-        "jsCode": "// 1 item per kata kunci untuk HN Stories\nconst cfg = $('Konfigurasi').first().json;\nconst minUnix = Math.floor(new Date(cfg.MIN_DATE + 'T00:00:00Z').getTime() / 1000);\nreturn String(cfg.HN_QUERIES).split('|').map(q => q.trim()).filter(Boolean)\n  .map(q => ({ json: { query: q, hits: cfg.HITS_PER_QUERY, min_unix: minUnix } }));\n"
-      },
-      "id": "c3f0c003-0000-4000-8000-000000000003",
-      "name": "Siapkan Query HN",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        440,
-        160
-      ]
-    },
-    {
-      "parameters": {
-        "url": "https://hn.algolia.com/api/v1/search",
-        "sendQuery": true,
-        "queryParameters": {
-          "parameters": [
-            {
-              "name": "query",
-              "value": "={{ $json.query }}"
-            },
-            {
-              "name": "tags",
-              "value": "story"
-            },
-            {
-              "name": "hitsPerPage",
-              "value": "={{ $json.hits }}"
-            },
-            {
-              "name": "numericFilters",
-              "value": "={{ 'created_at_i>' + $json.min_unix + ',points>=2' }}"
-            }
-          ]
-        },
-        "options": {
-          "timeout": 30000
-        }
-      },
-      "id": "c3f0c003-0000-4000-8000-000000000004",
-      "name": "Crawl HN Stories",
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.2,
-      "position": [
-        660,
-        160
+        2640,
+        480
       ],
-      "retryOnFail": true,
-      "maxTries": 3,
-      "waitBetweenTries": 2000,
-      "onError": "continueRegularOutput"
+      "id": "krs-12"
     },
     {
       "parameters": {
-        "jsCode": "const stripHtml = s => String(s || '')\n  .replace(/<p>/gi, ' ').replace(/<[^>]+>/g, ' ')\n  .replace(/&#x27;/g, \"'\").replace(/&#39;/g, \"'\").replace(/&quot;/g, '\"').replace(/&#x2F;/g, '/')\n  .replace(/&gt;/g, '>').replace(/&lt;/g, '<').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&')\n  .replace(/\\s+/g, ' ').trim();\nconst MEM = /\\b(ram|dram|nand|hbm\\w*|ddr[2-6]\\w*|lpddr\\w*|gddr\\w*|ssds?|micron|hynix|sk ?hynix|cxmt|ymtc|memori|memory chips?)\\b/i;\nconst MEM_PHRASE = /\\bmemory\\s+(price|prices|pricing|shortage|shortages|crisis|market|chip|chips|makers?|supply|suppliers?|costs?|crunch|boom|bubble|cartel)\\b/i;\nconst EXCLUDE = /\\b(memory (leak|safety|safe|model)|ram dass|dodge ram|ram trucks?)\\b/i;\n\n// Sumber 1: Hacker News Stories -> dedup, filter keyword, top N engagement\nconst cfg = $('Konfigurasi').first().json;\nconst seen = new Set(); const rows = [];\nfor (const item of $input.all()) {\n  for (const h of (item.json.hits || [])) {\n    if (!h.objectID || seen.has(h.objectID)) continue;\n    seen.add(h.objectID);\n    const title = stripHtml(h.title);\n    const body = stripHtml(h.story_text);\n    if (!title || EXCLUDE.test(title)) continue;\n    if (!(MEM.test(title) || MEM_PHRASE.test(title))) continue;\n    rows.push({\n      id_post: 'hn_s_' + h.objectID,\n      story_id: String(h.objectID),\n      tanggal: String(h.created_at || '').slice(0, 10),\n      kategori: 'Berita',\n      source: 'Hacker News (Story)',\n      judul_berita: title,\n      isi_komentar: body ? body.slice(0, 1500) : title,\n      engagement: (Number(h.points) || 0) + (Number(h.num_comments) || 0),\n      num_comments: Number(h.num_comments) || 0,\n    });\n  }\n}\nrows.sort((a, b) => b.engagement - a.engagement);\nreturn rows.slice(0, Number(cfg.MAX_STORIES)).map(r => ({ json: r }));\n"
+        "jsCode": "// Baca jawaban JSON model penilai. Teks tidak relevan dibuang; jawaban rusak/timeout dihitung gagal.\nconst { cfg, setting } = $(\"Konfigurasi Krisis RAM\").first().json;\nconst sumber = $(\"Siapkan Penilaian\").all().map(x => x.json);\nconst catatan = $input.all().map(x => x.json);\nconst sentimen = v => { const s = String(v || '').trim().toLowerCase();\n  if (s.startsWith('pos')) return 'Positif'; if (s.startsWith('neg')) return 'Negatif';\n  if (s.startsWith('net') || s.startsWith('neu')) return 'Netral'; return null; };\nconst aspek = v => { const s = String(v || '').trim().toLowerCase(); if (!s) return null;\n  return cfg.aspek.find(a => a.toLowerCase() === s) || cfg.aspek.find(a => s.includes(a.toLowerCase()) || a.toLowerCase().includes(s)) || null; };\nconst noEmoji = s => { let o = ''; for (const ch of String(s || '')) { const cp = ch.codePointAt(0);\n  if (cp === 0xFE0F || cp === 0x200D || (cp >= 0x1F3FB && cp <= 0x1F3FF)) continue;\n  if (/\\p{Emoji_Presentation}/u.test(ch) || (/\\p{Emoji}/u.test(ch) && cp >= 0x2190)) continue; o += ch; } return o; };\nconst bersih = s => noEmoji(s).replace(/\\s+/g, ' ').trim();\nlet tidakRelevan = 0, gagal = 0;\nconst contohGagal = [];\nconst out = [];\ncatatan.sort((a, b) => a.idx - b.idx);\nfor (const c of catatan) {\n  const src = sumber[c.idx];\n  let p = null;\n  try { p = JSON.parse(c.jawaban); } catch (e) { p = null; }\n  if (!src || !p) { gagal++; if (contohGagal.length < 3) contohGagal.push(c.error || String(c.jawaban).slice(0, 80)); continue; }\n  const rel = p.relevan;\n  if (rel === false || String(rel).toLowerCase() === 'false') { tidakRelevan++; continue; }\n  const s = sentimen(p.sentimen), a = aspek(p.aspek_utama);\n  if (!s || !a) { gagal++; continue; }\n  const it = src.item;\n  const teks = bersih(it.kategori === 'Komentar' ? it.isi : it.judul);\n  const kata = teks.split(/\\s+/).filter(Boolean).length;\n  out.push({ json: { idx: src.idx, item: it, sentimen: s, aspek: a, teks, perluRingkas: kata > setting.BATAS_KATA_ASLI,\n                     penilai: src.penilai, peringkas: src.peringkas } });\n}\n// statistik total di item terakhir (dibaca node Gabungkan)\nif (out.length) Object.assign(out[out.length - 1].json, { tidakRelevan, gagal, contohGagal, dinilai: catatan.length });\nreturn out;\n"
       },
-      "id": "c3f0c003-0000-4000-8000-000000000005",
-      "name": "Normalisasi HN Stories",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        880,
-        160
-      ]
-    },
-    {
-      "parameters": {
-        "jsCode": "// Ambil story HN teratas yang komentarnya akan di-crawl\nconst cfg = $('Konfigurasi').first().json;\nreturn $input.all()\n  .filter(i => i.json.num_comments >= 10)\n  .slice(0, Number(cfg.COMMENT_STORIES))\n  .map(i => ({ json: { story_id: i.json.story_id, judul_berita: i.json.judul_berita } }));\n"
-      },
-      "id": "c3f0c003-0000-4000-8000-000000000006",
-      "name": "Pilih Story untuk Komentar",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        1100,
-        320
-      ]
-    },
-    {
-      "parameters": {
-        "url": "https://hn.algolia.com/api/v1/search",
-        "sendQuery": true,
-        "queryParameters": {
-          "parameters": [
-            {
-              "name": "tags",
-              "value": "={{ 'comment,story_' + $json.story_id }}"
-            },
-            {
-              "name": "hitsPerPage",
-              "value": "300"
-            }
-          ]
-        },
-        "options": {
-          "timeout": 30000
-        }
-      },
-      "id": "c3f0c003-0000-4000-8000-000000000007",
-      "name": "Crawl HN Comments",
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.2,
-      "position": [
-        1320,
-        320
-      ],
-      "retryOnFail": true,
-      "maxTries": 3,
-      "waitBetweenTries": 2000,
-      "onError": "continueRegularOutput"
-    },
-    {
-      "parameters": {
-        "jsCode": "const stripHtml = s => String(s || '')\n  .replace(/<p>/gi, ' ').replace(/<[^>]+>/g, ' ')\n  .replace(/&#x27;/g, \"'\").replace(/&#39;/g, \"'\").replace(/&quot;/g, '\"').replace(/&#x2F;/g, '/')\n  .replace(/&gt;/g, '>').replace(/&lt;/g, '<').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&')\n  .replace(/\\s+/g, ' ').trim();\nconst MEM = /\\b(ram|dram|nand|hbm\\w*|ddr[2-6]\\w*|lpddr\\w*|gddr\\w*|ssds?|micron|hynix|sk ?hynix|cxmt|ymtc|memori|memory chips?)\\b/i;\nconst MEM_PHRASE = /\\bmemory\\s+(price|prices|pricing|shortage|shortages|crisis|market|chip|chips|makers?|supply|suppliers?|costs?|crunch|boom|bubble|cartel)\\b/i;\nconst EXCLUDE = /\\b(memory (leak|safety|safe|model)|ram dass|dodge ram|ram trucks?)\\b/i;\n\n// Sumber 2: Hacker News Comments (komentar top-level di story krisis RAM)\nconst cfg = $('Konfigurasi').first().json;\nconst perStory = Number(cfg.COMMENTS_PER_STORY);\nconst out = [];\nfor (const item of $input.all()) {\n  const hits = item.json.hits || [];\n  const cands = [];\n  for (const h of hits) {\n    if (!h.comment_text || String(h.parent_id) !== String(h.story_id)) continue; // top-level saja\n    const text = stripHtml(h.comment_text);\n    if (text.length < 80 || text.length > 2500) continue;\n    if (/^(https?:\\/\\/\\S+\\s*)+$/.test(text)) continue;\n    cands.push({\n      id_post: 'hn_c_' + h.objectID,\n      tanggal: String(h.created_at || '').slice(0, 10),\n      kategori: 'Komentar',\n      source: 'Hacker News (Comment)',\n      judul_berita: stripHtml(h.story_title),\n      isi_komentar: text.length > 1500 ? text.slice(0, 1500) + '…' : text,\n      engagement: Array.isArray(h.children) ? h.children.length : 0,\n    });\n  }\n  cands.sort((a, b) => b.engagement - a.engagement || b.isi_komentar.length - a.isi_komentar.length);\n  out.push(...cands.slice(0, perStory));\n}\nreturn out.map(r => ({ json: r }));\n"
-      },
-      "id": "c3f0c003-0000-4000-8000-000000000008",
-      "name": "Normalisasi HN Comments",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        1540,
-        320
-      ]
-    },
-    {
-      "parameters": {
-        "jsCode": "// 1 item per query Google News RSS (EN + ID)\nconst cfg = $('Konfigurasi').first().json;\nconst mk = (q, lang) => lang === 'id'\n  ? { q, lang, url: 'https://news.google.com/rss/search?q=' + encodeURIComponent(q + ' when:1y') + '&hl=id&gl=ID&ceid=ID:id' }\n  : { q, lang, url: 'https://news.google.com/rss/search?q=' + encodeURIComponent(q + ' when:1y') + '&hl=en-US&gl=US&ceid=US:en' };\nconst en = String(cfg.GN_QUERIES_EN).split('|').map(s => s.trim()).filter(Boolean).map(q => mk(q, 'en'));\nconst id = String(cfg.GN_QUERIES_ID).split('|').map(s => s.trim()).filter(Boolean).map(q => mk(q, 'id'));\nreturn [...en, ...id].map(j => ({ json: j }));\n"
-      },
-      "id": "c3f0c003-0000-4000-8000-000000000009",
-      "name": "Siapkan Query Google News",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        440,
-        560
-      ]
-    },
-    {
-      "parameters": {
-        "url": "={{ $json.url }}",
-        "options": {
-          "timeout": 30000,
-          "response": {
-            "response": {
-              "responseFormat": "text",
-              "outputPropertyName": "data"
-            }
-          }
-        }
-      },
-      "id": "c3f0c003-0000-4000-8000-000000000010",
-      "name": "Crawl Google News RSS",
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.2,
-      "position": [
-        660,
-        560
-      ],
-      "retryOnFail": true,
-      "maxTries": 3,
-      "waitBetweenTries": 2000,
-      "onError": "continueRegularOutput"
-    },
-    {
-      "parameters": {
-        "jsCode": "const stripHtml = s => String(s || '')\n  .replace(/<p>/gi, ' ').replace(/<[^>]+>/g, ' ')\n  .replace(/&#x27;/g, \"'\").replace(/&#39;/g, \"'\").replace(/&quot;/g, '\"').replace(/&#x2F;/g, '/')\n  .replace(/&gt;/g, '>').replace(/&lt;/g, '<').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&')\n  .replace(/\\s+/g, ' ').trim();\nconst MEM = /\\b(ram|dram|nand|hbm\\w*|ddr[2-6]\\w*|lpddr\\w*|gddr\\w*|ssds?|micron|hynix|sk ?hynix|cxmt|ymtc|memori|memory chips?)\\b/i;\nconst MEM_PHRASE = /\\bmemory\\s+(price|prices|pricing|shortage|shortages|crisis|market|chip|chips|makers?|supply|suppliers?|costs?|crunch|boom|bubble|cartel)\\b/i;\nconst EXCLUDE = /\\b(memory (leak|safety|safe|model)|ram dass|dodge ram|ram trucks?)\\b/i;\n\n// Sumber 3: Google News RSS -> parse XML, dedup judul, filter keyword, ambil terbaru per bahasa\nconst cfg = $('Konfigurasi').first().json;\nconst perLang = Number(cfg.NEWS_PER_LANG);\nconst minDate = cfg.MIN_DATE;\nconst tag = (x, t) => { const m = x.match(new RegExp('<' + t + '[^>]*>([\\\\s\\\\S]*?)</' + t + '>')); return m ? m[1].replace(/<!\\[CDATA\\[|\\]\\]>/g, '') : ''; };\nconst hash = s => { let h = 5381; for (const c of s) h = ((h * 33) ^ c.charCodeAt(0)) >>> 0; return h.toString(36); };\nconst seen = new Set(); const byLang = { en: [], id: [] };\nconst queries = $('Siapkan Query Google News').all();\n$input.all().forEach((item, idx) => {\n  const lang = (queries[idx] && queries[idx].json.lang) || 'en';\n  const xml = String(item.json.data || '');\n  const items = xml.match(/<item>[\\s\\S]*?<\\/item>/g) || [];\n  for (const it of items) {\n    const rawTitle = stripHtml(tag(it, 'title'));\n    const publisher = stripHtml(tag(it, 'source'));\n    const title = publisher && rawTitle.endsWith(' - ' + publisher) ? rawTitle.slice(0, -(publisher.length + 3)).trim() : rawTitle;\n    const key = title.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();\n    if (!title || seen.has(key)) continue;\n    seen.add(key);\n    if (EXCLUDE.test(title) || !(MEM.test(title) || MEM_PHRASE.test(title))) continue;\n    const d = new Date(tag(it, 'pubDate'));\n    if (isNaN(d)) continue;\n    const tanggal = d.toISOString().slice(0, 10);\n    if (tanggal < minDate) continue;\n    byLang[lang].push({\n      id_post: 'gn_' + hash(tag(it, 'guid') || title),\n      tanggal,\n      kategori: 'Berita',\n      source: 'Google News',\n      judul_berita: title,\n      isi_komentar: publisher ? title + ' (' + publisher + ')' : title,\n      engagement: 0,\n    });\n  }\n});\n// sebar sampel merata sepanjang rentang waktu (biar tren bulanan di Power BI tidak numpuk di tanggal terbaru)\nconst pick = arr => {\n  arr.sort((a, b) => a.tanggal.localeCompare(b.tanggal));\n  if (arr.length <= perLang) return arr;\n  if (perLang <= 1) return arr.slice(-Math.max(perLang, 0)); // hindari bagi nol\n  const idx = new Set(Array.from({ length: perLang }, (_, i) => Math.round(i * (arr.length - 1) / (perLang - 1))));\n  return arr.filter((_, i) => idx.has(i));\n};\nreturn [...pick(byLang.en), ...pick(byLang.id)].map(r => ({ json: r }));\n"
-      },
-      "id": "c3f0c003-0000-4000-8000-000000000011",
-      "name": "Normalisasi Google News",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        880,
-        560
-      ]
-    },
-    {
-      "parameters": {
-        "fileSelector": "={{ $('Konfigurasi').first().json.DATA_DIR }}/{{ $('Konfigurasi').first().json.YOUTUBE_CSV }}",
-        "options": {}
-      },
-      "id": "c3f0c003-0000-4000-8000-000000000012",
-      "name": "Baca CSV YouTube",
-      "type": "n8n-nodes-base.readWriteFile",
-      "typeVersion": 1.1,
-      "position": [
-        440,
-        780
-      ],
-      "onError": "continueRegularOutput"
-    },
-    {
-      "parameters": {
-        "operation": "csv",
-        "binaryPropertyName": "data",
-        "options": {
-          "headerRow": true,
-          "enableBOM": true
-        }
-      },
-      "id": "c3f0c003-0000-4000-8000-000000000013",
-      "name": "Extract CSV YouTube",
-      "type": "n8n-nodes-base.extractFromFile",
-      "typeVersion": 1.1,
-      "position": [
-        660,
-        780
-      ],
-      "onError": "continueRegularOutput"
-    },
-    {
-      "parameters": {
-        "jsCode": "const stripHtml = s => String(s || '')\n  .replace(/<p>/gi, ' ').replace(/<[^>]+>/g, ' ')\n  .replace(/&#x27;/g, \"'\").replace(/&#39;/g, \"'\").replace(/&quot;/g, '\"').replace(/&#x2F;/g, '/')\n  .replace(/&gt;/g, '>').replace(/&lt;/g, '<').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&')\n  .replace(/\\s+/g, ' ').trim();\nconst MEM = /\\b(ram|dram|nand|hbm\\w*|ddr[2-6]\\w*|lpddr\\w*|gddr\\w*|ssds?|micron|hynix|sk ?hynix|cxmt|ymtc|memori|memory chips?)\\b/i;\nconst MEM_PHRASE = /\\bmemory\\s+(price|prices|pricing|shortage|shortages|crisis|market|chip|chips|makers?|supply|suppliers?|costs?|crunch|boom|bubble|cartel)\\b/i;\nconst EXCLUDE = /\\b(memory (leak|safety|safe|model)|ram dass|dodge ram|ram trucks?)\\b/i;\n\n// Sumber 4: komentar YouTube (hasil crawling YouTube Data API v3, workflow_krisis_ram_youtube.json)\nconst out = [];\nfor (const item of $input.all()) {\n  const r = {};\n  for (const [k, v] of Object.entries(item.json)) r[k.replace(/^\\uFEFF/, '').trim()] = v;\n  const teks = stripHtml(r.teks);\n  if (!r.id_post || !teks || !/^\\d{4}-\\d{2}-\\d{2}$/.test(String(r.tanggal))) continue;\n  out.push({\n    id_post: 'yt_' + r.id_post,\n    tanggal: String(r.tanggal),\n    kategori: 'Komentar',\n    source: 'YouTube',\n    judul_berita: stripHtml(r.judul_video),\n    isi_komentar: teks.length > 1500 ? teks.slice(0, 1500) + '…' : teks,\n    engagement: Number(r.engagement) || 0,\n  });\n}\nreturn out.map(r => ({ json: r }));\n"
-      },
-      "id": "c3f0c003-0000-4000-8000-000000000014",
-      "name": "Normalisasi YouTube",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        880,
-        780
-      ]
-    },
-    {
-      "parameters": {
-        "numberInputs": 4
-      },
-      "id": "c3f0c003-0000-4000-8000-000000000015",
-      "name": "Gabung 4 Sumber",
-      "type": "n8n-nodes-base.merge",
-      "typeVersion": 3.2,
-      "position": [
-        1760,
-        460
-      ]
-    },
-    {
-      "parameters": {
-        "jsCode": "// Satukan 4 sumber -> bangun request Ollama (format JSON)\nconst cfg = $('Konfigurasi').first().json;\nconst system = [\n  'Kamu analis sentimen untuk riset \"Krisis RAM & memory\" (lonjakan harga DRAM/NAND, kelangkaan stok karena serapan server AI/HBM, dampak ke rakitan PC dan gadget).',\n  'Nilai teks dari sudut pandang konsumen/pembeli PC & gadget:',\n  '- Negatif: harga naik, stok langka, kartel/price fixing, produk jadi mahal/spek turun, krisis berlanjut, kekecewaan/kemarahan.',\n  '- Positif: harga turun, pasokan membaik, kapasitas produksi bertambah, solusi/alternatif yang menguntungkan konsumen, optimisme.',\n  '- Netral: informasi faktual/teknis tanpa dampak jelas ke konsumen, pertanyaan, atau campuran seimbang.',\n  'Untuk komentar, nilai sentimen KOMENTARNYA (bukan judul beritanya).',\n  'aspek_utama WAJIB salah satu dari: \"Harga\", \"Stok & Suplai\", \"Dampak AI/HBM\", \"Performa/Teknis\".',\n  'teks_ringkas: ringkasan 1 kalimat Bahasa Indonesia, maksimal 25 kata, tanpa baris baru.',\n  'relevan: true jika teks membahas harga/pasokan/pasar/teknologi memory (RAM/DRAM/NAND/HBM/SSD) atau dampaknya; false jika melenceng dari topik itu.',\n  'Balas HANYA objek JSON: {\"sentimen\":\"Positif|Netral|Negatif\",\"aspek_utama\":\"...\",\"teks_ringkas\":\"...\",\"relevan\":true}',\n].join('\\n');\nreturn $input.all().map(i => {\n  const r = i.json;\n  const isComment = r.kategori === 'Komentar';\n  const user = isComment\n    ? `Sumber: ${r.source} (komentar)\\nJudul berita/video: ${r.judul_berita}\\nKomentar: ${r.isi_komentar.slice(0, 1200)}`\n    : `Sumber: ${r.source}\\nJudul: ${r.judul_berita}` + (r.isi_komentar !== r.judul_berita && !r.isi_komentar.startsWith(r.judul_berita) ? `\\nIsi: ${r.isi_komentar.slice(0, 800)}` : '');\n  return { json: { ...r, ollama_body: {\n    model: cfg.MODEL, stream: false, format: 'json', keep_alive: '20m',\n    options: { temperature: 0, num_ctx: 4096 },\n    messages: [{ role: 'system', content: system }, { role: 'user', content: user }],\n  } } };\n});\n"
-      },
-      "id": "c3f0c003-0000-4000-8000-000000000016",
-      "name": "Siapkan Prompt Ollama",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        1980,
-        460
-      ]
-    },
-    {
-      "parameters": {
-        "method": "POST",
-        "url": "={{ $('Konfigurasi').first().json.OLLAMA_URL }}/api/chat",
-        "sendBody": true,
-        "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify($json.ollama_body) }}",
-        "options": {
-          "timeout": 1800000,
-          "batching": {
-            "batch": {
-              "batchSize": 1,
-              "batchInterval": 1500
-            }
-          }
-        }
-      },
-      "id": "c3f0c003-0000-4000-8000-000000000017",
-      "name": "Klasifikasi Sentimen (Ollama)",
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.2,
-      "position": [
-        2200,
-        460
-      ],
-      "onError": "continueRegularOutput"
-    },
-    {
-      "parameters": {
-        "jsCode": "// Parse JSON Ollama + validasi skema final (10 kolom). Fallback rule-based kalau LLM gagal.\nconst SENT = ['Positif', 'Netral', 'Negatif'];\nconst ASPEK = ['Harga', 'Stok & Suplai', 'Dampak AI/HBM', 'Performa/Teknis'];\nconst norm = s => String(s || '').trim().toLowerCase();\nconst pickS = v => { const s = norm(v); return s.startsWith('pos') ? 'Positif' : s.startsWith('neg') ? 'Negatif' : (s.startsWith('net') || s.startsWith('neu')) ? 'Netral' : null; };\nconst pickA = v => { const s = norm(v); if (!s) return null;\n  if (s.includes('harga') || s.includes('price')) return 'Harga';\n  if (s.includes('stok') || s.includes('suplai') || s.includes('supply') || s.includes('pasok')) return 'Stok & Suplai';\n  if (s.includes('ai') || s.includes('hbm')) return 'Dampak AI/HBM';\n  if (s.includes('perform') || s.includes('teknis') || s.includes('tech')) return 'Performa/Teknis';\n  return null; };\nconst ruleA = t => /\\b(hbm\\w*|ai|nvidia|datacenter|data center|server)\\b/i.test(t) ? 'Dampak AI/HBM'\n  : /\\b(price|prices|pricing|cost|costs|expensive|cheap|cheaper|hike|surge|spike|harga|mahal|murah)\\b/i.test(t) ? 'Harga'\n  : /\\b(shortage|supply|stock|capacity|fab|production|output|inventory|glut|langka|stok|pasokan)\\b/i.test(t) ? 'Stok & Suplai' : 'Performa/Teknis';\nconst ruleS = t => /\\b(fall|falls|drop|drops|cheaper|plunge|glut|eases?|relief|turun|murah)\\b/i.test(t) ? 'Positif'\n  : /\\b(shortage|spike|surge|hike|crisis|expensive|lawsuit|sued|fixing|soar\\w*|climb\\w*|naik|mahal|langka|krisis)\\b/i.test(t) ? 'Negatif' : 'Netral';\nconst clean = s => String(s || '').replace(/[\\r\\n\\t]+/g, ' ').replace(/\\s+/g, ' ').trim();\n\nconst items = $input.all();\nconst rows = [];\nlet llmOk = 0, fallback = 0, notRelevant = 0, invalid = 0;\nfor (let i = 0; i < items.length; i++) {\n  const src = $('Siapkan Prompt Ollama').itemMatching(i).json;\n  let p = null;\n  try { const c = items[i].json.message && items[i].json.message.content; if (c) p = typeof c === 'string' ? JSON.parse(c) : c; } catch (e) { p = null; }\n  let sent = p ? pickS(p.sentimen) : null, asp = p ? pickA(p.aspek_utama) : null, ring = p ? clean(p.teks_ringkas) : '';\n  const relevan = p ? !(p.relevan === false || norm(p.relevan) === 'false') : true;\n  if (sent && asp && ring) llmOk++; else fallback++;\n  const basis = src.judul_berita + ' ' + src.isi_komentar;\n  sent = sent || ruleS(basis); asp = asp || ruleA(basis); ring = ring || clean(src.judul_berita);\n  if (!relevan) { notRelevant++; continue; }\n  const row = {\n    id_post: clean(src.id_post), tanggal: src.tanggal, kategori: src.kategori, source: clean(src.source),\n    judul_berita: clean(src.judul_berita), isi_komentar: clean(src.isi_komentar),\n    sentimen_komentar: sent, aspek_utama: asp,\n    engagement: Math.max(0, Math.round(Number(src.engagement) || 0)), teks_ringkas: ring,\n  };\n  const ok = row.id_post && /^\\d{4}-\\d{2}-\\d{2}$/.test(row.tanggal) && ['Komentar', 'Berita'].includes(row.kategori) && row.source && row.judul_berita\n    && row.isi_komentar && SENT.includes(row.sentimen_komentar) && ASPEK.includes(row.aspek_utama) && row.teks_ringkas;\n  if (!ok) { invalid++; continue; }\n  rows.push(row);\n}\nconst seen = new Set();\nconst out = rows.filter(r => !seen.has(r.id_post) && seen.add(r.id_post)).map(r => ({ json: r }));\nconsole.log(`[Validasi] masuk=${items.length} llm_ok=${llmOk} fallback=${fallback} tidak_relevan=${notRelevant} invalid=${invalid} keluar=${out.length}`);\nreturn out;\n"
-      },
-      "id": "c3f0c003-0000-4000-8000-000000000018",
-      "name": "Validasi Skema",
+      "name": "Baca Jawaban Penilai",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
         2420,
-        460
-      ]
+        120
+      ],
+      "id": "krs-13"
     },
     {
       "parameters": {
-        "jsCode": "// Dataset utama: KOMENTAR ASLI (YouTube + HN Comments) -> tabel wajib dashboard\nconst order = { 'YouTube': 0, 'Hacker News (Comment)': 1 };\nconst rows = $input.all().map(i => i.json).filter(r => r.kategori === 'Komentar')\n  .sort((a, b) => (order[a.source] ?? 9) - (order[b.source] ?? 9) || b.engagement - a.engagement || a.id_post.localeCompare(b.id_post));\nreturn rows.map((r, i) => ({ json: {\n  nomor: i + 1, id_post: r.id_post, tanggal: r.tanggal, source: r.source,\n  judul_berita: r.judul_berita, isi_komentar: r.isi_komentar,\n  sentimen_komentar: r.sentimen_komentar, aspek_utama: r.aspek_utama,\n  engagement: r.engagement, teks_ringkas: r.teks_ringkas,\n} }));\n"
+        "jsCode": "// Hanya teks > 25 kata yang diringkas model kecil; teks pendek dipakai apa adanya.\n// Instruksi ditaruh di pesan user (model kecil lebih patuh), sama dengan app (Crawler.swift ringkasan).\nconst sys = 'Kamu meringkas komentar internet ke Bahasa Indonesia. Selalu jawab dalam Bahasa Indonesia, walaupun komentarnya berbahasa Inggris.';\nconst potong = (s, n) => Array.from(String(s)).slice(0, n).join('');\nconst out = $input.all().filter(x => x.json.perluRingkas).map(x => {\n  const it = x.json.item;\n  const isi = it.kategori === 'Komentar' ? potong(it.isi, 1500) : it.judul;\n  const user = 'Komentar:\\n' + isi + '\\n\\nTulis ringkasan komentar di atas dalam 1 kalimat Bahasa Indonesia sepanjang 10 sampai 25 kata. '\n    + 'Hanya pakai informasi yang ada di komentar, pertahankan pendapat penulisnya. Balas hanya kalimat ringkasannya.';\n  return { json: { idx: x.json.idx, body: { model: x.json.peringkas, stream: false, keep_alive: '20m',\n    options: { temperature: 0, num_ctx: 4096, num_predict: 90 },\n    messages: [{ role: 'system', content: sys }, { role: 'user', content: user }] } } };\n});\n// selalu keluarkan minimal 1 item supaya alur tetap lanjut walau tidak ada teks panjang\nreturn out.length ? out : [{ json: { idx: -1, kosong: true } }];\n"
       },
-      "id": "c3f0c003-0000-4000-8000-000000000019",
-      "name": "Dataset Komentar Asli",
+      "name": "Pilih Teks Panjang",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
         2640,
-        340
-      ]
+        120
+      ],
+      "id": "krs-14"
+    },
+    {
+      "parameters": {
+        "batchSize": 4,
+        "options": {}
+      },
+      "name": "Loop Peringkas (4 per putaran)",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        2860,
+        120
+      ],
+      "id": "krs-15"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Konfigurasi Krisis RAM').first().json.setting.OLLAMA_URL }}/api/chat",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.body) }}",
+        "options": {
+          "timeout": 600000
+        }
+      },
+      "name": "Peringkas (Ollama qwen2.5:3b)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3080,
+        300
+      ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 2000,
+      "onError": "continueRegularOutput",
+      "id": "krs-16"
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c1",
+              "name": "idx",
+              "value": "={{ $('Loop Peringkas (4 per putaran)').item.json.idx }}",
+              "type": "number"
+            },
+            {
+              "id": "c2",
+              "name": "jawaban",
+              "value": "={{ $json.message ? $json.message.content : '' }}",
+              "type": "string"
+            },
+            {
+              "id": "c3",
+              "name": "error",
+              "value": "={{ $json.error ? ($json.error.message || 'error') : '' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "Catat Ringkasan",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3300,
+        300
+      ],
+      "id": "krs-17"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Pasang teks_ringkas, lalu cek skema setiap baris sebelum ditulis ke CSV.\nconst { setting } = $(\"Konfigurasi Krisis RAM\").first().json;\nconst dinilai = $(\"Baca Jawaban Penilai\").all().map(x => x.json);\nconst jawab = $input.all().map(x => x.json);\nconst noEmoji = s => { let o = ''; for (const ch of String(s || '')) { const cp = ch.codePointAt(0);\n  if (cp === 0xFE0F || cp === 0x200D || (cp >= 0x1F3FB && cp <= 0x1F3FF)) continue;\n  if (/\\p{Emoji_Presentation}/u.test(ch) || (/\\p{Emoji}/u.test(ch) && cp >= 0x2190)) continue; o += ch; } return o; };\nconst bersih = s => noEmoji(s).replace(/\\s+/g, ' ').trim();\nconst ringkasan = new Map();\nfor (const j of jawab) {\n  if (j.idx < 0) continue;\n  const r = bersih(j.jawaban || '').replace(/^[\"']+|[\"']+$/g, '');\n  if (r) ringkasan.set(j.idx, r);\n}\nlet cadangan = 0;\nconst SENTIMEN = ['Positif', 'Netral', 'Negatif'];\nconst rows = dinilai.map(d => {\n  const it = d.item;\n  let ringkas = d.teks || it.judul;\n  if (d.perluRingkas) {\n    ringkas = ringkasan.get(d.idx);\n    if (!ringkas) { cadangan++; ringkas = d.teks.split(/\\s+/).slice(0, setting.BATAS_KATA_ASLI).join(' ') + ' …'; }\n  }\n  return { kategori: it.kategori, id_post: it.id, tanggal: String(it.tanggal || '').slice(0, 10), source: it.source,\n           judul_berita: bersih(it.judul), isi: String(it.isi || '').replace(/\\s+/g, ' ').trim(),\n           sentimen: d.sentimen, aspek_utama: d.aspek, engagement: Number(it.engagement) || 0, teks_ringkas: ringkas };\n});\nconst salah = rows.filter(r => !r.id_post || !/^\\d{4}-\\d{2}-\\d{2}$/.test(r.tanggal) || !SENTIMEN.includes(r.sentimen) || !r.teks_ringkas);\nif (salah.length) throw new Error(salah.length + ' baris tidak sesuai skema, contoh id: ' + salah[0].id_post);\nconst akhir = dinilai[dinilai.length - 1] || {};\nconst info = { penilai: (dinilai[0] || {}).penilai, peringkas: (dinilai[0] || {}).peringkas,\n               dinilai: akhir.dinilai || 0, relevan: rows.length, tidakRelevan: akhir.tidakRelevan || 0, gagal: akhir.gagal || 0,\n               contohGagal: akhir.contohGagal || [],\n               diringkas: ringkasan.size, ringkasCadangan: cadangan };\nreturn rows.map((r, i) => ({ json: i === 0 ? Object.assign({}, r, { _info: info }) : r }));\n"
+      },
+      "name": "Gabungkan & Validasi Skema",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3080,
+        -60
+      ],
+      "id": "krs-18"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Komentar asli: urutan sama dengan ekspor app (YouTube, HN, lainnya; engagement terbesar dulu)\nconst urut = { 'YouTube': 0, 'Hacker News (Comment)': 1 };\nconst rows = $input.all().map(x => x.json).filter(r => r.kategori === 'Komentar');\nrows.sort((a, b) => ((urut[a.source] ?? 9) - (urut[b.source] ?? 9)) || (b.engagement - a.engagement) || (a.id_post < b.id_post ? -1 : a.id_post > b.id_post ? 1 : 0));\nreturn rows.map((r, i) => ({ json: { nomor: i + 1, id_post: r.id_post, tanggal: r.tanggal, source: r.source,\n  judul_berita: r.judul_berita, isi_komentar: r.isi, sentimen_komentar: r.sentimen, aspek_utama: r.aspek_utama,\n  engagement: r.engagement, teks_ringkas: r.teks_ringkas } }));\n"
+      },
+      "name": "Dataset Komentar Asli",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3300,
+        -160
+      ],
+      "id": "krs-19"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Berita acuan (judul saja): Google News dulu, lalu HN Story; terbaru dulu\nconst urut = { 'Google News': 0, 'Hacker News (Story)': 1 };\nconst rows = $input.all().map(x => x.json).filter(r => r.kategori !== 'Komentar');\nrows.sort((a, b) => ((urut[a.source] ?? 9) - (urut[b.source] ?? 9)) || (a.tanggal !== b.tanggal ? (a.tanggal > b.tanggal ? -1 : 1) : (a.id_post < b.id_post ? -1 : 1)));\nreturn rows.map((r, i) => ({ json: { nomor: i + 1, id_post: r.id_post, tanggal: r.tanggal, source: r.source,\n  judul_berita: r.judul_berita, sentimen_berita: r.sentimen, aspek_utama: r.aspek_utama,\n  engagement: r.engagement, teks_ringkas: r.teks_ringkas } }));\n"
+      },
+      "name": "Dataset Berita (Acuan)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3300,
+        40
+      ],
+      "id": "krs-20"
     },
     {
       "parameters": {
@@ -422,43 +352,30 @@
           "headerRow": true
         }
       },
-      "id": "c3f0c003-0000-4000-8000-000000000020",
       "name": "CSV Komentar",
       "type": "n8n-nodes-base.convertToFile",
       "typeVersion": 1.1,
       "position": [
-        2860,
-        340
-      ]
+        4180,
+        -160
+      ],
+      "id": "krs-21"
     },
     {
       "parameters": {
         "operation": "write",
-        "fileName": "={{ $('Konfigurasi').first().json.DATA_DIR }}/krisis_ram_komentar.csv",
+        "fileName": "={{ $('Konfigurasi Krisis RAM').first().json.setting.DATA_DIR }}/krisis_ram_komentar.csv",
         "dataPropertyName": "data",
         "options": {}
       },
-      "id": "c3f0c003-0000-4000-8000-000000000021",
       "name": "Simpan krisis_ram_komentar.csv",
       "type": "n8n-nodes-base.readWriteFile",
       "typeVersion": 1.1,
       "position": [
-        3080,
-        340
-      ]
-    },
-    {
-      "parameters": {
-        "jsCode": "// Dataset acuan: BERITA (Google News + HN Stories) -> hanya judul, tidak ada komentar\nconst order = { 'Google News': 0, 'Hacker News (Story)': 1 };\nconst rows = $input.all().map(i => i.json).filter(r => r.kategori === 'Berita')\n  .sort((a, b) => (order[a.source] ?? 9) - (order[b.source] ?? 9) || b.tanggal.localeCompare(a.tanggal) || a.id_post.localeCompare(b.id_post));\nreturn rows.map((r, i) => ({ json: {\n  nomor: i + 1, id_post: r.id_post, tanggal: r.tanggal, source: r.source,\n  judul_berita: r.judul_berita, sentimen_berita: r.sentimen_komentar, aspek_utama: r.aspek_utama,\n  engagement: r.engagement, teks_ringkas: r.teks_ringkas,\n} }));\n"
-      },
-      "id": "c3f0c003-0000-4000-8000-000000000022",
-      "name": "Dataset Berita (Acuan)",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        2640,
-        600
-      ]
+        4400,
+        -160
+      ],
+      "id": "krs-22"
     },
     {
       "parameters": {
@@ -469,45 +386,45 @@
           "headerRow": true
         }
       },
-      "id": "c3f0c003-0000-4000-8000-000000000023",
       "name": "CSV Berita",
       "type": "n8n-nodes-base.convertToFile",
       "typeVersion": 1.1,
       "position": [
-        2860,
-        600
-      ]
+        4180,
+        40
+      ],
+      "id": "krs-23"
     },
     {
       "parameters": {
         "operation": "write",
-        "fileName": "={{ $('Konfigurasi').first().json.DATA_DIR }}/krisis_ram_berita.csv",
+        "fileName": "={{ $('Konfigurasi Krisis RAM').first().json.setting.DATA_DIR }}/krisis_ram_berita.csv",
         "dataPropertyName": "data",
         "options": {}
       },
-      "id": "c3f0c003-0000-4000-8000-000000000024",
       "name": "Simpan krisis_ram_berita.csv",
       "type": "n8n-nodes-base.readWriteFile",
       "typeVersion": 1.1,
       "position": [
-        3080,
-        600
-      ]
+        4400,
+        40
+      ],
+      "id": "krs-24"
     },
     {
       "parameters": {
-        "content": "## Krisis RAM — Pipeline Sentimen Multi-Source\n**Sumber (resmi):** HN Search API (Algolia) — Stories & Comments, Google News RSS (EN+ID), komentar YouTube (YouTube Data API v3)\n**LLM lokal:** Ollama `qwen2.5:14b` (format JSON, temperature 0)\n**Output:** `krisis_ram_komentar.csv` (komentar asli) & `krisis_ram_berita.csv` (berita acuan)\n\nJalankan n8n lewat `./jalankan_n8n.sh` (Mac) atau `docker compose up` supaya `OLLAMA_URL` & `KRISIS_DATA_DIR` terisi.",
-        "height": 260,
-        "width": 520
+        "content": "## Krisis RAM — Pipeline Sentimen Multi-Source\n**Crawling (API/RSS resmi):** YouTube Data API v3, HN Search API (Stories & Comments), Google News RSS (EN+ID), Bluesky & Mastodon (API publik). Node crawling sama dengan crawler app Sentimen Lab.\n**Klasifikasi lokal multi-model (Ollama):** `qwen2.5:14b-krisis-ram` menilai sentimen, aspek & relevansi (4 paralel); `qwen2.5:3b` meringkas teks > 25 kata.\n**Output:** `krisis_ram_komentar.csv` (komentar asli) & `krisis_ram_berita.csv` (berita acuan).\n\nJalankan lewat `./jalankan_n8n.sh` (Mac) atau `docker compose` supaya `OLLAMA_URL`, `KRISIS_DATA_DIR` & `SENTIMENLAB_YT_KEY` terisi. `KRISIS_SKALA=demo` untuk uji cepat.",
+        "height": 300,
+        "width": 640
       },
-      "id": "c3f0c003-0000-4000-8000-000000000025",
       "name": "Catatan",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
         160,
-        -140
-      ]
+        -60
+      ],
+      "id": "krs-25"
     }
   ],
   "connections": {
@@ -515,35 +432,14 @@
       "main": [
         [
           {
-            "node": "Konfigurasi",
+            "node": "Konfigurasi Krisis RAM",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Konfigurasi": {
-      "main": [
-        [
-          {
-            "node": "Siapkan Query HN",
-            "type": "main",
-            "index": 0
-          },
-          {
-            "node": "Siapkan Query Google News",
-            "type": "main",
-            "index": 0
-          },
-          {
-            "node": "Baca CSV YouTube",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Siapkan Query HN": {
+    "Konfigurasi Krisis RAM": {
       "main": [
         [
           {
@@ -558,33 +454,6 @@
       "main": [
         [
           {
-            "node": "Normalisasi HN Stories",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Normalisasi HN Stories": {
-      "main": [
-        [
-          {
-            "node": "Gabung 4 Sumber",
-            "type": "main",
-            "index": 0
-          },
-          {
-            "node": "Pilih Story untuk Komentar",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Pilih Story untuk Komentar": {
-      "main": [
-        [
-          {
             "node": "Crawl HN Comments",
             "type": "main",
             "index": 0
@@ -596,124 +465,182 @@
       "main": [
         [
           {
-            "node": "Normalisasi HN Comments",
+            "node": "Crawl Google News",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Normalisasi HN Comments": {
+    "Crawl Google News": {
       "main": [
         [
           {
-            "node": "Gabung 4 Sumber",
-            "type": "main",
-            "index": 1
-          }
-        ]
-      ]
-    },
-    "Siapkan Query Google News": {
-      "main": [
-        [
-          {
-            "node": "Crawl Google News RSS",
+            "node": "Crawl YouTube",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Crawl Google News RSS": {
+    "Crawl YouTube": {
       "main": [
         [
           {
-            "node": "Normalisasi Google News",
+            "node": "Crawl Bluesky",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Normalisasi Google News": {
+    "Crawl Bluesky": {
       "main": [
         [
           {
-            "node": "Gabung 4 Sumber",
-            "type": "main",
-            "index": 2
-          }
-        ]
-      ]
-    },
-    "Baca CSV YouTube": {
-      "main": [
-        [
-          {
-            "node": "Extract CSV YouTube",
+            "node": "Crawl Mastodon",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Extract CSV YouTube": {
+    "Crawl Mastodon": {
       "main": [
         [
           {
-            "node": "Normalisasi YouTube",
+            "node": "Data Inti (gabung komentar mirip)",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Normalisasi YouTube": {
+    "Data Inti (gabung komentar mirip)": {
       "main": [
         [
           {
-            "node": "Gabung 4 Sumber",
-            "type": "main",
-            "index": 3
-          }
-        ]
-      ]
-    },
-    "Gabung 4 Sumber": {
-      "main": [
-        [
-          {
-            "node": "Siapkan Prompt Ollama",
+            "node": "Siapkan Penilaian",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Siapkan Prompt Ollama": {
+    "Siapkan Penilaian": {
       "main": [
         [
           {
-            "node": "Klasifikasi Sentimen (Ollama)",
+            "node": "Loop Penilai (4 per putaran)",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Klasifikasi Sentimen (Ollama)": {
+    "Loop Penilai (4 per putaran)": {
       "main": [
         [
           {
-            "node": "Validasi Skema",
+            "node": "Baca Jawaban Penilai",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Penilai Sentimen (Ollama qwen2.5:14b-krisis-ram)",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Validasi Skema": {
+    "Penilai Sentimen (Ollama qwen2.5:14b-krisis-ram)": {
+      "main": [
+        [
+          {
+            "node": "Catat Jawaban Penilai",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Catat Jawaban Penilai": {
+      "main": [
+        [
+          {
+            "node": "Loop Penilai (4 per putaran)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Baca Jawaban Penilai": {
+      "main": [
+        [
+          {
+            "node": "Pilih Teks Panjang",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pilih Teks Panjang": {
+      "main": [
+        [
+          {
+            "node": "Loop Peringkas (4 per putaran)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Peringkas (4 per putaran)": {
+      "main": [
+        [
+          {
+            "node": "Gabungkan & Validasi Skema",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Peringkas (Ollama qwen2.5:3b)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Peringkas (Ollama qwen2.5:3b)": {
+      "main": [
+        [
+          {
+            "node": "Catat Ringkasan",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Catat Ringkasan": {
+      "main": [
+        [
+          {
+            "node": "Loop Peringkas (4 per putaran)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gabungkan & Validasi Skema": {
       "main": [
         [
           {

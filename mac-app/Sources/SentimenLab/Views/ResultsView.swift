@@ -719,7 +719,7 @@ struct MethodTab: View {
                         .padding(12)
                         .background(RoundedRectangle(cornerRadius: 8).fill(Color(nsColor: .textBackgroundColor)))
                     Text(run.status == .impor
-                         ? "Dataset ini hasil workflow n8n (workflow_krisis_ram_multisource.json); prompt di atas identik."
+                         ? "Dataset ini hasil workflow n8n (workflow_krisis_ram_multisource.json): penilai qwen2.5:14b-krisis-ram + peringkas qwen2.5:3b. Panduan sentimennya sama dengan prompt di atas."
                          : "Sumber: HN Search API (Algolia), Google News RSS, YouTube Data API v3. Tanpa scraping; username tidak disimpan.")
                         .font(.caption).foregroundStyle(.secondary)
                 }
