@@ -202,7 +202,7 @@ struct ConclusionTab: View {
                 .fixedSize(horizontal: false, vertical: true)
 
                 if let s = run.ringkasan {
-                    Text("Kesimpulan & poin utama disusun oleh \(run.config.model) dari maks. 60 komentar paling berbobot per sentimen (dibuat \(s.dibuat.formatted(date: .abbreviated, time: .shortened))). Angka di samping poin = jumlah komentar.")
+                    Text("Kesimpulan & poin utama disusun oleh \(s.model ?? run.config.model) dari maks. 60 komentar paling berbobot per sentimen (dibuat \(s.dibuat.formatted(date: .abbreviated, time: .shortened))). Angka di samping poin = jumlah komentar.")
                         .font(.caption).foregroundStyle(.secondary)
                 }
             }
@@ -217,7 +217,7 @@ struct ConclusionTab: View {
             Image(systemName: "text.alignleft").font(.title2).foregroundStyle(.secondary)
             VStack(alignment: .leading, spacing: 3) {
                 Text("Kesimpulan AI belum dibuat").font(.headline)
-                Text(store.summarizing[run.id] ?? "Ollama akan merangkum alasan di balik tiap sentimen (±1–2 menit).")
+                Text(store.summarizing[run.id] ?? "Ollama akan merangkum alasan di balik tiap sentimen (±30 detik dengan qwen3.5:4b, ±2 menit dengan model 14B).")
                     .font(.callout).foregroundStyle(.secondary)
             }
             Spacer()

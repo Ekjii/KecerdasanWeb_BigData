@@ -39,4 +39,4 @@ Cakupan = komentar sampel yang masuk ke salah satu tema; ganda = nomor yang dipa
 - **Kualitas:** `gemma4:12b` > `gemma4:e4b` ≈ `qwen3.5:4b` > `qwen2.5:14b`.
 - **Kecepatan:** `gemma4:e4b` dan `qwen3.5:4b` sekitar 4,5–5× lebih cepat dari `qwen2.5:14b`.
 - **Keandalan:** `qwen3.5:4b` tidak pernah gagal; `gemma4:e4b` sekali macet 15 menit.
-- Pilihan model untuk app belum diubah; menunggu keputusan User.
+- **Keputusan User (9 Des 2026): `qwen3.5:4b`.** App memakainya untuk "Menyusun kesimpulan" di semua topik kalau terpasang (cadangan: model bawaan), dengan `think: false` dan batas 3.000 token. Tes di app (run 363 item): kesimpulan selesai dalam 31 dtk, 4 tema per sentimen.

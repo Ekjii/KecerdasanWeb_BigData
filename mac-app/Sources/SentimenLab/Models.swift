@@ -343,6 +343,8 @@ struct RunSummary: Codable, Hashable {
     var kesimpulanUmum: String
     var perSentimen: [String: SentimentSummary]
     var dibuat: Date
+    /// Model yang menyusun kesimpulan (nil untuk kesimpulan lama, dibuat sebelum 9 Des 2026 dengan model umum).
+    var model: String? = nil
 
     func of(_ s: Sentimen) -> SentimentSummary? { perSentimen[s.rawValue] }
 }

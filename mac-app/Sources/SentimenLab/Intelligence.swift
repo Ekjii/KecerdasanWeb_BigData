@@ -52,13 +52,19 @@ struct DedupPool {
 // MARK: - Helper chat Ollama (JSON)
 
 enum Ollama {
+    /// think: kirim `think` ke Ollama (hanya untuk model yang mendukung thinking, mis. qwen3.5; model lain menolak opsi ini).
+    /// maxToken: batas panjang balasan (num_predict) supaya model yang mengulang terus tidak menggantung sampai timeout.
     static func chatJSON(system: String, user: String, model: String, numCtx: Int = 4096,
-                         temperature: Double = 0, timeout: TimeInterval = 300) async throws -> [String: Any] {
-        let body: [String: Any] = [
+                         temperature: Double = 0, timeout: TimeInterval = 300,
+                         think: Bool? = nil, maxToken: Int? = nil) async throws -> [String: Any] {
+        var options: [String: Any] = ["temperature": temperature, "num_ctx": numCtx]
+        if let maxToken { options["num_predict"] = maxToken }
+        var body: [String: Any] = [
             "model": model, "stream": false, "format": "json", "keep_alive": "30m",
-            "options": ["temperature": temperature, "num_ctx": numCtx],
+            "options": options,
             "messages": [["role": "system", "content": system], ["role": "user", "content": user]],
         ]
+        if let think { body["think"] = think }
         var req = URLRequest(url: try Pref.ollamaEndpoint("/api/chat"))
         req.httpMethod = "POST"
         req.setValue("application/json", forHTTPHeaderField: "Content-Type")
@@ -146,6 +152,26 @@ enum Planner {
 // MARK: - Perangkum kesimpulan per sentimen
 
 enum Summarizer {
+    /// Model khusus "Menyusun kesimpulan" (dipakai kalau terpasang di Ollama, untuk semua topik), thinking dimatikan.
+    /// Benchmark 9 Des 2026 (evaluasi/kesimpulan/HASIL.md, run 363 item): qwen3.5:4b 28,7 dtk vs qwen2.5:14b 130,9 dtk,
+    /// tema lebih spesifik, 0 gagal dari 16 panggilan. gemma4:e4b (24,5 dtk) tidak dipakai: sekali mengulang terus 15 menit.
+    static let modelKesimpulan = "qwen3.5:4b"
+    /// Balasan normal ±250-750 token; batas ini hanya menghentikan model yang mengulang terus.
+    static let batasToken = 3000
+
+    struct Pilihan: Sendable { let model: String; let think: Bool? }
+
+    /// qwen3.5:4b kalau terpasang, selain itu model umum (config.model) seperti sebelumnya.
+    static func pilihModel(config: RunConfig) async -> Pilihan {
+        guard let url = try? Pref.ollamaEndpoint("/api/tags"),
+              let (data, _) = try? await URLSession.shared.data(from: url),
+              let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else {
+            return Pilihan(model: config.model, think: nil)
+        }
+        let names = Set(((json["models"] as? [[String: Any]]) ?? []).compactMap { $0["name"] as? String })
+        return names.contains(modelKesimpulan) ? Pilihan(model: modelKesimpulan, think: false) : Pilihan(model: config.model, think: nil)
+    }
+
     static func pick(_ items: [AnalyzedItem], max n: Int) -> [AnalyzedItem] {
         // ambil yang paling "berbobot" (engagement + komentar serupa), tapi tetap sebar antar source
         let sorted = items.sorted { ($0.engagement + $0.bobot * 5) > ($1.engagement + $1.bobot * 5) }
@@ -160,7 +186,7 @@ enum Summarizer {
         return out
     }
 
-    static func summarize(_ s: Sentimen, items: [AnalyzedItem], config: RunConfig, question: String?) async throws -> SentimentSummary {
+    static func summarize(_ s: Sentimen, items: [AnalyzedItem], config: RunConfig, question: String?, pilihan: Pilihan) async throws -> SentimentSummary {
         guard !items.isEmpty else {
             return SentimentSummary(kesimpulan: "Tidak ada komentar bernada \(s.rawValue.lowercased()).", tema: [], dasar: 0)
         }
@@ -177,7 +203,8 @@ enum Summarizer {
          "tema": [{"judul": "maks 6 kata", "penjelasan": "1 kalimat", "nomor": [nomor komentar yang termasuk tema ini]}]}
         """
         let user = (question.map { "Pertanyaan pengguna: \($0)\n\n" } ?? "") + "Komentar:\n" + lines
-        let j = try await Ollama.chatJSON(system: system, user: user, model: config.model, numCtx: 16384, temperature: 0.1, timeout: 600)
+        let j = try await Ollama.chatJSON(system: system, user: user, model: pilihan.model, numCtx: 16384, temperature: 0.1, timeout: 600,
+                                          think: pilihan.think, maxToken: batasToken)
         var tema: [Theme] = []
         var dipakai = Set<Int>()
         for t in j["tema"] as? [[String: Any]] ?? [] {
@@ -194,7 +221,7 @@ enum Summarizer {
         return SentimentSummary(kesimpulan: Text_.ai(j["kesimpulan"] as? String ?? ""), tema: tema, dasar: sample.count)
     }
 
-    static func overall(items: [AnalyzedItem], parts: [Sentimen: SentimentSummary], config: RunConfig, question: String?) async throws -> String {
+    static func overall(items: [AnalyzedItem], parts: [Sentimen: SentimentSummary], config: RunConfig, question: String?, pilihan: Pilihan) async throws -> String {
         let pct = items.persenBulat()
         let ringkas = Sentimen.allCases.map { s in
             "\(s.rawValue) \(pct[s] ?? 0)% (\(items.bobot(s)) komentar): \(parts[s]?.kesimpulan ?? "-")"
@@ -206,7 +233,8 @@ enum Summarizer {
         """
         let user = "Pertanyaan: \(question ?? "Bagaimana opini publik tentang \(config.topik)?")\nTopik: \(config.topik)\n\n\(ringkas)"
         // num_ctx sama dengan rangkuman per sentimen supaya Ollama tidak memuat ulang model
-        let j = try await Ollama.chatJSON(system: system, user: user, model: config.model, numCtx: 16384, temperature: 0.1, timeout: 300)
+        let j = try await Ollama.chatJSON(system: system, user: user, model: pilihan.model, numCtx: 16384, temperature: 0.1, timeout: 300,
+                                          think: pilihan.think, maxToken: batasToken)
         return Text_.ai(j["kesimpulan_umum"] as? String ?? "")
     }
 
@@ -214,12 +242,13 @@ enum Summarizer {
     static func full(run: RunRecord, progress: @escaping @Sendable (String) -> Void) async throws -> RunSummary {
         let base = run.komentar.isEmpty ? run.items : run.komentar
         var parts: [Sentimen: SentimentSummary] = [:]
+        let pilihan = await pilihModel(config: run.config)
         // ketiga sentimen dirangkum bersamaan (Ollama OLLAMA_NUM_PARALLEL=4): ±2x lebih cepat daripada berurutan
         progress("Merangkum komentar positif, netral & negatif…")
         try await withThrowingTaskGroup(of: (Sentimen, SentimentSummary).self) { group in
             for s in Sentimen.allCases {
                 let items = base.filter { $0.sentimen == s }
-                group.addTask { (s, try await summarize(s, items: items, config: run.config, question: run.pertanyaan)) }
+                group.addTask { (s, try await summarize(s, items: items, config: run.config, question: run.pertanyaan, pilihan: pilihan)) }
             }
             for try await (s, hasil) in group {
                 parts[s] = hasil
@@ -228,8 +257,9 @@ enum Summarizer {
         }
         try Task.checkCancellation()
         progress("Menulis kesimpulan umum…")
-        let umum = try await overall(items: base, parts: parts, config: run.config, question: run.pertanyaan)
-        return RunSummary(kesimpulanUmum: umum, perSentimen: Dictionary(uniqueKeysWithValues: parts.map { ($0.key.rawValue, $0.value) }), dibuat: .now)
+        let umum = try await overall(items: base, parts: parts, config: run.config, question: run.pertanyaan, pilihan: pilihan)
+        return RunSummary(kesimpulanUmum: umum, perSentimen: Dictionary(uniqueKeysWithValues: parts.map { ($0.key.rawValue, $0.value) }), dibuat: .now,
+                          model: pilihan.model)
     }
 }
 

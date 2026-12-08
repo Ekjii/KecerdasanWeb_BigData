@@ -71,17 +71,18 @@ private struct OllamaSettings: View {
                 }
                 .onChange(of: defaultModel) { _, new in model.draft.model = new }
                 .onAppear { if Classifier.spesialisKrisisRAM.contains(defaultModel) { defaultModel = Pref.defaultModel } }
-                Text("Dipakai untuk chat dan kesimpulan, juga klasifikasi topik selain Krisis RAM.")
+                Text("Dipakai untuk chat dan klasifikasi topik selain Krisis RAM. Kesimpulan memakai qwen3.5:4b kalau terpasang.")
                     .font(.caption).foregroundStyle(.secondary)
             }
             Section {
                 modelOtomatis("Penilai sentimen Krisis RAM", Classifier.spesialisKrisisRAM[0],
                               cadangan: Classifier.spesialisKrisisRAM.dropFirst().first(where: services.models.contains) ?? "qwen2.5:14b")
                 modelOtomatis("Peringkas komentar panjang", Classifier.modelPeringkas, cadangan: defaultModel)
+                modelOtomatis("Penyusun kesimpulan", Summarizer.modelKesimpulan, cadangan: defaultModel)
             } header: {
-                Text("Model otomatis (klasifikasi)")
+                Text("Model otomatis")
             } footer: {
-                Text("Dipilih app sendiri saat analisis, jadi tidak muncul di daftar model bawaan. Model penilai dipakai kalau topiknya mengandung “Krisis RAM”.")
+                Text("Dipilih app sendiri saat analisis. Model penilai hanya dipakai kalau topiknya mengandung “Krisis RAM”; penyusun kesimpulan dipakai untuk semua topik.")
                     .font(.caption).foregroundStyle(.secondary)
             }
         }
