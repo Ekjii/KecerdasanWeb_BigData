@@ -11,6 +11,10 @@ import json, subprocess, sys, time, urllib.error, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 RUN, OUT, MODELS = sys.argv[1], sys.argv[2], sys.argv[3:]
+# Batas token keluaran. App tidak membatasi, tapi di uji 9 Des gemma4:e4b (runner mlx + format json) sekali mengulang
+# terus sampai timeout 15 menit; dengan batas ini model seperti itu tercatat "terpotong" alih-alih menggantung.
+# Keluaran normal cuma ±250-700 token, jadi batas ini tidak memengaruhi model yang berjalan wajar.
+BATAS = 3000
 d = json.load(open(RUN, encoding="utf-8"))
 topik = d["config"]["topik"]
 tanya = d.get("pertanyaan")
@@ -35,7 +39,7 @@ def pick(items, n=60):
 
 def chat(model, system, user):
     body = {"model": model, "stream": False, "format": "json", "keep_alive": "10m",
-            "options": {"temperature": 0.1, "num_ctx": 16384},
+            "options": {"temperature": 0.1, "num_ctx": 16384, "num_predict": BATAS},
             "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]}
     for think in (False, None):
         b = dict(body, **({"think": think} if think is not None else {}))
@@ -43,7 +47,12 @@ def chat(model, system, user):
                                      {"Content-Type": "application/json"})
         try:
             j = json.load(urllib.request.urlopen(req, timeout=900))
-            return json.loads(j["message"]["content"]), j
+            if j.get("done_reason") == "length":
+                return {"terpotong": True}, j
+            try:
+                return json.loads(j["message"]["content"]), j
+            except json.JSONDecodeError:
+                return {"json_rusak": True}, j
         except urllib.error.HTTPError as e:
             if think is None or e.code != 400:
                 raise
@@ -65,12 +74,15 @@ def rangkum(model, s):
     t = time.time()
     o, j = chat(model, system, user)
     return {"sentimen": s, "detik": round(time.time() - t, 1), "token_prompt": j.get("prompt_eval_count"),
-            "token_keluar": j.get("eval_count"), "sampel": len(it), "kesimpulan": o.get("kesimpulan"),
+            "token_keluar": j.get("eval_count"), "sampel": len(it), "gagal": o.get("terpotong") and "terpotong" or o.get("json_rusak") and "json rusak", "kesimpulan": o.get("kesimpulan"),
             "tema": [{"judul": t.get("judul"), "penjelasan": t.get("penjelasan"), "nomor": t.get("nomor")} for t in o.get("tema", [])],
             "teks_sampel": [i["isi"][:260] for i in it]}
 
 
-hasil = {}
+try:
+    hasil = json.load(open(OUT, encoding="utf-8"))   # model yang sudah diukur di file keluaran disimpan, yang diminta diukur ulang
+except (FileNotFoundError, json.JSONDecodeError):
+    hasil = {}
 for m in MODELS:
     for x in MODELS:
         subprocess.run(["ollama", "stop", x], capture_output=True)
