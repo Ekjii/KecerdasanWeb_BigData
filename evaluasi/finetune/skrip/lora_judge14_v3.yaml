@@ -1,0 +1,21 @@
+model: /Users/xsmac/.cache/huggingface/hub/models--mlx-community--Qwen2.5-14B-Instruct-4bit/snapshots/dad510143ae5cdb1466778bde3161460f9e9f604
+train: true
+data: /Users/xsmac/.cache/krisis-ram-ft/data_judge_v3
+fine_tune_type: lora
+mask_prompt: true
+num_layers: 16
+batch_size: 1
+iters: 2205
+learning_rate: 2.0e-5
+steps_per_report: 10
+steps_per_eval: 500
+val_batches: 25
+save_every: 200
+max_seq_length: 1024
+grad_checkpoint: false
+seed: 30
+adapter_path: /Users/xsmac/.cache/krisis-ram-ft/adapter_judge14_v3
+lora_parameters:
+  rank: 8
+  scale: 20.0
+  dropout: 0.05

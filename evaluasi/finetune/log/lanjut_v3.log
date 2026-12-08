@@ -1,0 +1,44 @@
+[18:46:00] train v3 mulai
+[21:49:21] train selesai
+[0m     64.3k
+  2170    0.060 ▲        6     64.6k
+  2180    0.011 ▼        7     64.9k
+  2190    0.027 ▲        6     65.2k
+  2200    0.043 ▲        7     65.5k
+  save  0002200_adapters.safetensors
+  2205    val 0.037    78.02s
+  2205    0.054 ▲        6     65.7k
+train ██████████████████████████████ 100% · 2,205/2,205
+[21:49:21] merge
+selesai, tensor digabung: 112 scale 20.0
+using existing layer sha256:b933f17fd68ee4940492436cf1b79ca55ba2654af50b90fbddf8a1f09e227e54 
+using existing layer sha256:eb4402837c7829a690fa845de4d7f3fd842c2adee476d5341da8a46ea9255175 
+using existing layer sha256:66b9ea09bd5b7099cbb4fc820f31b575c0366fa439b08245566692c6784e281e 
+using existing layer sha256:832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e 
+writing manifest 
+success 
+[21:50:53] model qwen2.5:14b-krisis-ram-v3 dibuat
+qwen2.5:14b-krisis-ram-v3: 400 item, 1.23 dtk/item
+== qwen2.5:14b-krisis-ram (1.21 dtk/item, 0 gagal)
+   distribusi: {'Positif': 35, 'Negatif': 223, 'Netral': 142}
+   Claude    u4    n=200 acc= 81.5 kappa=0.658 macroF1= 77.9 | Pos P= 82.6 R= 73.1 (19/26, prediksi 23) | Neg R= 92.3 Net R= 63.2
+   Claude    u5    n=200 acc= 78.5 kappa=0.629 macroF1= 75.3 | Pos P=100.0 R= 50.0 (12/24, prediksi 12) | Neg R= 81.7 Net R= 83.1
+   Claude    semua n=400 acc= 80.0 kappa=0.650 macroF1= 77.5 | Pos P= 88.6 R= 62.0 (31/50, prediksi 35) | Neg R= 87.6 Net R= 75.0
+   Gemini    u4    n=200 acc= 77.0 kappa=0.573 macroF1= 69.8 | Pos P= 87.0 R= 54.1 (20/37, prediksi 23) | Neg R= 89.3 Net R= 61.0
+   Gemini    u5    n=200 acc= 77.5 kappa=0.607 macroF1= 72.9 | Pos P= 83.3 R= 47.6 (10/21, prediksi 12) | Neg R= 84.1 Net R= 78.0
+   Gemini    semua n=400 acc= 77.2 kappa=0.606 macroF1= 73.0 | Pos P= 85.7 R= 51.7 (30/58, prediksi 35) | Neg R= 87.1 Net R= 72.7
+   Konsensus u4    n=165 acc= 86.1 kappa=0.718 macroF1= 81.6 | Pos P= 94.7 R= 75.0 (18/24, prediksi 19) | Neg R= 92.7 Net R= 71.9
+   Konsensus u5    n=179 acc= 81.6 kappa=0.679 macroF1= 77.5 | Pos P=100.0 R= 50.0 (10/20, prediksi 10) | Neg R= 85.4 Net R= 85.7
+   Konsensus semua n=344 acc= 83.7 kappa=0.711 macroF1= 81.1 | Pos P= 96.6 R= 63.6 (28/44, prediksi 29) | Neg R= 89.5 Net R= 81.7
+== qwen2.5:14b-krisis-ram-v3 (1.23 dtk/item, 0 gagal)
+   distribusi: {'Positif': 51, 'Negatif': 185, 'Netral': 164}
+   Claude    u4    n=200 acc= 77.0 kappa=0.602 macroF1= 74.4 | Pos P= 70.0 R= 80.8 (21/26, prediksi 30) | Neg R= 81.2 Net R= 66.7
+   Claude    u5    n=200 acc= 77.5 kappa=0.623 macroF1= 78.1 | Pos P= 85.7 R= 75.0 (18/24, prediksi 21) | Neg R= 71.0 Net R= 85.5
+   Claude    semua n=400 acc= 77.2 kappa=0.619 macroF1= 76.8 | Pos P= 76.5 R= 78.0 (39/50, prediksi 51) | Neg R= 76.7 Net R= 77.9
+   Gemini    u4    n=200 acc= 75.5 kappa=0.579 macroF1= 71.4 | Pos P= 80.0 R= 64.9 (24/37, prediksi 30) | Neg R= 79.5 Net R= 73.2
+   Gemini    u5    n=200 acc= 75.5 kappa=0.583 macroF1= 75.7 | Pos P= 76.2 R= 76.2 (16/21, prediksi 21) | Neg R= 71.6 Net R= 79.1
+   Gemini    semua n=400 acc= 75.5 kappa=0.594 macroF1= 74.4 | Pos P= 78.4 R= 69.0 (40/58, prediksi 51) | Neg R= 76.2 Net R= 77.3
+   Konsensus u4    n=165 acc= 82.4 kappa=0.673 macroF1= 79.5 | Pos P= 90.5 R= 79.2 (19/24, prediksi 21) | Neg R= 83.5 Net R= 81.2
+   Konsensus u5    n=179 acc= 79.9 kappa=0.661 macroF1= 80.4 | Pos P= 84.2 R= 80.0 (16/20, prediksi 19) | Neg R= 73.2 Net R= 87.0
+   Konsensus semua n=344 acc= 81.1 kappa=0.680 macroF1= 81.1 | Pos P= 87.5 R= 79.5 (35/44, prediksi 40) | Neg R= 79.1 Net R= 85.3
+[21:59:12] SEMUA SELESAI

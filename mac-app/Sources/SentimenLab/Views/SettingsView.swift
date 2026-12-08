@@ -75,7 +75,8 @@ private struct OllamaSettings: View {
                     .font(.caption).foregroundStyle(.secondary)
             }
             Section {
-                modelOtomatis("Penilai sentimen Krisis RAM", Classifier.spesialisKrisisRAM[0], cadangan: "qwen2.5:14b")
+                modelOtomatis("Penilai sentimen Krisis RAM", Classifier.spesialisKrisisRAM[0],
+                              cadangan: Classifier.spesialisKrisisRAM.dropFirst().first(where: services.models.contains) ?? "qwen2.5:14b")
                 modelOtomatis("Peringkas komentar panjang", Classifier.modelPeringkas, cadangan: defaultModel)
             } header: {
                 Text("Model otomatis (klasifikasi)")

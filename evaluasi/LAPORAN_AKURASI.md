@@ -1,6 +1,6 @@
 # Evaluasi Akurasi Klasifikasi Sentimen (Ollama lokal)
 
-> **Ringkasan terbaru ada di [Uji 5](#uji-5-uji-ulang-pipeline-multi-model-di-dataset-tugas-final-7-des-2026)**: pipeline multi-model lokal di dataset tugas final, dibandingkan dengan Claude dan Gemini. [Uji 6](#uji-6-qwen2514b-biasa-vs-model-trained-dari-run-app-8-des-2026) membandingkan `qwen2.5:14b` biasa dengan model trained.
+> **Ringkasan terbaru ada di [Uji 5](#uji-5-uji-ulang-pipeline-multi-model-di-dataset-tugas-final-7-des-2026)**: pipeline multi-model lokal di dataset tugas final, dibandingkan dengan Claude dan Gemini. [Uji 6](#uji-6-qwen2514b-biasa-vs-model-trained-dari-run-app-8-des-2026) membandingkan `qwen2.5:14b` biasa dengan model trained. [Uji 7](#uji-7-model-penilai-v3-menaikkan-recall-positif-8-des-2026) melatih ulang model penilai jadi **`qwen2.5:14b-krisis-ram-v3`** (recall Positif 65% → 81%), yang sekarang dipakai app dan workflow n8n.
 
 ## Uji 1: dataset tugas versi awal
 
@@ -325,6 +325,70 @@ Per sumber (sentimen sama): YouTube 86/95, Hacker News 20/24, Mastodon 19/23, Bl
 - `label_banding.csv`: label sentimen & aspek tiap model untuk 234 komentar yang muncul di run biasa dan salah satu run trained (tanpa teks; teks ada di `database/`).
 - `hitung_uji6.py`: menghitung semua angka di atas, cukup dari file CSV di repo.
 
+## Uji 7: model penilai v3, menaikkan recall Positif (8 Des 2026)
+
+**Riwayat versi model penilai**
+
+| Versi | Nama di Ollama | Dibuat di | Data latih | Catatan |
+|---|---|---|---|---|
+| v1 | `qwen2.5:14b-krisis-ram` (lama) | Uji 3 | 766 teks, format lengkap (dengan `teks_ringkas`) | sudah digantikan v2 |
+| v2 | `qwen2.5:14b-krisis-ram` | Uji 4 | 1.766 teks, format penilai | dipakai untuk dataset tugas 7–8 Des (`DD6234EF`); sekarang jadi cadangan |
+| **v3** | **`qwen2.5:14b-krisis-ram-v3`** | **Uji 7** | **2.450 teks, format penilai** | **dipakai app & workflow n8n mulai 8 Des malam** |
+
+**Masalah yang mau diperbaiki.** Di Uji 5, Positif dari v2 hampir tidak pernah salah (precision 100%), tapi setengah komentar Positif terbaca Netral/Negatif. Di 400 komentar uji gabungan (Uji 2–4 + Uji 5), recall Positif v2 vs konsensus cuma 63,6% (28/44). Penyebabnya: kelas Positif paling sedikit di data latih v2 (254 dari 1.766), dan kalimat harapan, rasa lega sudah beli duluan, atau kabar harga turun sering dianggap Netral.
+
+**Data latih tambahan**
+- 703 label baru oleh Claude Opus 5.5 dengan panduan sentimen preset Krisis RAM, dari komentar di riwayat run app Sentimen Lab (`75A4BAF0` 555, `DD6234EF` 144, `E2748A5A` 4) yang belum pernah dipakai untuk latih maupun uji (dicek dari teks). Per sumber: YouTube 334, HN Comment 235, Bluesky 133, Mastodon 1. **Data Reddit tidak dipakai.**
+- Kandidatnya 2.008 komentar. Supaya Positif lebih banyak, yang dipilih: semua 183 komentar yang dilabeli Positif oleh v2, 400 komentar acak yang mengandung kata harapan/harga turun/kapasitas baru (mis. *hope, cheap, drop, glut, new fab, semoga, turun, murah, untung*), dan 120 komentar acak lainnya (seed 7). Semuanya dilabeli ulang satu per satu tanpa melihat label v2. Hasil: Positif 238, Netral 276, Negatif 189; 29 ditandai tidak relevan.
+- Patokan label (sama dengan panduan preset): harapan & doa harga normal, merasa beruntung sudah beli, prediksi harga turun, kapasitas pabrik baru/pesaing Tiongkok, efisiensi software sebagai hikmah → **Positif**. Iklan biasa, berita saham, penjelasan faktual, campuran seimbang → **Netral**. Marah, kartel, harga naik, pesimis → **Negatif**.
+- Label (tanpa teks komentar) ada di `uji7/label_tambahan.csv`; data latih lengkapnya di `finetune/data_judge_v3/`.
+- Total data v3: 2.205 latih + 245 validasi (Positif 491, Netral 1.102, Negatif 857). Positif naik dari 14% ke 20% data.
+
+**Temuan kebocoran data uji.** Saat menyusun data v3 ketahuan **19 komentar sampel Uji 5 ternyata sama persis dengan teks di data latih v2**. Pengecekan di `uji5/buat_sampel.py` hanya membandingkan 150 karakter pertama dengan format yang harus persis sama, jadi 19 komentar itu lolos. Akibatnya angka v2 di Uji 5 sedikit terlalu bagus. Di v3, ke-19 komentar itu **dibuang** dari data latih. Supaya perbandingan adil, `hitung_uji7.py --bersih` membuang 21 komentar uji yang cocok dengan data latih v2 (19 sama persis + 2 tumpang-tindih sebagian), sisa **379 komentar bersih**. Pencocokan longgar yang sama menemukan 3 tumpang-tindih parsial di data v3 (balasan HN yang mengutip komentar lain, dan satu postingan mirip dari akun yang sama), bukan komentar yang sama.
+
+**Training.** Setting sama dengan Uji 4 (LoRA `mlx-lm`, rank 8, scale 20, 16 layer, lr 2e-5, batch 1, `mask_prompt`, seed 30), 1 epoch = 2.205 iterasi, ±3 jam di Mac (±5 dtk/iterasi). Val loss 1,356 → 0,049 (iter 500) → 0,037 (akhir). Adapter digabung ke GGUF dan dipasang sebagai model Ollama baru `qwen2.5:14b-krisis-ram-v3`, jadi v2 tetap ada.
+
+**Hasil: 379 komentar uji bersih** (temperature 0, prompt preset sama dengan app, 4 paralel)
+
+| Acuan | Metrik | v2 `qwen2.5:14b-krisis-ram` | **v3 `qwen2.5:14b-krisis-ram-v3`** |
+|---|---|---:|---:|
+| Konsensus Claude+Gemini (n=323) | Recall Positif | 65,1% (28/43) | **81,4% (35/43)** |
+| | Precision Positif | **96,6%** | 89,7% |
+| | F1 Positif | 77,8% | **85,4%** |
+| | Macro-F1 | 81,8% | **82,6%** |
+| | Akurasi / κ | **84,2% / 0,72** | 82,4% / 0,70 |
+| Claude (n=379) | Macro-F1 | 77,9% | 77,9% |
+| | Akurasi | **80,2%** | 78,1% |
+| Gemini (n=379) | Macro-F1 | 73,4% | **75,4%** |
+| | Akurasi | **77,3%** | 76,3% |
+| | Detik/item | 1,21 | 1,23 |
+
+Confusion matrix vs konsensus (baris = konsensus, kolom = model; urutan Positif / Netral / Negatif)
+
+| | v2 | v3 |
+|---|---|---|
+| **Positif** | 28 / 10 / 5 | **35 / 6 / 2** |
+| **Netral** | 0 / 85 / 19 | 3 / **90** / 11 |
+| **Negatif** | 1 / 16 / **159** | 1 / 34 / 141 |
+
+**Interpretasi**
+- **Target tercapai:** recall Positif naik 16 poin, F1 Positif naik 7,6 poin, dan macro-F1 tidak turun di ketiga acuan (konsensus +0,8, Gemini +2,0, Claude sama).
+- **Harganya:** akurasi turun 1–2 poin karena v3 lebih sering memberi Netral ke komentar yang konsensus anggap Negatif (16 → 34). Hampir semuanya **berita faktual soal harga naik/kelangkaan** ("AMD naikkan harga GDDR6", "SK hynix: kelangkaan 2027 terparah", "Crucial berhenti jual RAM ke konsumen"). Di label tambahan, berita faktual diberi Netral, sedangkan Claude & Gemini menganggap kabar buruk untuk konsumen itu Negatif. Jadi sumbernya patokan label berita di data tambahan, bukan modelnya.
+- Netral → Negatif (salah tebak lama v2 di komentar datar) turun dari 19 ke 11.
+- **Keputusan:** v3 dipasang di app & workflow n8n, v2 jadi cadangan otomatis kalau v3 belum terpasang. Dataset tugas di `database/` tetap hasil v2 (run 7–8 Des) dan tidak dilabel ulang.
+- **Langkah berikutnya:** samakan patokan berita harga naik/kelangkaan (→ Negatif, sesuai panduan "harga naik") di label tambahan, lalu latih ulang supaya recall Negatif kembali tanpa kehilangan kenaikan Positif.
+
+Angka tanpa membuang komentar yang bocor (400 komentar) ada di `uji7/metrik.txt`; polanya sama (macro-F1 konsensus 81,1 vs 81,1, recall Positif 63,6% → 79,5%).
+
+**File Uji 7** (`evaluasi/uji7/`)
+- `config_preset.json`: konfigurasi preset Krisis RAM yang dipakai untuk prompt.
+- `jalankan_model.py`: menjalankan satu model Ollama di 400 komentar uji (set Uji 2–4 dibaca dari `~/.cache/krisis-ram-ft/uji.json` di mesin training, set Uji 5 dari `uji5/`).
+- `pred_sekarang.json` (v2) dan `pred_v3.json`: prediksi tiap model.
+- `hitung_uji7.py`: menghitung semua angka di atas (`--bersih` untuk 379 komentar bersih, `--salah` untuk daftar Positif yang meleset).
+- `metrik.txt`: output lengkap, 400 komentar dan 379 bersih.
+- `label_tambahan.csv`: 703 label tambahan (`id, source, sentimen, aspek_utama, relevan`).
+- `finetune/adapter_judge14_v3/`: adapter LoRA v3. `finetune/data_judge_v3/`: data latih v3. `finetune/skrip/lora_judge14_v3.yaml`, `finetune/skrip/lanjut_v3.sh`: config dan skrip train → merge → `ollama create` → uji. `finetune/log/train_judge14_v3.log`, `finetune/log/lanjut_v3.log`: log.
+
 ## Catatan metodologi (penting disampaikan)
 
 - Ini **kesesuaian dengan anotator pembanding**, bukan akurasi terhadap *ground truth* manusia. Claude juga bisa keliru, terutama di komentar sarkas, candaan, atau campuran.
@@ -360,7 +424,7 @@ Skrip menghitung akurasi, precision/recall/F1, macro-F1, dan confusion matrix un
   - `hasil_v2/`: prediksi tiap model, `metrik.txt`, dan hasil ukur end-to-end (`ujung_baru.json`, `ujung_lama.json`).
   - `log/`: `train_judge14.log`, `train_judge7.log`, `lanjut.log`.
 
-Cara membangun ulang `qwen2.5:14b-krisis-ram` dari adapter. Jalankan dari folder `evaluasi/finetune`, dengan venv yang sudah berisi mlx-lm dan gguf:
+Cara membangun ulang model dari adapter (contoh v1; untuk v3 pakai `adapter_judge14_v3/` dan nama `qwen2.5:14b-krisis-ram-v3`, lihat `skrip/lanjut_v3.sh`). Jalankan dari folder `evaluasi/finetune`, dengan venv yang sudah berisi mlx-lm dan gguf:
 
 ```bash
 python skrip/merge_lora_gguf.py <GGUF qwen2.5:14b di ~/.ollama/models/blobs> adapter_epoch1/adapters.safetensors adapter_epoch1/adapter_config.json skrip/qwen2.5-14b-krisis-ram-merged.gguf
