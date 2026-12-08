@@ -33,6 +33,8 @@ final class ServiceManager: ObservableObject {
     @Published var pullStatus = ""
 
     private var n8nProcess: Process?
+    /// false selama restart_n8n.sh masih mematikan n8n lama (status /healthz belum boleh dipercaya).
+    private var n8nRestartSiap = true
     private var ollamaProcess: Process?
 
     var modelReady: Bool { models.contains(Pref.defaultModel) }
@@ -43,7 +45,9 @@ final class ServiceManager: ObservableObject {
     func bootstrap() async {
         await refreshAll()
         if Pref.autoStartOllama, ollama != .running { await startOllama() }
-        if Pref.autoStartN8n, n8n != .running { await startN8n() }
+        // n8n kadang menggantung (dan proses lama tetap hidup setelah app ditutup), jadi tiap app dibuka
+        // n8n milik proyek ini dimatikan lalu dinyalakan ulang lewat restart_n8n.sh.
+        if Pref.autoStartN8n { await startN8n(restart: true) }
     }
 
     func refreshAll() async {
@@ -139,8 +143,11 @@ final class ServiceManager: ObservableObject {
         }
     }
 
-    func startN8n() async {
-        let script = Pref.repoURL.appendingPathComponent("jalankan_n8n.sh")
+    /// restart: pakai restart_n8n.sh (matikan n8n lama proyek ini dulu); selain itu jalankan_n8n.sh start.
+    func startN8n(restart: Bool = false) async {
+        let restartScript = Pref.repoURL.appendingPathComponent("restart_n8n.sh")
+        let pakaiRestart = restart && FileManager.default.isExecutableFile(atPath: restartScript.path)
+        let script = pakaiRestart ? restartScript : Pref.repoURL.appendingPathComponent("jalankan_n8n.sh")
         guard FileManager.default.isExecutableFile(atPath: script.path) else {
             n8n = .error("jalankan_n8n.sh tidak ditemukan")
             appendLog("Script tidak ditemukan di \(script.path). Atur folder proyek di Pengaturan.")
@@ -152,9 +159,10 @@ final class ServiceManager: ObservableObject {
             return
         }
         n8n = .starting
+        n8nRestartSiap = !pakaiRestart
         let p = Process()
         p.executableURL = URL(fileURLWithPath: "/bin/bash")
-        p.arguments = [script.path, "start"]
+        p.arguments = pakaiRestart ? [script.path] : [script.path, "start"]
         p.currentDirectoryURL = Pref.repoURL
         var env = ProcessInfo.processInfo.environment
         let binDir = (n8nBin as NSString).deletingLastPathComponent
@@ -189,12 +197,15 @@ final class ServiceManager: ObservableObject {
             appendLog(error.localizedDescription)
             return
         }
-        for _ in 0..<60 {
+        for _ in 0..<90 {
             try? await Task.sleep(for: .seconds(1))
+            if n8nProcess == nil { break }
+            // saat restart, n8n lama masih bisa menjawab /healthz sebelum dimatikan; tunggu sampai n8n baru mulai
+            guard n8nRestartSiap else { continue }
             await checkN8n(silent: true)
             if n8n == .running { return }
-            if n8nProcess == nil { break }
         }
+        if n8nProcess == nil { await checkN8n(silent: true) }
         if n8n != .running { n8n = .error("n8n tidak merespons") }
     }
 
@@ -208,7 +219,7 @@ final class ServiceManager: ObservableObject {
         Task {
             await checkN8n(silent: true)
             if n8n != .running {
-                await startN8n()
+                await startN8n(restart: true)   // n8n yang menggantung masih memegang port 5678
             } else if await n8nSecureCookieAktif() {
                 if n8nStartedByApp {
                     appendLog("n8n masih memakai secure cookie, menyalakan ulang dengan N8N_SECURE_COOKIE=false …")
@@ -242,6 +253,7 @@ final class ServiceManager: ObservableObject {
     }
 
     private func appendLog(_ line: String) {
+        if line.hasPrefix("[restart] Menyalakan n8n") { n8nRestartSiap = true }
         n8nLog.append(line)
         if n8nLog.count > 400 { n8nLog.removeFirst(n8nLog.count - 400) }
     }
@@ -262,7 +274,16 @@ final class ServiceManager: ObservableObject {
     // MARK: Shutdown
 
     func shutdown() {
-        n8nProcess?.terminate()
+        // n8n membaca/menulis log lewat pipe ke app. Kalau app sudah keluar sementara n8n masih shutdown,
+        // n8n menggantung di CPU 100% sambil tetap memegang port 5678 (terlihat 9 Des 2026). Jadi tunggu
+        // maks 3 detik sampai n8n berhenti selagi app masih hidup, lalu paksa (SIGKILL).
+        if let p = n8nProcess, p.isRunning {
+            let pid = p.processIdentifier
+            p.terminate()
+            let batas = Date().addingTimeInterval(3)
+            while p.isRunning, Date() < batas { usleep(100_000) }
+            if p.isRunning { kill(pid, SIGKILL) }
+        }
         ollamaProcess?.terminate()
     }
 

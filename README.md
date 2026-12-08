@@ -54,6 +54,7 @@ sentimen, sedangkan ringkasan cukup pakai model kecil 3B (5–6× lebih cepat). 
 | `dashboard/app.py` | Dashboard lokal (Streamlit) |
 | `dashboard/screenshots/` | Screenshot dashboard |
 | `jalankan_n8n.sh` | Menjalankan n8n lokal di macOS dengan setting yang benar |
+| `restart_n8n.sh` | Mematikan n8n milik proyek ini yang masih jalan/menggantung, lalu menyalakannya lagi (dipanggil app Sentimen Lab tiap dibuka) |
 | `docker-compose.yml` | Menjalankan n8n + dashboard via Docker |
 | `requirements.txt` | Library Python untuk dashboard |
 | `.streamlit/config.toml` | Setting dashboard lokal (telemetry & tombol Deploy dimatikan) |

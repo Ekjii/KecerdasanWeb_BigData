@@ -109,7 +109,7 @@ struct HomeView: View {
                 if services.n8n == .running {
                     Button("Buka editor") { services.openN8nEditor() }
                 } else {
-                    Button("Nyalakan n8n") { Task { await services.startN8n() } }
+                    Button("Nyalakan n8n") { Task { await services.startN8n(restart: true) } }
                         .disabled(services.n8n.isBusy)
                 }
                 if !services.n8nLog.isEmpty { Button("Log") { showLog = true } }
