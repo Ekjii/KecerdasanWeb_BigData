@@ -7,8 +7,8 @@
 #   KRISIS_SKALA=demo ./jalankan_n8n.sh execute   → uji cepat (ratusan komentar, ±8 menit)
 #
 # Prasyarat: n8n terpasang (npm i -g n8n) dan aplikasi Ollama menyala dengan model
-# qwen2.5:14b-krisis-ram-v3 (penilai) + qwen2.5:3b (peringkas). Kalau v3 belum ada, workflow memakai
-# qwen2.5:14b-krisis-ram (versi sebelumnya), lalu qwen2.5:14b.
+# qwen2.5:14b-krisis-ram-v4 (penilai) + qwen2.5:3b (peringkas). Kalau v4 belum ada, workflow memakai
+# v3, lalu qwen2.5:14b-krisis-ram (versi 2), lalu qwen2.5:14b.
 # API key YouTube dibaca dari env SENTIMENLAB_YT_KEY, atau dari config lokal app Sentimen Lab
 # (~/Library/Application Support/SentimenLab/config.json). Key tidak pernah ditulis ke repo/workflow.
 set -euo pipefail

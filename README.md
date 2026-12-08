@@ -16,7 +16,7 @@ Mulai ─► Konfigurasi Krisis RAM (kata kunci, filter, skala lengkap/demo)
             ▼                                    (semua lewat API/RSS resmi, filter kata kunci di tiap sumber)
          Data Inti: buang ID ganda, gabungkan komentar yang isinya mirip
             ▼
-         Penilai Sentimen ─ Ollama qwen2.5:14b-krisis-ram-v3 (fine-tune LoRA v3, JSON, temperature 0, 4 paralel)
+         Penilai Sentimen ─ Ollama qwen2.5:14b-krisis-ram-v4 (fine-tune LoRA v4, JSON, temperature 0, 4 paralel)
             │               → sentimen, aspek_utama, relevan   (teks tidak relevan dibuang)
             ▼
          Peringkas ──────── Ollama qwen2.5:3b, hanya untuk teks > 25 kata → teks_ringkas
@@ -47,7 +47,7 @@ sentimen, sedangkan ringkasan cukup pakai model kecil 3B (5–6× lebih cepat). 
 | `n8n/workflow_krisis_ram_youtube.json` | Versi awal: crawling komentar YouTube terpisah. Sekarang YouTube sudah di-crawl langsung di workflow utama |
 | `n8n/workflow_sentimenlab_crawler.json` | Crawler multi-source (YouTube, Hacker News, Google News, Bluesky, Mastodon; Reddit menunggu persetujuan Reddit for Researchers) yang dijalankan app Sentimen Lab untuk topik bebas; permintaan & API key lewat env, hasil mentah ke `database/sentimenlab_crawl/` |
 | `mac-app/` | Source app macOS **Sentimen Lab** (SwiftUI): analisis sentimen topik bebas lewat chat, crawling via workflow n8n di atas, klasifikasi multi-model Ollama otomatis. Build: `mac-app/build.sh` |
-| `evaluasi/` | Uji akurasi klasifikasi (vs label Claude & Gemini) + fine-tune LoRA model penilai `qwen2.5:14b-krisis-ram-v3` (v1 → v2 → v3); laporan di `evaluasi/LAPORAN_AKURASI.md` |
+| `evaluasi/` | Uji akurasi klasifikasi (vs label Claude & Gemini) + fine-tune LoRA model penilai `qwen2.5:14b-krisis-ram-v4` (v1 → v2 → v3 → v4); laporan di `evaluasi/LAPORAN_AKURASI.md` |
 | `database/krisis_ram_komentar.csv` | **Dataset utama**: 2.674 komentar asli + sentimen (YouTube, HN, Bluesky, Mastodon) |
 | `database/krisis_ram_berita.csv` | Dataset acuan: 149 judul berita + sentimen (Google News, HN Stories) |
 | `database/youtube/youtube_komentar_crawl.csv` | Versi awal: hasil workflow YouTube terpisah (tidak dipakai workflow utama lagi) |
@@ -64,7 +64,7 @@ Dataset yang ada di repo adalah hasil **run Lengkap** tanggal 7–8 Des 2026 (du
 
 - **Crawling lewat n8n**, dengan node crawler yang sama dengan workflow tugas di atas. Sumbernya YouTube, Hacker News, Bluesky, Mastodon, dan Google News.
 - 3.119 item unik terkumpul, 299 dibuang karena dinilai tidak relevan, 2.820 dianalisis (2.674 komentar + 146 berita), 0 gagal.
-- **Klasifikasi multi-model Ollama lokal:** `qwen2.5:14b-krisis-ram-v3` (hasil fine-tune sendiri, versi 3) menilai sentimen & aspek, `qwen2.5:3b` meringkas komentar > 25 kata.
+- **Klasifikasi multi-model Ollama lokal:** `qwen2.5:14b-krisis-ram` (hasil fine-tune sendiri, versi 2) menilai sentimen & aspek, `qwen2.5:3b` meringkas komentar > 25 kata. Workflow & app sekarang memakai versi 4 (`qwen2.5:14b-krisis-ram-v4`, lihat Uji 8); dataset ini belum dilabel ulang.
 - Komentar per sumber: YouTube 937, Hacker News 827, Bluesky 732, Mastodon 178.
 - Hasil: Negatif 1.272 (48%), Netral 1.152 (43%), Positif 250 (9%).
 - Cek konsistensi dengan run Lengkap sebelumnya (7 Des siang, 2.663 komentar): 2.341 komentar muncul di kedua run, dan 99,9% label sentimen & aspeknya sama. Bedanya terutama dari 317 komentar YouTube baru (video yang terpilih berbeda).
@@ -97,7 +97,7 @@ Tabel wajib di dashboard = `Nomor, Judul berita, Isi Komentar, Sentimen Komentar
 
 ## Cara menjalankan (macOS, lokal)
 
-Prasyarat: [Ollama](https://ollama.com) dengan model `qwen2.5:14b-krisis-ram-v3` (dibangun dari adapter di `evaluasi/finetune/adapter_judge14_v3/`, lihat
+Prasyarat: [Ollama](https://ollama.com) dengan model `qwen2.5:14b-krisis-ram-v4` (dibangun dari adapter di `evaluasi/finetune/adapter_judge14_v4/`, lihat
 `evaluasi/LAPORAN_AKURASI.md`) dan `qwen2.5:3b` (`ollama pull qwen2.5:3b`), Node.js 20 + `npm i -g n8n`, Python 3,
 dan API key YouTube Data API v3. Kalau model fine-tune belum ada, cukup `ollama pull qwen2.5:14b`.
 
@@ -166,4 +166,4 @@ lewat `host.docker.internal:11434`.
 - Item yang dinilai LLM **tidak relevan** (`relevan: false`) dibuang.
 - Jawaban model yang tidak bisa dibaca (bukan JSON, sentimen/aspek di luar pilihan) dihitung **gagal** dan tidak ditulis ke CSV.
 - Node HTTP Request Ollama mengirim 16 permintaan per putaran. Ollama mengerjakan 4 sekaligus (`OLLAMA_NUM_PARALLEL=4`) dan sisanya antre, jadi slot Ollama tidak menganggur. Timeout 10 menit per permintaan, dicoba ulang sekali kalau gagal.
-- Kalau `qwen2.5:14b-krisis-ram-v3` belum terpasang, workflow memakai versi sebelumnya `qwen2.5:14b-krisis-ram`; kalau itu juga belum ada (atau `qwen2.5:3b` belum ada), workflow otomatis memakai `qwen2.5:14b`.
+- Kalau `qwen2.5:14b-krisis-ram-v4` belum terpasang, workflow memakai v3, lalu versi 2 `qwen2.5:14b-krisis-ram`; kalau itu juga belum ada (atau `qwen2.5:3b` belum ada), workflow otomatis memakai `qwen2.5:14b`.

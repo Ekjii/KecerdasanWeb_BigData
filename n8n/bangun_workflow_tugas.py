@@ -3,8 +3,8 @@
 Node crawling (HN Stories, HN Comments, Google News, YouTube, Bluesky, Mastodon, Data Inti) disalin apa adanya dari
 n8n/workflow_sentimenlab_crawler.json, jadi crawling workflow tugas selalu sama dengan yang dipakai app Sentimen Lab.
 Setelah itu ditambah klasifikasi multi-model lokal (sama dengan app):
-  - penilai  : qwen2.5:14b-krisis-ram-v3 (fine-tune LoRA versi 3, format penilai: sentimen + aspek + relevan), 16 permintaan per putaran
-    (kalau v3 belum terpasang: qwen2.5:14b-krisis-ram versi sebelumnya, lalu qwen2.5:14b)
+  - penilai  : qwen2.5:14b-krisis-ram-v4 (fine-tune LoRA versi 4, format penilai: sentimen + aspek + relevan), 16 permintaan per putaran
+    (kalau v4 belum terpasang: v3, lalu qwen2.5:14b-krisis-ram versi 2, lalu qwen2.5:14b)
     (Ollama mengerjakan 4 sekaligus, sisanya antre, jadi slot Ollama tidak menganggur menunggu yang paling lambat)
   - peringkas: qwen2.5:3b, hanya untuk teks > 25 kata (teks pendek dipakai apa adanya)
 lalu ditulis ke database/krisis_ram_komentar.csv dan database/krisis_ram_berita.csv.
@@ -22,7 +22,7 @@ by_name = {n["name"]: n for n in crawler["nodes"]}
 
 KONFIGURASI = "Konfigurasi Krisis RAM"
 PENILAI_PREP = "Siapkan Penilaian"
-PENILAI = "Penilai Sentimen (Ollama qwen2.5:14b-krisis-ram-v3)"
+PENILAI = "Penilai Sentimen (Ollama qwen2.5:14b-krisis-ram-v4)"
 BACA = "Baca Jawaban Penilai"
 PILIH = "Pilih Teks Panjang"
 PERINGKAS = "Peringkas (Ollama qwen2.5:3b)"
@@ -65,8 +65,8 @@ const setting = {
   skala,
   OLLAMA_URL: String($env.OLLAMA_URL || 'http://127.0.0.1:11434').replace(/\/+$/, ''),
   DATA_DIR: $env.KRISIS_DATA_DIR || 'database',
-  // fine-tune LoRA (lihat evaluasi/LAPORAN_AKURASI.md Uji 7): v3 dulu, kalau belum terpasang pakai versi sebelumnya
-  MODEL_PENILAI: ['qwen2.5:14b-krisis-ram-v3', 'qwen2.5:14b-krisis-ram'],
+  // fine-tune LoRA (lihat evaluasi/LAPORAN_AKURASI.md Uji 8): v4 dulu, kalau belum terpasang pakai versi sebelumnya
+  MODEL_PENILAI: ['qwen2.5:14b-krisis-ram-v4', 'qwen2.5:14b-krisis-ram-v3', 'qwen2.5:14b-krisis-ram'],
   MODEL_PERINGKAS: 'qwen2.5:3b',
   MODEL_CADANGAN: 'qwen2.5:14b',            // dipakai kalau model di atas belum terpasang di Ollama
   BATAS_KATA_ASLI: 25,
@@ -298,7 +298,7 @@ nodes.append({
         "content": "## Krisis RAM — Pipeline Sentimen Multi-Source\n"
         "**Crawling (API/RSS resmi):** YouTube Data API v3, HN Search API (Stories & Comments), Google News RSS (EN+ID), "
         "Bluesky & Mastodon (API publik). Node crawling sama dengan crawler app Sentimen Lab.\n"
-        "**Klasifikasi lokal multi-model (Ollama):** `qwen2.5:14b-krisis-ram-v3` (fine-tune LoRA v3) menilai sentimen, aspek & relevansi "
+        "**Klasifikasi lokal multi-model (Ollama):** `qwen2.5:14b-krisis-ram-v4` (fine-tune LoRA v4) menilai sentimen, aspek & relevansi "
         "(4 paralel); `qwen2.5:3b` meringkas teks > 25 kata.\n"
         "**Output:** `krisis_ram_komentar.csv` (komentar asli) & `krisis_ram_berita.csv` (berita acuan).\n\n"
         "Jalankan lewat `./jalankan_n8n.sh` (Mac) atau `docker compose` supaya `OLLAMA_URL`, `KRISIS_DATA_DIR` & "

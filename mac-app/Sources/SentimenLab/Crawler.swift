@@ -355,8 +355,11 @@ struct Classifier {
     /// Uji 4 (7 Des 2026): judge 14B macro-F1 80,3 vs konsensus, 1,16 dtk/item; judge 7B 74,6 (0,53 dtk/item)
     /// gagal syarat "maks 2 poin di bawah 14B", jadi tidak dipakai.
     /// Uji 7 (8 Des 2026): v3 dilatih ulang dengan 703 label tambahan; recall Positif 65 -> 81% vs konsensus,
-    /// macro-F1 82,6 vs 81,8 (versi sebelumnya). Versi sebelumnya tetap jadi cadangan kalau v3 belum terpasang.
-    static let spesialisKrisisRAM = ["qwen2.5:14b-krisis-ram-v3", "qwen2.5:14b-krisis-ram"]
+    /// macro-F1 82,6 vs 81,8 (versi sebelumnya).
+    /// Uji 8 (9 Des 2026): v4 = data v3 + 120 berita kenaikan harga + 12 label diperbaiki; vs konsensus (bersih)
+    /// akurasi 84,5, kappa 0,733, macro-F1 83,4 (v3: 82,4 / 0,703 / 82,6), kecepatan sama.
+    /// Versi sebelumnya tetap jadi cadangan kalau v4 belum terpasang.
+    static let spesialisKrisisRAM = ["qwen2.5:14b-krisis-ram-v4", "qwen2.5:14b-krisis-ram-v3", "qwen2.5:14b-krisis-ram"]
     /// Model kecil untuk meringkas komentar panjang (komentar pendek dipakai apa adanya).
     /// Uji: 3B 0,33 dtk/item vs qwen2.5:14b 1,88 dtk/item; ringkasan 3B lebih pendek tapi isinya tetap sesuai.
     static let modelPeringkas = "qwen2.5:3b"

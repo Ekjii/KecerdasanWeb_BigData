@@ -7,7 +7,7 @@
 #   n8n       → http://localhost:5678
 #   dashboard → http://localhost:8501
 #
-# Ollama TIDAK dijalankan di container: model qwen2.5:14b-krisis-ram-v3 (penilai) + qwen2.5:3b (peringkas)
+# Ollama TIDAK dijalankan di container: model qwen2.5:14b-krisis-ram-v4 (penilai) + qwen2.5:3b (peringkas)
 # dipakai dari aplikasi Ollama di host (Mac), diakses lewat http://host.docker.internal:11434.
 # Workflow membaca OLLAMA_URL, KRISIS_DATA_DIR, KRISIS_SKALA & SENTIMENLAB_YT_KEY dari environment di bawah.
 # API key YouTube diambil dari shell host:  SENTIMENLAB_YT_KEY=... docker compose up -d
