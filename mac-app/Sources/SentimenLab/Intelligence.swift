@@ -205,7 +205,8 @@ enum Summarizer {
         Balas HANYA JSON: {"kesimpulan_umum": "..."}
         """
         let user = "Pertanyaan: \(question ?? "Bagaimana opini publik tentang \(config.topik)?")\nTopik: \(config.topik)\n\n\(ringkas)"
-        let j = try await Ollama.chatJSON(system: system, user: user, model: config.model, numCtx: 4096, temperature: 0.1, timeout: 300)
+        // num_ctx sama dengan rangkuman per sentimen supaya Ollama tidak memuat ulang model
+        let j = try await Ollama.chatJSON(system: system, user: user, model: config.model, numCtx: 16384, temperature: 0.1, timeout: 300)
         return Text_.ai(j["kesimpulan_umum"] as? String ?? "")
     }
 
@@ -213,11 +214,19 @@ enum Summarizer {
     static func full(run: RunRecord, progress: @escaping @Sendable (String) -> Void) async throws -> RunSummary {
         let base = run.komentar.isEmpty ? run.items : run.komentar
         var parts: [Sentimen: SentimentSummary] = [:]
-        for s in Sentimen.allCases {
-            try Task.checkCancellation()
-            progress("Merangkum komentar \(s.rawValue.lowercased())…")
-            parts[s] = try await summarize(s, items: base.filter { $0.sentimen == s }, config: run.config, question: run.pertanyaan)
+        // ketiga sentimen dirangkum bersamaan (Ollama OLLAMA_NUM_PARALLEL=4): ±2x lebih cepat daripada berurutan
+        progress("Merangkum komentar positif, netral & negatif…")
+        try await withThrowingTaskGroup(of: (Sentimen, SentimentSummary).self) { group in
+            for s in Sentimen.allCases {
+                let items = base.filter { $0.sentimen == s }
+                group.addTask { (s, try await summarize(s, items: items, config: run.config, question: run.pertanyaan)) }
+            }
+            for try await (s, hasil) in group {
+                parts[s] = hasil
+                progress("Kesimpulan \(s.rawValue.lowercased()) selesai (\(parts.count)/3)…")
+            }
         }
+        try Task.checkCancellation()
         progress("Menulis kesimpulan umum…")
         let umum = try await overall(items: base, parts: parts, config: run.config, question: run.pertanyaan)
         return RunSummary(kesimpulanUmum: umum, perSentimen: Dictionary(uniqueKeysWithValues: parts.map { ($0.key.rawValue, $0.value) }), dibuat: .now)
