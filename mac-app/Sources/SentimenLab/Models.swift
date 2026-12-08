@@ -367,6 +367,11 @@ enum RunStatus: String, Codable {
     case impor = "Impor n8n"
 }
 
+extension UUID {
+    /// ID pendek untuk disebut saat ngobrol: 8 karakter pertama UUID, mis. DD6234EF.
+    var kode: String { String(uuidString.prefix(8)) }
+}
+
 struct RunRecord: Codable, Identifiable, Hashable {
     var id: UUID
     var judul: String
@@ -379,6 +384,7 @@ struct RunRecord: Codable, Identifiable, Hashable {
     var ringkasan: RunSummary? = nil
     var pertanyaan: String? = nil
 
+    var kode: String { id.kode }
     var komentar: [AnalyzedItem] { items.filter { $0.kategori == .komentar } }
     var berita: [AnalyzedItem] { items.filter { $0.kategori == .berita } }
 

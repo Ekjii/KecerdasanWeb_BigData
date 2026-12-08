@@ -62,6 +62,8 @@ final class PipelineRunner: ObservableObject {
     @Published var gagal = 0
     @Published var avgSeconds: Double = 0
     @Published var finishedRunID: UUID?
+    /// ID run yang sedang berjalan (dibuat saat mulai, dipakai lagi saat hasil disimpan)
+    @Published var runID: UUID?
     @Published var cancelled = false
     @Published var question: String?
     /// model yang benar-benar dipakai klasifikasi (dipilih otomatis, bisa beda dari config.model)
@@ -88,6 +90,7 @@ final class PipelineRunner: ObservableObject {
         analyzed = []
         current = nil
         finishedRunID = nil
+        runID = UUID()
         sleepGuard = ProcessInfo.processInfo.beginActivity(options: [.userInitiated, .idleSystemSleepDisabled],
                                                            reason: "Sentimen Lab sedang crawling & analisis")
         task = Task { await run(config: config, store: store) }
@@ -316,7 +319,7 @@ final class PipelineRunner: ObservableObject {
             set(.save, .skipped, cancelled ? "Dibatalkan sebelum ada hasil" : "Tidak ada hasil untuk disimpan")
         } else {
             var rec = RunRecord(
-                id: UUID(), judul: config.topik.isEmpty ? "Analisis tanpa judul" : config.topik, dibuat: .now,
+                id: runID ?? UUID(), judul: config.topik.isEmpty ? "Analisis tanpa judul" : config.topik, dibuat: .now,
                 config: config, items: analyzed,
                 stats: RunStats(dikumpulkan: raw.count, dianalisis: done, tidakRelevan: tidakRelevan, gagal: gagal, perSumber: perSumber, mesin: mesin,
                                 modelKlasifikasi: modelKlasifikasi),

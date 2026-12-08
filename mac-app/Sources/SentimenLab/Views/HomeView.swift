@@ -230,7 +230,7 @@ struct RunCard: View {
                 Spacer()
                 Pill(text: run.status.rawValue, tint: run.status == .dibatalkan ? .orange : .secondary)
             }
-            Text(run.dibuat, format: .dateTime.day().month().year().hour().minute())
+            Text("ID \(run.kode) · \(run.dibuat.formatted(.dateTime.day().month().year().hour().minute()))")
                 .font(.caption).foregroundStyle(.secondary)
             SentimentStrip(items: base, height: 8)
             HStack(spacing: 12) {

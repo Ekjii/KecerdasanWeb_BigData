@@ -87,7 +87,7 @@ struct ResultsView: View {
     }
 
     private var subtitle: String {
-        var parts = [run.dibuat.formatted(.dateTime.day().month(.wide).year().hour().minute())]
+        var parts = ["ID \(run.kode)", run.dibuat.formatted(.dateTime.day().month(.wide).year().hour().minute())]
         if run.durasi > 0 { parts.append(Dates.durasi(run.durasi)) }
         parts.append(run.stats.modelKlasifikasi ?? run.config.model)
         return parts.joined(separator: " · ")

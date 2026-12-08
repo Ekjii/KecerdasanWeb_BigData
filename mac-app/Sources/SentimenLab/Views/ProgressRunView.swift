@@ -38,7 +38,7 @@ struct ProgressRunView: View {
                 .frame(maxWidth: .infinity)
             }
             .navigationTitle("Proses analisis")
-            .navigationSubtitle(runner.config?.topik ?? "")
+            .navigationSubtitle([runner.runID.map { "ID \($0.kode)" }, runner.config?.topik].compactMap { $0 }.joined(separator: " · "))
             .toolbar {
                 if runner.isRunning {
                     ToolbarItem(placement: .primaryAction) {

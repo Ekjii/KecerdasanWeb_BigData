@@ -91,7 +91,7 @@ struct Sidebar: View {
                             Text(r.judul).lineLimit(1)
                         }
                         HStack(spacing: 6) {
-                            Text("\(r.komentar.count) komentar · \(r.berita.count) berita")
+                            Text("\(r.kode) · \(r.komentar.count) komentar · \(r.berita.count) berita")
                             Spacer()
                             Text(r.dibuat, format: .dateTime.day().month(.abbreviated))
                         }
@@ -112,6 +112,10 @@ struct Sidebar: View {
                     .padding(.vertical, 3)
                     .tag(AppModel.Route.run(r.id))
                     .contextMenu {
+                        Button("Salin ID (\(r.kode))") {
+                            NSPasteboard.general.clearContents()
+                            NSPasteboard.general.setString(r.kode, forType: .string)
+                        }
                         Button("Salin judul") {
                             NSPasteboard.general.clearContents()
                             NSPasteboard.general.setString(r.judul, forType: .string)

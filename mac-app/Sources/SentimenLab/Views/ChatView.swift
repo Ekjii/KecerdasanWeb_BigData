@@ -484,7 +484,7 @@ struct ResultCard: View {
             let base = run.komentar.isEmpty ? run.items : run.komentar
             VStack(alignment: .leading, spacing: 14) {
                 HStack {
-                    Text("Hasil: \(run.judul)").font(.headline)
+                    Text("Hasil: \(run.judul) · ID \(run.kode)").font(.headline)
                     Spacer()
                     Text("\(base.totalBobot) komentar · \(Set(base.map(\.source)).count) sumber").font(.caption).foregroundStyle(.secondary)
                 }
