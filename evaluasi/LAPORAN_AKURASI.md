@@ -1,6 +1,6 @@
 # Evaluasi Akurasi Klasifikasi Sentimen (Ollama lokal)
 
-> **Ringkasan terbaru ada di [Uji 5](#uji-5-uji-ulang-pipeline-multi-model-di-dataset-tugas-final-7-des-2026)**: pipeline multi-model lokal di dataset tugas final, dibandingkan dengan Claude dan Gemini.
+> **Ringkasan terbaru ada di [Uji 5](#uji-5-uji-ulang-pipeline-multi-model-di-dataset-tugas-final-7-des-2026)**: pipeline multi-model lokal di dataset tugas final, dibandingkan dengan Claude dan Gemini. [Uji 6](#uji-6-qwen2514b-biasa-vs-model-trained-dari-run-app-8-des-2026) membandingkan `qwen2.5:14b` biasa dengan model trained.
 
 ## Uji 1: dataset tugas versi awal
 
@@ -276,6 +276,54 @@ Ringkasnya:
 - `label_claude.csv`, `hasil_gemini.csv`: label pembanding.
 - `PROMPT-GEMINI.md`: prompt untuk Gemini.
 - `hitung_uji5.py`: menghitung semua metrik di atas.
+
+## Uji 6: `qwen2.5:14b` biasa vs model trained, dari run app (8 Des 2026)
+
+**Tujuan:** melihat seberapa beda hasil kalau seluruh proses pakai `qwen2.5:14b` biasa (tanpa fine-tuning, tanpa peringkas `qwen2.5:3b`), dibanding pipeline yang dipakai dataset tugas.
+
+**Run yang dibandingkan** (ID = ID run di app Sentimen Lab)
+
+| ID | Model klasifikasi | Panduan & kata kunci | Komentar | Negatif | Netral | Positif | Kecepatan |
+|---|---|---|---:|---:|---:|---:|---:|
+| `E2748A5A` | `qwen2.5:14b` biasa (penilai + ringkasan) | umum, 4 EN + 4 ID (lewat chat) | 260 | 62,7% | 32,7% | 4,6% | 3,67 dtk/item |
+| `5297504E` | `qwen2.5:14b-krisis-ram` + `qwen2.5:3b` | Krisis RAM, preset Demo | 269 | 60,6% | 31,6% | 7,8% | 2,73 dtk/item |
+| `DD6234EF` | `qwen2.5:14b-krisis-ram` + `qwen2.5:3b` | Krisis RAM, preset Lengkap (dataset tugas) | 2.674 | 47,6% | 43,1% | 9,3% | 2,04 dtk/item |
+
+Beda distribusi antar-run sebagian besar karena sampelnya beda (skala Demo vs Lengkap, kata kunci beda). Yang adil dibandingkan adalah label **pada komentar yang sama** (dicocokkan lewat `id_post`).
+
+**Label pada komentar yang sama**
+
+| `E2748A5A` (biasa) dibanding | Komentar sama | Sentimen sama | Aspek sama |
+|---|---:|---:|---:|
+| `DD6234EF` (trained, Lengkap) | 216 | **84,3%** (182) | 83,8% |
+| `5297504E` (trained, Demo) | 104 | **85,6%** (89) | 92,3% |
+
+Confusion matrix terhadap `DD6234EF` (baris = trained, kolom = biasa)
+
+| | biasa Negatif | biasa Netral | biasa Positif |
+|---|---:|---:|---:|
+| **trained Negatif** | 119 | 5 | 1 |
+| **trained Netral** | 15 | 53 | 0 |
+| **trained Positif** | 2 | 11 | 10 |
+
+Per sumber (sentimen sama): YouTube 86/95, Hacker News 20/24, Mastodon 19/23, Bluesky 57/74.
+
+**Pola beda**
+- **Netral → Negatif (15):** berita/info datar soal kelangkaan dianggap negatif oleh model biasa, misalnya kutipan prediksi kelangkaan berlanjut.
+- **Positif → Netral (11):** kabar yang menguntungkan konsumen (SSD murah dirilis lagi, prediksi harga DRAM turun, kapasitas HBM bertambah) dianggap faktual saja.
+- **"Untung sudah beli duluan" → Negatif (2):** di panduan Krisis RAM ini Positif (merasa beruntung/lega), model biasa fokus ke keluhan harganya.
+- **Aspek:** model biasa tidak pernah memakai aspek Performa/Teknis (0 dari 260), padahal aspeknya ada di konfigurasi.
+- **Kecepatan:** model biasa ±35% lebih lambat dari pipeline trained di skala yang mirip (3,67 vs 2,73 dtk/item), karena menilai dan meringkas sekaligus dengan model 14B.
+
+**Akurasi:** hanya 18 sampel berlabel Uji 5 yang ikut ter-crawl di run `E2748A5A`. Hasilnya campur (vs Claude: biasa 13, trained 14; vs Gemini: biasa 15, trained 12; vs konsensus n=12: biasa 11, trained 10), jadi **terlalu sedikit untuk menyimpulkan mana yang lebih akurat**. Bukti akurasi yang kuat tetap Uji 3: di data yang sama persis, macro-F1 vs konsensus naik dari 74,8% (biasa) ke 80,1% (trained).
+
+**Batasan:** run `E2748A5A` dibuat lewat menu chat, jadi memakai panduan sentimen umum dan kata kunci hasil susunan AI. Perbedaan di atas adalah gabungan efek **model + prompt**, bukan efek model saja.
+
+**File Uji 6** (`evaluasi/uji6/`)
+- `ekspor_label.py`: mengambil label dari riwayat app (butuh file run lokal di `~/Library/Application Support/SentimenLab/runs`).
+- `ringkasan_run.csv`: konfigurasi & statistik ketiga run.
+- `label_banding.csv`: label sentimen & aspek tiap model untuk 234 komentar yang muncul di run biasa dan salah satu run trained (tanpa teks; teks ada di `database/`).
+- `hitung_uji6.py`: menghitung semua angka di atas, cukup dari file CSV di repo.
 
 ## Catatan metodologi (penting disampaikan)
 

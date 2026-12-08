@@ -1,0 +1,4 @@
+﻿peran,id_run,judul,model_klasifikasi,panduan,keyword_en,keyword_id,filter,dikumpulkan,tidak_relevan,gagal,durasi_detik,komentar,negatif,netral,positif,aspek_dipakai
+biasa,E2748A5A,Krisis Memori DRAM & NAND,qwen2.5:14b,umum,4,4,11,339,18,0,1242.5,260,163,85,12,Harga 183; Stok & Suplai 53; Dampak AI/HBM 24; Performa/Teknis 0
+lengkap,DD6234EF,Krisis RAM & Memory,qwen2.5:14b-krisis-ram + qwen2.5:3b (ringkasan),Krisis RAM,11,5,19,3119,299,0,6356.7,2674,1272,1152,250,Harga 1953; Stok & Suplai 209; Dampak AI/HBM 340; Performa/Teknis 172
+demo,5297504E,Krisis RAM & Memory,qwen2.5:14b-krisis-ram + qwen2.5:3b (ringkasan),Krisis RAM,11,5,19,381,18,0,1039.5,269,163,85,21,Harga 197; Stok & Suplai 22; Dampak AI/HBM 38; Performa/Teknis 12
