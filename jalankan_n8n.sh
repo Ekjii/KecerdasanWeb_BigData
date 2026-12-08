@@ -4,7 +4,7 @@
 #   ./jalankan_n8n.sh                 → buka UI n8n di http://localhost:5678
 #   ./jalankan_n8n.sh import          → import workflow dari folder n8n/
 #   ./jalankan_n8n.sh execute         → jalankan workflow utama tanpa UI (CLI)
-#   KRISIS_SKALA=demo ./jalankan_n8n.sh execute   → uji cepat (ratusan komentar, ±15 menit)
+#   KRISIS_SKALA=demo ./jalankan_n8n.sh execute   → uji cepat (ratusan komentar, ±8 menit)
 #
 # Prasyarat: n8n terpasang (npm i -g n8n) dan aplikasi Ollama menyala dengan model
 # qwen2.5:14b-krisis-ram (penilai) + qwen2.5:3b (peringkas). Kalau belum ada, workflow memakai qwen2.5:14b.

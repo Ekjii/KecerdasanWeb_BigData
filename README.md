@@ -101,6 +101,19 @@ Prasyarat: [Ollama](https://ollama.com) dengan model `qwen2.5:14b-krisis-ram` (d
 `evaluasi/LAPORAN_AKURASI.md`) dan `qwen2.5:3b` (`ollama pull qwen2.5:3b`), Node.js 20 + `npm i -g n8n`, Python 3,
 dan API key YouTube Data API v3. Kalau model fine-tune belum ada, cukup `ollama pull qwen2.5:14b`.
 
+Setting Ollama yang dipakai (di Mac ini dipasang otomatis tiap login lewat LaunchAgent):
+
+```bash
+launchctl setenv OLLAMA_NUM_PARALLEL 4        # 4 komentar dinilai bersamaan
+launchctl setenv OLLAMA_FLASH_ATTENTION 1     # lebih cepat
+launchctl setenv OLLAMA_KV_CACHE_TYPE q8_0    # cache lebih hemat memori
+```
+
+Setelah itu buka ulang aplikasi Ollama. Dengan flash attention + KV cache q8_0, model penilai ±30% lebih cepat
+(1,87 → 1,29 detik/komentar) dan labelnya tetap sama (200/200 sampel Uji 5 identik).
+Diuji lewat `docker compose` (skala demo, 8 Des 2026): 357 item dinilai, 0 gagal, selesai 7,9 menit.
+Sebelum percepatan, run demo yang sama butuh 12,6 menit.
+
 ```bash
 # 1. import workflow ke n8n lokal
 ./jalankan_n8n.sh import
@@ -108,10 +121,10 @@ dan API key YouTube Data API v3. Kalau model fine-tune belum ada, cukup `ollama 
 # 2a. jalankan lewat UI: buka http://localhost:5678 lalu klik "Execute workflow"
 ./jalankan_n8n.sh
 
-# 2b. atau tanpa UI (CLI), skala lengkap (±1,5–2 jam)
+# 2b. atau tanpa UI (CLI), skala lengkap (±1–1,5 jam)
 ./jalankan_n8n.sh execute
 
-# 2c. uji cepat (±15 menit, ratusan komentar)
+# 2c. uji cepat (±8 menit, ratusan komentar)
 KRISIS_SKALA=demo ./jalankan_n8n.sh execute
 
 # 3. dashboard
@@ -152,5 +165,5 @@ lewat `host.docker.internal:11434`.
 ## Catatan metode
 - Item yang dinilai LLM **tidak relevan** (`relevan: false`) dibuang.
 - Jawaban model yang tidak bisa dibaca (bukan JSON, sentimen/aspek di luar pilihan) dihitung **gagal** dan tidak ditulis ke CSV.
-- Node HTTP Request Ollama mengirim 4 permintaan sekaligus (sesuai `OLLAMA_NUM_PARALLEL=4`), timeout 10 menit per permintaan, dicoba ulang sekali kalau gagal.
+- Node HTTP Request Ollama mengirim 16 permintaan per putaran. Ollama mengerjakan 4 sekaligus (`OLLAMA_NUM_PARALLEL=4`) dan sisanya antre, jadi slot Ollama tidak menganggur. Timeout 10 menit per permintaan, dicoba ulang sekali kalau gagal.
 - Kalau `qwen2.5:14b-krisis-ram` atau `qwen2.5:3b` belum terpasang di Ollama, workflow otomatis memakai `qwen2.5:14b`.

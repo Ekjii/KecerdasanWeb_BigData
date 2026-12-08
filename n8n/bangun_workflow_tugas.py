@@ -3,7 +3,8 @@
 Node crawling (HN Stories, HN Comments, Google News, YouTube, Bluesky, Mastodon, Data Inti) disalin apa adanya dari
 n8n/workflow_sentimenlab_crawler.json, jadi crawling workflow tugas selalu sama dengan yang dipakai app Sentimen Lab.
 Setelah itu ditambah klasifikasi multi-model lokal (sama dengan app):
-  - penilai  : qwen2.5:14b-krisis-ram (fine-tune LoRA, format penilai: sentimen + aspek + relevan), 4 permintaan paralel
+  - penilai  : qwen2.5:14b-krisis-ram (fine-tune LoRA, format penilai: sentimen + aspek + relevan), 16 permintaan per putaran
+    (Ollama mengerjakan 4 sekaligus, sisanya antre, jadi slot Ollama tidak menganggur menunggu yang paling lambat)
   - peringkas: qwen2.5:3b, hanya untuk teks > 25 kata (teks pendek dipakai apa adanya)
 lalu ditulis ke database/krisis_ram_komentar.csv dan database/krisis_ram_berita.csv.
 
@@ -25,14 +26,15 @@ BACA = "Baca Jawaban Penilai"
 PILIH = "Pilih Teks Panjang"
 PERINGKAS = "Peringkas (Ollama qwen2.5:3b)"
 GABUNG = "Gabungkan & Validasi Skema"
-LOOP_PENILAI = "Loop Penilai (4 per putaran)"
+PER_PUTARAN = 16
+LOOP_PENILAI = f"Loop Penilai ({PER_PUTARAN} per putaran)"
 CATAT_PENILAI = "Catat Jawaban Penilai"
-LOOP_PERINGKAS = "Loop Peringkas (4 per putaran)"
+LOOP_PERINGKAS = f"Loop Peringkas ({PER_PUTARAN} per putaran)"
 CATAT_PERINGKAS = "Catat Ringkasan"
 
 # ---------------------------------------------------------------- kode node
 KODE_KONFIGURASI = r"""// Konfigurasi topik Krisis RAM, sama dengan preset "Krisis RAM" di app Sentimen Lab.
-// KRISIS_SKALA=lengkap (default, ribuan komentar, ±1,5–2 jam) atau demo (ratusan komentar, ±15 menit).
+// KRISIS_SKALA=lengkap (default, ribuan komentar, ±1–1,5 jam) atau demo (ratusan komentar, ±8 menit).
 const skala = String($env.KRISIS_SKALA || 'lengkap').toLowerCase() === 'demo' ? 'demo' : 'lengkap';
 const lengkap = skala === 'lengkap';
 const cfg = {
@@ -228,8 +230,8 @@ def ollama(name, pos):
             "method": "POST",
             "url": "={{ $('" + KONFIGURASI + "').first().json.setting.OLLAMA_URL }}/api/chat",
             "sendBody": True, "specifyBody": "json", "jsonBody": "={{ JSON.stringify($json.body) }}",
-            # dipanggil di dalam loop 4 item: 4 permintaan jalan bersamaan (Ollama OLLAMA_NUM_PARALLEL=4)
-            # dan putaran berikutnya baru dikirim setelah keempatnya dijawab
+            # dipanggil di dalam loop 16 item: ke-16 permintaan dikirim bersamaan, Ollama mengerjakan 4 sekaligus
+            # (OLLAMA_NUM_PARALLEL=4) dan sisanya antre; putaran berikutnya dikirim setelah semuanya dijawab
             "options": {"timeout": 600000},
         },
         "name": name, "type": "n8n-nodes-base.httpRequest", "typeVersion": 4.2, "position": pos,
@@ -238,7 +240,7 @@ def ollama(name, pos):
 
 
 def loop(name, pos):
-    return {"parameters": {"batchSize": 4, "options": {}}, "name": name, "type": "n8n-nodes-base.splitInBatches",
+    return {"parameters": {"batchSize": PER_PUTARAN, "options": {}}, "name": name, "type": "n8n-nodes-base.splitInBatches",
             "typeVersion": 3, "position": pos}
 
 
