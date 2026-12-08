@@ -683,6 +683,8 @@ struct MethodTab: View {
                         row("Model klasifikasi", "\(run.stats.modelKlasifikasi ?? c.model) · format JSON · temperature 0 · num_ctx 4096")
                         row("Model kesimpulan", run.ringkasan.map { $0.model ?? c.model } ?? "belum dibuat")
                         row("Model chat", c.model)
+                        row("Token terpakai", tokenText)
+                        row("Energi (seluruh Mac)", energiText)
                         row("Data sejak", Dates.ymd.string(from: c.sejak))
                         row("Sumber", c.sumberAktif.joined(separator: ", "))
                         row("Mesin crawling", run.stats.mesin == "n8n" ? "n8n: workflow “Sentimen Lab - Crawler Multi-Source” (n8n/workflow_sentimenlab_crawler.json)"
@@ -731,6 +733,24 @@ struct MethodTab: View {
             .frame(maxWidth: 1240)
             .frame(maxWidth: .infinity)
         }
+    }
+
+    /// Token dari "Mulai analisis" sampai selesai, total + per model.
+    private var tokenText: String {
+        guard let u = run.pemakaian else { return "tidak tercatat (run dibuat sebelum fitur ini ada / dataset impor)" }
+        let t = u.totalToken
+        let perModel = u.token.sorted { $0.value.total > $1.value.total }
+            .map { "\($0.key): \($0.value.total.ribuan) (\($0.value.panggilan.ribuan)×)" }.joined(separator: " · ")
+        return "\(t.total.ribuan) token (prompt \(t.prompt.ribuan) + keluaran \(t.keluaran.ribuan), \(t.panggilan.ribuan) panggilan)\n\(perModel)"
+    }
+
+    private var energiText: String {
+        guard let u = run.pemakaian else { return "tidak tercatat" }
+        guard let e = u.energiSistemMJ else { return "tidak tersedia di Mac ini (butuh data baterai MacBook)" }
+        var s = String(format: "%.4f kWh (%.1f Wh, rata-rata %.0f W", RunUsage.kWh(e), e / 3_600_000, u.rataWatt ?? 0)
+            + " selama \(Dates.durasi(u.detik)))"
+        if let d = u.energiDindingMJ, d > 0 { s += String(format: "\nDari stopkontak (termasuk rugi adaptor): %.4f kWh", RunUsage.kWh(d)) }
+        return s + "\nDiukur dari penghitung energi baterai macOS (diperbarui ±1 menit sekali), termasuk layar & app lain."
     }
 
     private func row(_ k: String, _ v: String) -> some View {

@@ -409,6 +409,7 @@ struct Classifier {
               let content = (resp["message"] as? [String: Any])?["content"] as? String else {
             throw NetError.invalid("Balasan LLM tidak terbaca")
         }
+        TokenMeter.catat(resp, model: model)
         return content
     }
 

@@ -71,8 +71,11 @@ enum Ollama {
         req.httpBody = try JSONSerialization.data(withJSONObject: body)
         req.timeoutInterval = timeout
         let data = try await Net.data(req, retries: 2)
-        guard let resp = try JSONSerialization.jsonObject(with: data) as? [String: Any],
-              let content = (resp["message"] as? [String: Any])?["content"] as? String,
+        guard let resp = try JSONSerialization.jsonObject(with: data) as? [String: Any] else {
+            throw NetError.invalid("Balasan model tidak bisa dibaca")
+        }
+        TokenMeter.catat(resp, model: model)   // dicatat walau isinya rusak: tokennya tetap terpakai
+        guard let content = (resp["message"] as? [String: Any])?["content"] as? String,
               let j = try JSONSerialization.jsonObject(with: Data(content.utf8)) as? [String: Any] else {
             throw NetError.invalid("Balasan model tidak bisa dibaca")
         }

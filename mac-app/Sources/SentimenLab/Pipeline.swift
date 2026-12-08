@@ -72,6 +72,7 @@ final class PipelineRunner: ObservableObject {
     private var task: Task<Void, Never>?
     /// mencegah Mac tidur selama crawling & klasifikasi (run Lengkap bisa berjam-jam)
     private var sleepGuard: NSObjectProtocol?
+    private var energiAwal: EnergyMeter.Baca?
 
     var hasSession: Bool { !steps.isEmpty }
     var fraction: Double { total == 0 ? 0 : Double(done) / Double(total) }
@@ -93,7 +94,9 @@ final class PipelineRunner: ObservableObject {
         runID = UUID()
         sleepGuard = ProcessInfo.processInfo.beginActivity(options: [.userInitiated, .idleSystemSleepDisabled],
                                                            reason: "Sentimen Lab sedang crawling & analisis")
-        task = Task { await run(config: config, store: store) }
+        energiAwal = EnergyMeter.baca()
+        let meter = TokenMeter()
+        task = Task { await TokenMeter.$current.withValue(meter) { await run(config: config, store: store) } }
     }
 
     func cancel() {
@@ -338,6 +341,8 @@ final class PipelineRunner: ObservableObject {
                 }
             }
             rec.durasi = Date().timeIntervalSince(startedAt ?? .now)
+            let energi = EnergyMeter.selisih(energiAwal, EnergyMeter.baca())
+            rec.pemakaian = RunUsage(token: TokenMeter.current?.hasil ?? [:], energiSistemMJ: energi.sistem, energiDindingMJ: energi.dinding, detik: rec.durasi)
             store.save(rec)
             finishedRunID = rec.id
             set(.save, .done, cancelled ? "Hasil parsial disimpan" : "Tersimpan di riwayat", count: analyzed.count)

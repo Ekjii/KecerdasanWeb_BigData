@@ -169,8 +169,19 @@ struct HomeView: View {
 
     // MARK: Riwayat
 
+    /// "8 tersimpan · total 1.234.567 token · 0,1234 kWh" (token & energi hanya dari run yang tercatat)
+    private var ringkasRiwayat: String {
+        let tercatat = store.runs.compactMap(\.pemakaian)
+        var s = "\(store.runs.count) tersimpan"
+        guard !tercatat.isEmpty else { return s }
+        s += " · total \(tercatat.reduce(0) { $0 + $1.totalToken.total }.ribuan) token"
+        let e = tercatat.compactMap(\.energiSistemMJ).reduce(0, +)
+        if e > 0 { s += String(format: " · %.3f kWh", RunUsage.kWh(e)) }
+        return s + " (\(tercatat.count) run tercatat)"
+    }
+
     @ViewBuilder private var recentRuns: some View {
-        SectionTitle(title: "Analisis terakhir", subtitle: store.runs.isEmpty ? nil : "\(store.runs.count) tersimpan", symbol: "clock.arrow.circlepath")
+        SectionTitle(title: "Analisis terakhir", subtitle: store.runs.isEmpty ? nil : ringkasRiwayat, symbol: "clock.arrow.circlepath")
         if store.runs.isEmpty {
             ContentUnavailableView {
                 Label("Belum ada analisis", systemImage: "chart.bar.xaxis")

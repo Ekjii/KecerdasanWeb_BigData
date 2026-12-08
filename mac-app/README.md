@@ -11,6 +11,7 @@ untuk **topik apa pun**. Metodenya sama dengan pipeline n8n tugas Krisis RAM.
 - **Jumlah data: Demo / Lengkap**: pilih di kartu "Maksud kamu…" atau form analisis. Demo = maks 100 komentar unik per sumber (beberapa menit). Lengkap = maks 1.000 per sumber dengan pagination (YouTube `nextPageToken`, Bluesky `cursor`, Mastodon `max_id`, HN termasuk balasan). Tes krisis RAM: 3.124 item ter-crawl dalam 131 detik; klasifikasi ±2,4 detik/item di qwen2.5:14b (M4 Pro), jadi ±2 jam. Selama proses app mencegah Mac tidur. Kalau di chat pengguna menyebut "ribuan"/"lengkap", rencana otomatis memakai mode Lengkap.
 - **Data inti**: komentar yang isinya mirip digabung (“+N serupa”), YouTube berhenti lebih awal kalau komentar barunya sudah jenuh, batas komentar unik per sumber bisa diatur.
 - **Sumber**: YouTube (API key dari file konfigurasi lokal), Hacker News Comments, Bluesky, Mastodon, + berita acuan Google News EN/ID & HN Stories.
+- **Pemakaian per run**: dari klik Mulai analisis sampai selesai, app mencatat token Ollama (prompt + keluaran, per model) dan energi seluruh Mac (kWh, dari penghitung energi baterai MacBook lewat IOKit, tanpa sudo; diperbarui macOS ±1 menit sekali). Tampil di tab Metode; totalnya di Beranda.
 - **Auto-start layanan** saat app dibuka: Ollama (`/Applications/Ollama.app` atau `ollama serve`) dan n8n (lewat `restart_n8n.sh` di folder proyek: n8n lama milik proyek ini, termasuk yang menggantung, dimatikan dulu lalu dinyalakan ulang dengan `jalankan_n8n.sh`). Saat app ditutup, n8n yang dinyalakan app ikut dimatikan (dipaksa kalau 3 detik belum berhenti). Status tampil live di sidebar & beranda, log n8n bisa dilihat, model yang belum ada bisa diunduh dari app.
 - **Analisis baru untuk topik bebas**: topik, konteks, kata kunci EN/ID, kata filter judul, aspek (chip editor), sudut pandang, panduan sentimen, model, sumber & batas jumlah, tanggal mulai.
   - **Saran AI**: Ollama mengisi konteks, kata kunci, filter, dan 4 aspek dari topik.
@@ -50,6 +51,7 @@ Build di-cache di `~/Library/Caches/SentimenLab-build` (di luar iCloud). Ikon di
 | `Crawler.swift` | Crawler HN/Google News/YouTube, klasifikasi Ollama, saran AI |
 | `Pipeline.swift` | Runner progres live, penyimpanan riwayat, CSV |
 | `Services.swift` | Start & monitor Ollama, n8n, koneksi internet |
+| `Usage.swift` | Pencatat token (task-local per run) dan energi (IOKit AppleSmartBattery) |
 | `Support.swift` | Preferensi, API key (file lokal), HTTP retry, util teks/tanggal |
 | `Views/` | Beranda, form analisis, progres, dashboard, pengaturan, komponen |
 

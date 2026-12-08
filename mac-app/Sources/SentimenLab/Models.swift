@@ -385,6 +385,8 @@ struct RunRecord: Codable, Identifiable, Hashable {
     var status: RunStatus
     var ringkasan: RunSummary? = nil
     var pertanyaan: String? = nil
+    /// Token & energi dari "Mulai analisis" sampai selesai (nil untuk run sebelum 9 Des 2026 dan dataset impor).
+    var pemakaian: RunUsage? = nil
 
     var kode: String { id.kode }
     var komentar: [AnalyzedItem] { items.filter { $0.kategori == .komentar } }
