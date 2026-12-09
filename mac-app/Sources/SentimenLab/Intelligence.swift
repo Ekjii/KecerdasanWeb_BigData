@@ -155,16 +155,19 @@ enum Planner {
 // MARK: - Perangkum kesimpulan per sentimen
 
 enum Summarizer {
-    /// Model khusus "Menyusun kesimpulan" (dipakai kalau terpasang di Ollama, untuk semua topik), thinking dimatikan.
-    /// Benchmark 9 Des 2026 (evaluasi/kesimpulan/HASIL.md, run 363 item): qwen3.5:4b 28,7 dtk vs qwen2.5:14b 130,9 dtk,
-    /// tema lebih spesifik, 0 gagal dari 16 panggilan. gemma4:e4b (24,5 dtk) tidak dipakai: sekali mengulang terus 15 menit.
-    static let modelKesimpulan = "qwen3.5:4b"
+    /// Model "Menyusun kesimpulan" (dipakai kalau terpasang di Ollama, untuk semua topik), thinking dimatikan, urut prioritas.
+    /// 1. qwen3.5:4b-krisis-ram: qwen3.5:4b + LoRA, belajar dari gemma4:12b (evaluasi/kesimpulan/FINETUNE.md, 9 Des 2026).
+    ///    Di 2 run uji: komentar ganda antar tema 2 vs 17, cakupan 89% vs 85%, tema Positif tidak lagi berisi keluhan,
+    ///    kecepatan sama (±27 dtk).
+    /// 2. qwen3.5:4b: benchmark 9 Des 2026 (evaluasi/kesimpulan/HASIL.md, run 363 item): 28,7 dtk vs qwen2.5:14b 130,9 dtk.
+    static let kandidatKesimpulan = ["qwen3.5:4b-krisis-ram", "qwen3.5:4b"]
+    static var modelKesimpulan: String { kandidatKesimpulan[0] }
     /// Balasan normal ±250-750 token; batas ini hanya menghentikan model yang mengulang terus.
     static let batasToken = 3000
 
     struct Pilihan: Sendable { let model: String; let think: Bool? }
 
-    /// qwen3.5:4b kalau terpasang, selain itu model umum (config.model) seperti sebelumnya.
+    /// Kandidat pertama yang terpasang, selain itu model umum (config.model) seperti sebelumnya.
     static func pilihModel(config: RunConfig) async -> Pilihan {
         guard let url = try? Pref.ollamaEndpoint("/api/tags"),
               let (data, _) = try? await URLSession.shared.data(from: url),
@@ -172,7 +175,8 @@ enum Summarizer {
             return Pilihan(model: config.model, think: nil)
         }
         let names = Set(((json["models"] as? [[String: Any]]) ?? []).compactMap { $0["name"] as? String })
-        return names.contains(modelKesimpulan) ? Pilihan(model: modelKesimpulan, think: false) : Pilihan(model: config.model, think: nil)
+        if let m = kandidatKesimpulan.first(where: names.contains) { return Pilihan(model: m, think: false) }
+        return Pilihan(model: config.model, think: nil)
     }
 
     static func pick(_ items: [AnalyzedItem], max n: Int) -> [AnalyzedItem] {

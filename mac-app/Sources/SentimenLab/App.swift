@@ -106,6 +106,14 @@ final class AppModel: ObservableObject {
         guard !booted else { return }
         booted = true
         await services.bootstrap()
+        // Dibuka dengan argumen --mulai-preset-ram: langsung jalankan analisis preset Krisis RAM, sama persis dengan
+        // klik "Preset: Krisis RAM" lalu "Mulai" (hasilnya masuk riwayat seperti run biasa). Untuk run otomatis/terjadwal.
+        if ProcessInfo.processInfo.arguments.contains("--mulai-preset-ram") {
+            var c = RunConfig.krisisRAM
+            c.model = Pref.defaultModel
+            draft = c
+            startAnalysis()
+        }
     }
 
     func startAnalysis() {

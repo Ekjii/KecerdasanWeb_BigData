@@ -1,0 +1,26 @@
+# LoRA "Menyusun kesimpulan": qwen3.5:4b (basis mlx-community/Qwen3.5-4B-8bit) belajar meniru gemma4:12b (guru).
+# Dijalankan lewat latih.py (format prompt = Ollama think:false). iters diisi lanjut.sh (= 2 epoch data latih).
+model: /Users/xsmac/.cache/krisis-ram-ft/kesimpulan/base_qwen35_4b_8bit
+train: true
+data: /Users/xsmac/.cache/krisis-ram-ft/kesimpulan/data
+fine_tune_type: lora
+mask_prompt: true
+num_layers: 16
+batch_size: 1
+learning_rate: 5.0e-5
+lr_schedule:
+  name: cosine_decay
+  warmup: 20
+  arguments: [5.0e-5, 500, 5.0e-6]
+steps_per_report: 10
+steps_per_eval: 100
+val_batches: -1
+save_every: 100
+max_seq_length: 6144
+grad_checkpoint: true
+seed: 9
+adapter_path: /Users/xsmac/.cache/krisis-ram-ft/kesimpulan/adapter
+lora_parameters:
+  rank: 16
+  scale: 20.0
+  dropout: 0.05

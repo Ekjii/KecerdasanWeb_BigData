@@ -7,7 +7,7 @@ untuk **topik apa pun**. Metodenya sama dengan pipeline n8n tugas Krisis RAM.
 
 ## Fitur
 - **Mode chat (layar utama)**: tulis masalah yang mau dicari tahu → qwen2.5:14b memahami maksudnya dan membalas kartu “Maksud kamu: …” (topik, sudut pandang, aspek, kata kunci, sumber, rentang) → setelah kamu setujui (atau koreksi lewat chat) analisis langsung jalan → hasil tampil di chat (rasio %, kotak hijau = positif, putih = netral, merah = negatif) → bisa tanya lanjut, dijawab dari data hasil crawl.
-- **Kesimpulan per sentimen**: Ollama (`qwen3.5:4b` kalau terpasang, thinking dimatikan; selain itu model bawaan) mengelompokkan komentar tiap sentimen ke 2–5 tema (dengan jumlah komentar & contoh kutipan asli) + kesimpulan umum. Rasio dihitung dari komentar unik + komentar serupa yang digabung.
+- **Kesimpulan per sentimen**: Ollama (`qwen3.5:4b-krisis-ram` hasil fine-tune, lihat `evaluasi/kesimpulan/FINETUNE.md`; cadangan `qwen3.5:4b`, lalu model bawaan; thinking dimatikan) mengelompokkan komentar tiap sentimen ke 2–5 tema (dengan jumlah komentar & contoh kutipan asli) + kesimpulan umum. Rasio dihitung dari komentar unik + komentar serupa yang digabung.
 - **Jumlah data: Demo / Lengkap**: pilih di kartu "Maksud kamu…" atau form analisis. Demo = maks 100 komentar unik per sumber (beberapa menit). Lengkap = maks 1.000 per sumber dengan pagination (YouTube `nextPageToken`, Bluesky `cursor`, Mastodon `max_id`, HN termasuk balasan). Tes krisis RAM: 3.124 item ter-crawl dalam 131 detik; klasifikasi ±2,4 detik/item di qwen2.5:14b (M4 Pro), jadi ±2 jam. Selama proses app mencegah Mac tidur. Kalau di chat pengguna menyebut "ribuan"/"lengkap", rencana otomatis memakai mode Lengkap.
 - **Data inti**: komentar yang isinya mirip digabung (“+N serupa”), YouTube berhenti lebih awal kalau komentar barunya sudah jenuh, batas komentar unik per sumber bisa diatur.
 - **Sumber**: YouTube (API key dari file konfigurasi lokal), Hacker News Comments, Bluesky, Mastodon, + berita acuan Google News EN/ID & HN Stories.
@@ -43,6 +43,9 @@ open "/Applications/Sentimen Lab.app"
 ```
 Hasil build ditaruh di `/Applications` (di luar iCloud, karena metadata iCloud membuat codesign gagal), jadi bisa dibuka lewat Spotlight/Launchpad.
 Build di-cache di `~/Library/Caches/SentimenLab-build` (di luar iCloud). Ikon dibuat oleh `Resources/make_icon.swift`.
+
+Untuk run otomatis tanpa klik: `open -a "Sentimen Lab" --args --mulai-preset-ram`. Begitu Ollama dan n8n siap, app langsung
+menjalankan analisis preset Krisis RAM, sama seperti klik "Preset: Krisis RAM" lalu "Mulai". Hasilnya masuk riwayat.
 
 ## Struktur kode
 | File | Isi |

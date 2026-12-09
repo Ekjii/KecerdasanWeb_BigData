@@ -1,0 +1,50 @@
+{
+    "adapter_path": "/Users/xsmac/.cache/krisis-ram-ft/kesimpulan/adapter",
+    "batch_size": 1,
+    "clear_cache_threshold": 0,
+    "config": "/Users/xsmac/Library/Mobile Documents/com~apple~CloudDocs/ITS/S9/KecerdasanWeb_BigData/evaluasi/kesimpulan/skrip/lora_kesimpulan.yaml",
+    "data": "/Users/xsmac/.cache/krisis-ram-ft/kesimpulan/data",
+    "fine_tune_type": "lora",
+    "grad_accumulation_steps": 1,
+    "grad_checkpoint": true,
+    "iters": 494,
+    "learning_rate": 5e-05,
+    "lora_parameters": {
+        "rank": 16,
+        "scale": 20.0,
+        "dropout": 0.05
+    },
+    "lr_schedule": {
+        "name": "cosine_decay",
+        "warmup": 20,
+        "arguments": [
+            5e-05,
+            500,
+            5e-06
+        ]
+    },
+    "mask_prompt": true,
+    "max_seq_length": 6144,
+    "model": "/Users/xsmac/.cache/krisis-ram-ft/kesimpulan/base_qwen35_4b_8bit",
+    "num_layers": 16,
+    "optimizer": "adam",
+    "optimizer_config": {
+        "adam": {},
+        "adamw": {},
+        "muon": {},
+        "sgd": {},
+        "adafactor": {}
+    },
+    "project_name": null,
+    "report_to": null,
+    "resume_adapter_file": null,
+    "save_every": 100,
+    "seed": 9,
+    "steps_per_eval": 100,
+    "steps_per_report": 10,
+    "test": false,
+    "test_batches": 500,
+    "train": true,
+    "trust_remote_code": false,
+    "val_batches": -1
+}

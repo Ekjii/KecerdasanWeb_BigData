@@ -217,7 +217,7 @@ struct ConclusionTab: View {
             Image(systemName: "text.alignleft").font(.title2).foregroundStyle(.secondary)
             VStack(alignment: .leading, spacing: 3) {
                 Text("Kesimpulan AI belum dibuat").font(.headline)
-                Text(store.summarizing[run.id] ?? "Ollama akan merangkum alasan di balik tiap sentimen (±30 detik dengan qwen3.5:4b, ±2 menit dengan model 14B).")
+                Text(store.summarizing[run.id] ?? "Ollama akan merangkum alasan di balik tiap sentimen (±30 detik dengan qwen3.5:4b-krisis-ram, ±2 menit dengan model 14B).")
                     .font(.callout).foregroundStyle(.secondary)
             }
             Spacer()

@@ -71,14 +71,15 @@ private struct OllamaSettings: View {
                 }
                 .onChange(of: defaultModel) { _, new in model.draft.model = new }
                 .onAppear { if Classifier.spesialisKrisisRAM.contains(defaultModel) { defaultModel = Pref.defaultModel } }
-                Text("Dipakai untuk chat dan klasifikasi topik selain Krisis RAM. Kesimpulan memakai qwen3.5:4b kalau terpasang.")
+                Text("Dipakai untuk chat dan klasifikasi topik selain Krisis RAM. Kesimpulan memakai qwen3.5:4b-krisis-ram (fine-tune) atau qwen3.5:4b kalau terpasang.")
                     .font(.caption).foregroundStyle(.secondary)
             }
             Section {
                 modelOtomatis("Penilai sentimen Krisis RAM", Classifier.spesialisKrisisRAM[0],
                               cadangan: Classifier.spesialisKrisisRAM.dropFirst().first(where: services.models.contains) ?? "qwen2.5:14b")
                 modelOtomatis("Peringkas komentar panjang", Classifier.modelPeringkas, cadangan: defaultModel)
-                modelOtomatis("Penyusun kesimpulan", Summarizer.modelKesimpulan, cadangan: defaultModel)
+                modelOtomatis("Penyusun kesimpulan", Summarizer.modelKesimpulan,
+                              cadangan: Summarizer.kandidatKesimpulan.dropFirst().first(where: services.models.contains) ?? defaultModel)
             } header: {
                 Text("Model otomatis")
             } footer: {

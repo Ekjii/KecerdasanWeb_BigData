@@ -1,0 +1,21 @@
+qwen3.5:4b {'detik_muat': 1.6, 'detik_per_sentimen': 24.3, 'detik_umum': 2.4, 'detik_total': 26.7}
+qwen3.5:4b-krisis-ram {'detik_muat': 0.8, 'detik_per_sentimen': 24.5, 'detik_umum': 2.0, 'detik_total': 26.5}
+qwen3.5:4b {'detik_muat': 0.7, 'detik_per_sentimen': 24.5, 'detik_umum': 2.5, 'detik_total': 27.0}
+qwen3.5:4b-krisis-ram {'detik_muat': 0.9, 'detik_per_sentimen': 25.6, 'detik_umum': 2.3, 'detik_total': 27.9}
+bench_0D1B5767.json Positif: R1=qwen3.5:4b R2=qwen3.5:4b-krisis-ram → R2
+bench_0D1B5767.json Positif: R1=qwen3.5:4b-krisis-ram R2=qwen3.5:4b → R2
+bench_0D1B5767.json Netral: R1=qwen3.5:4b R2=qwen3.5:4b-krisis-ram → R2
+bench_0D1B5767.json Netral: R1=qwen3.5:4b-krisis-ram R2=qwen3.5:4b → R2
+bench_0D1B5767.json Negatif: R1=qwen3.5:4b R2=qwen3.5:4b-krisis-ram → R2
+bench_0D1B5767.json Negatif: R1=qwen3.5:4b-krisis-ram R2=qwen3.5:4b → R2
+bench_8772F24C.json Positif: R1=qwen3.5:4b R2=qwen3.5:4b-krisis-ram → R2
+bench_8772F24C.json Positif: R1=qwen3.5:4b-krisis-ram R2=qwen3.5:4b → R2
+bench_8772F24C.json Netral: R1=qwen3.5:4b R2=qwen3.5:4b-krisis-ram → R2
+bench_8772F24C.json Netral: R1=qwen3.5:4b-krisis-ram R2=qwen3.5:4b → R2
+bench_8772F24C.json Negatif: R1=qwen3.5:4b R2=qwen3.5:4b-krisis-ram → R2
+bench_8772F24C.json Negatif: R1=qwen3.5:4b-krisis-ram R2=qwen3.5:4b → R2
+
+qwen3.5:4b: waktu total [26.7, 27.0] dtk | gagal 0 | tema rata2 3.7 | tema 2-5 100% | cakupan 85% | nomor ganda 17 | di luar 0 | judul >6 kata 0 | juri 6.0
+qwen3.5:4b-krisis-ram: waktu total [26.5, 27.9] dtk | gagal 0 | tema rata2 4.2 | tema 2-5 100% | cakupan 89% | nomor ganda 2 | di luar 0 | judul >6 kata 0 | juri 6.0
+
+[exited with code 0]

@@ -1,0 +1,12 @@
+train 247, valid 31
+[07:50:19] training LoRA: 247 contoh latih, 494 iterasi (2 epoch)
+[09:30:04] training selesai
+[09:30:04] fuse (dequantize ke bf16)
+426 tensor → hf
+[09:30:41] ollama create qwen3.5:4b-krisis-ram (nvfp4)
+importing config tokenizer_config.json 
+writing manifest for qwen3.5:4b-krisis-ram 
+successfully imported qwen3.5:4b-krisis-ram with 429 layers 
+[09:31:27] benchmark run uji
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 500: Internal Server Error
