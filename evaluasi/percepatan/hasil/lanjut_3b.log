@@ -1,0 +1,49 @@
+[21:00:25] fuse
+Loading pretrained model
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 2872.81it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[21:00:32] konversi GGUF
+1/434 blk.0.attn_k.weight
+41/434 blk.16.attn_k.weight
+81/434 blk.11.attn_v.bias
+121/434 blk.13.attn_v.bias
+161/434 blk.5.attn_norm.weight
+201/434 blk.19.ffn_up.weight
+241/434 blk.30.ffn_down.weight
+281/434 blk.25.attn_k.weight
+321/434 blk.29.attn_v.bias
+361/434 blk.8.attn_v.weight
+401/434 blk.32.attn_q.bias
+selesai 434 tensor
+-rw-r--r--@ 1 xsmac  staff   3.1G Dec  9 21:00 judge3b.gguf
+writing manifest [K
+success [K[?25h[?2026l
+[21:01:01] model dibuat
+{"item": 400, "dtk_total": 115.885, "dtk_per_item": 0.29, "judge_prompt_tok_rata": 509.105, "judge_output_tok_rata": 27.755, "judge_prompt_dtk_rata": 0.169, "judge_output_dtk_rata": 0.945, "judge_total_dtk_rata": 1.156, "ringkas_panggilan": 0, "ringkas_total_dtk_rata": 0}
+{"item": 381, "dtk_total": 105.348, "dtk_per_item": 0.277, "judge_prompt_tok_rata": 495.451, "judge_output_tok_rata": 27.685, "judge_prompt_dtk_rata": 0.153, "judge_output_dtk_rata": 0.905, "judge_total_dtk_rata": 1.1, "ringkas_panggilan": 0, "ringkas_total_dtk_rata": 0}
+v4 sendiri : macroF1 83.4 acc 84.5 kappa 0.733 recall Pos 72.1 (n=323)
+3B sendiri : macroF1 85.8 acc 87.3 kappa 0.779 recall Pos 76.7; sama dgn v4 di run: 324/381
+
+kelas yang boleh diputus 3B | ambang | dioper uji/run | macroF1 | acc | rec Pos | sama v4 (run) | lolos
+Neg         |   0.5 |   46% /   42% |  85.0 |  87.3 |  69.8 |  91.9% | -
+Neg         |   0.8 |   60% /   50% |  85.5 |  87.0 |  72.1 |  96.3% | -
+Neg         |   0.9 |   71% /   57% |  84.6 |  85.8 |  72.1 |  98.4% | YA
+Neg         |  0.95 |   82% /   76% |  83.9 |  84.8 |  72.1 |  99.2% | YA
+Neg         |  0.98 |   98% /   96% |  83.4 |  84.5 |  72.1 | 100.0% | YA
+Neg         |  0.99 |  100% /  100% |  83.4 |  84.5 |  72.1 | 100.0% | YA
+Neg         | 0.995 |  100% /  100% |  83.4 |  84.5 |  72.1 | 100.0% | YA
+Neg+Net     |   0.5 |   16% /   14% |  84.3 |  86.7 |  67.4 |  88.7% | -
+Neg+Net     |   0.8 |   46% /   35% |  85.7 |  87.3 |  72.1 |  95.3% | -
+Neg+Net     |   0.9 |   64% /   48% |  84.6 |  85.8 |  72.1 |  98.2% | YA
+Neg+Net     |  0.95 |   81% /   73% |  83.9 |  84.8 |  72.1 |  99.0% | YA
+Neg+Net     |  0.98 |   98% /   95% |  83.4 |  84.5 |  72.1 | 100.0% | YA
+Neg+Net     |  0.99 |  100% /  100% |  83.4 |  84.5 |  72.1 | 100.0% | YA
+Neg+Net     | 0.995 |  100% /  100% |  83.4 |  84.5 |  72.1 | 100.0% | YA
+Pos+Net+Neg |   0.5 |    5% /    4% |  86.0 |  87.3 |  76.7 |  86.1% | -
+Pos+Net+Neg |   0.8 |   40% /   31% |  85.7 |  87.3 |  72.1 |  94.8% | -
+Pos+Net+Neg |   0.9 |   63% /   47% |  84.6 |  85.8 |  72.1 |  98.2% | YA
+Pos+Net+Neg |  0.95 |   81% /   73% |  83.9 |  84.8 |  72.1 |  99.0% | YA
+Pos+Net+Neg |  0.98 |   98% /   95% |  83.4 |  84.5 |  72.1 | 100.0% | YA
+Pos+Net+Neg |  0.99 |  100% /  100% |  83.4 |  84.5 |  72.1 | 100.0% | YA
+Pos+Net+Neg | 0.995 |  100% /  100% |  83.4 |  84.5 |  72.1 | 100.0% | YA
+[21:04:56] SELESAI

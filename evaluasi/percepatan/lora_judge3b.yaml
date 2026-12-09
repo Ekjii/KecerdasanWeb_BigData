@@ -1,0 +1,25 @@
+model: mlx-community/Qwen2.5-3B-Instruct-bf16
+train: true
+data: /Users/xsmac/.cache/krisis-ram-ft/data_judge3b
+fine_tune_type: lora
+mask_prompt: true
+num_layers: 24
+batch_size: 4
+iters: 700
+learning_rate: 5.0e-5
+lr_schedule:
+  name: cosine_decay
+  warmup: 40
+  arguments: [5.0e-5, 700, 5.0e-7]
+steps_per_report: 20
+steps_per_eval: 200
+val_batches: 16
+save_every: 200
+max_seq_length: 1280
+grad_checkpoint: false
+seed: 33
+adapter_path: /Users/xsmac/.cache/krisis-ram-ft/adapter_judge3b
+lora_parameters:
+  rank: 16
+  scale: 20.0
+  dropout: 0.05
