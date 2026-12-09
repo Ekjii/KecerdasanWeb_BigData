@@ -1,0 +1,2820 @@
+{
+ "args": {
+  "set": "run",
+  "judge": "qwen2.5:14b-krisis-ram-v4",
+  "ringkas": "par",
+  "conc": 4,
+  "format": "json",
+  "sp": "app",
+  "batas": 120,
+  "logprobs": false,
+  "cascade": "",
+  "ambang": 0.9,
+  "kelas": "Negatif,Netral",
+  "judge_url": "",
+  "out": "hasil/spec_pembanding_ollama.json"
+ },
+ "ringkasan": {
+  "item": 120,
+  "dtk_total": 184.47080516815186,
+  "dtk_per_item": 1.5372567097345988,
+  "judge_prompt_tok_rata": 521.1416666666667,
+  "judge_output_tok_rata": 27.9,
+  "judge_prompt_dtk_rata": 1.2595323749833334,
+  "judge_output_dtk_rata": 4.566037033325,
+  "judge_total_dtk_rata": 6.126308480916666,
+  "draft_diterima": 0.0,
+  "prompt_tok_dari_cache_rata": 0.0,
+  "dioper_ke_besar": 0,
+  "ringkas_panggilan": 78,
+  "ringkas_total_dtk_rata": 2.9179282900897436
+ },
+ "pred": {
+  "hn_c_49354830": {
+   "sentimen": "Netral",
+   "aspek_utama": "Performa/Teknis",
+   "relevan": true
+  },
+  "hn_c_49356978": {
+   "sentimen": "Netral",
+   "aspek_utama": "Stok & Suplai",
+   "relevan": true
+  },
+  "hn_c_49353778": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Stok & Suplai",
+   "relevan": true
+  },
+  "hn_c_49354113": {
+   "sentimen": "Netral",
+   "aspek_utama": "Performa/Teknis",
+   "relevan": true
+  },
+  "hn_c_49354668": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "hn_c_49356285": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "hn_c_49363792": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "hn_c_48237492": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Stok & Suplai",
+   "relevan": true
+  },
+  "hn_c_48243685": {
+   "sentimen": "Netral",
+   "aspek_utama": "Stok & Suplai",
+   "relevan": true
+  },
+  "hn_c_48240215": {
+   "sentimen": "Netral",
+   "aspek_utama": "Dampak AI/HBM",
+   "relevan": true
+  },
+  "hn_c_48253213": {
+   "sentimen": "Netral",
+   "aspek_utama": "Dampak AI/HBM",
+   "relevan": true
+  },
+  "hn_c_48237812": {
+   "sentimen": "Positif",
+   "aspek_utama": "Dampak AI/HBM",
+   "relevan": true
+  },
+  "hn_c_48240933": {
+   "sentimen": "Netral",
+   "aspek_utama": "Performa/Teknis",
+   "relevan": true
+  },
+  "hn_c_48245931": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "hn_c_46144513": {
+   "sentimen": "Netral",
+   "aspek_utama": "Performa/Teknis",
+   "relevan": true
+  },
+  "hn_c_46146734": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "hn_c_46146716": {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "hn_c_46144817": {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "hn_c_46145253": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "hn_c_46145214": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Stok & Suplai",
+   "relevan": true
+  },
+  "hn_c_46151697": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "hn_c_46013618": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Stok & Suplai",
+   "relevan": true
+  },
+  "hn_c_46014234": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "hn_c_46014823": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Dampak AI/HBM",
+   "relevan": true
+  },
+  "hn_c_46015196": {
+   "sentimen": "Netral",
+   "aspek_utama": "Dampak AI/HBM",
+   "relevan": true
+  },
+  "hn_c_46015841": {
+   "sentimen": "Netral",
+   "aspek_utama": "Dampak AI/HBM",
+   "relevan": true
+  },
+  "hn_c_46013989": {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "hn_c_46018985": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "hn_c_47830260": {
+   "sentimen": "Netral",
+   "aspek_utama": "Dampak AI/HBM",
+   "relevan": true
+  },
+  "hn_c_47831065": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "hn_c_47830256": {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "hn_c_47832288": {
+   "sentimen": "Netral",
+   "aspek_utama": "Dampak AI/HBM",
+   "relevan": true
+  },
+  "hn_c_47832324": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "hn_c_47830792": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "hn_c_47830542": {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "relevan": false
+  },
+  "hn_c_46039876": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "hn_c_46040275": {
+   "sentimen": "Netral",
+   "aspek_utama": "Stok & Suplai",
+   "relevan": true
+  },
+  "hn_c_46041095": {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "hn_c_46045448": {
+   "sentimen": "Netral",
+   "aspek_utama": "Performa/Teknis",
+   "relevan": true
+  },
+  "hn_c_46049374": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "hn_c_46042355": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "hn_c_46042992": {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "hn_c_46152225": {
+   "sentimen": "Netral",
+   "aspek_utama": "Performa/Teknis",
+   "relevan": true
+  },
+  "hn_c_46152338": {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "hn_c_46152226": {
+   "sentimen": "Positif",
+   "aspek_utama": "Dampak AI/HBM",
+   "relevan": true
+  },
+  "hn_c_46152419": {
+   "sentimen": "Netral",
+   "aspek_utama": "Stok & Suplai",
+   "relevan": true
+  },
+  "hn_c_46152666": {
+   "sentimen": "Netral",
+   "aspek_utama": "Dampak AI/HBM",
+   "relevan": true
+  },
+  "hn_c_46152343": {
+   "sentimen": "Netral",
+   "aspek_utama": "Stok & Suplai",
+   "relevan": true
+  },
+  "hn_c_46152803": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "hn_c_50504433": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "hn_c_50505428": {
+   "sentimen": "Netral",
+   "aspek_utama": "Stok & Suplai",
+   "relevan": true
+  },
+  "hn_c_50506975": {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "hn_c_50505332": {
+   "sentimen": "Positif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "hn_c_50505269": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "hn_c_50504565": {
+   "sentimen": "Netral",
+   "aspek_utama": "Stok & Suplai",
+   "relevan": true
+  },
+  "hn_c_50504562": {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "hn_c_47296614": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "hn_c_47297047": {
+   "sentimen": "Netral",
+   "aspek_utama": "Stok & Suplai",
+   "relevan": true
+  },
+  "hn_c_47298623": {
+   "sentimen": "Netral",
+   "aspek_utama": "Stok & Suplai",
+   "relevan": true
+  },
+  "hn_c_47296728": {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "hn_c_47297933": {
+   "sentimen": "Netral",
+   "aspek_utama": "Stok & Suplai",
+   "relevan": true
+  },
+  "hn_c_47297155": {
+   "sentimen": "Netral",
+   "aspek_utama": "Dampak AI/HBM",
+   "relevan": true
+  },
+  "hn_c_47296919": {
+   "sentimen": "Netral",
+   "aspek_utama": "Stok & Suplai",
+   "relevan": true
+  },
+  "hn_c_48720362": {
+   "sentimen": "Netral",
+   "aspek_utama": "Stok & Suplai",
+   "relevan": true
+  },
+  "hn_c_48719109": {
+   "sentimen": "Netral",
+   "aspek_utama": "Stok & Suplai",
+   "relevan": true
+  },
+  "hn_c_48719052": {
+   "sentimen": "Netral",
+   "aspek_utama": "Stok & Suplai",
+   "relevan": true
+  },
+  "hn_c_48719603": {
+   "sentimen": "Netral",
+   "aspek_utama": "Stok & Suplai",
+   "relevan": true
+  },
+  "hn_c_48719059": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Stok & Suplai",
+   "relevan": true
+  },
+  "hn_c_48719086": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Stok & Suplai",
+   "relevan": true
+  },
+  "hn_c_48719530": {
+   "sentimen": "Positif",
+   "aspek_utama": "Stok & Suplai",
+   "relevan": true
+  },
+  "hn_c_50041015": {
+   "sentimen": "Netral",
+   "aspek_utama": "Stok & Suplai",
+   "relevan": true
+  },
+  "hn_c_50043856": {
+   "sentimen": "Netral",
+   "aspek_utama": "Stok & Suplai",
+   "relevan": true
+  },
+  "hn_c_50042946": {
+   "sentimen": "Positif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "hn_c_50044196": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Dampak AI/HBM",
+   "relevan": true
+  },
+  "hn_c_50047600": {
+   "sentimen": "Positif",
+   "aspek_utama": "Stok & Suplai",
+   "relevan": true
+  },
+  "hn_c_50047009": {
+   "sentimen": "Positif",
+   "aspek_utama": "Stok & Suplai",
+   "relevan": true
+  },
+  "hn_c_50040919": {
+   "sentimen": "Netral",
+   "aspek_utama": "Stok & Suplai",
+   "relevan": true
+  },
+  "hn_c_47173725": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Stok & Suplai",
+   "relevan": true
+  },
+  "hn_c_47174260": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "hn_c_47177807": {
+   "sentimen": "Netral",
+   "aspek_utama": "Dampak AI/HBM",
+   "relevan": true
+  },
+  "yt_UgwbYH38G1EvXkLf_Th4AaABAg": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "yt_UgztKPHaast14jZUIv94AaABAg": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Dampak AI/HBM",
+   "relevan": true
+  },
+  "yt_UgyXtyJr0No-2gBf3uR4AaABAg": {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "relevan": false
+  },
+  "yt_UgwTNuKE4OrGSrWhV9Z4AaABAg": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "yt_UgwZ3RoZ8rkGGDvTDeF4AaABAg": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "yt_Ugw2RRtEZwq8ZymbjuZ4AaABAg": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "yt_UgzlbFT9_iQHYrad9-V4AaABAg": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "yt_Ugxq9vIpo4u2kcGcD-t4AaABAg": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "yt_UgxZcfS74IveXEPfuW94AaABAg": {
+   "sentimen": "Positif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "yt_Ugzn4mdA0cVwBqElMux4AaABAg": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "yt_UgyDItV7LtvkKbtSTAt4AaABAg": {
+   "sentimen": "Positif",
+   "aspek_utama": "Stok & Suplai",
+   "relevan": true
+  },
+  "yt_UgxB0b9lOSMfci7T-eR4AaABAg": {
+   "sentimen": "Netral",
+   "aspek_utama": "Dampak AI/HBM",
+   "relevan": true
+  },
+  "yt_UgypIL68B56EQc7qiAp4AaABAg": {
+   "sentimen": "Netral",
+   "aspek_utama": "Dampak AI/HBM",
+   "relevan": true
+  },
+  "yt_UgyKXlSkHQj5HvUHDaF4AaABAg": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "yt_UgzEbfroDZ14knRuKT94AaABAg": {
+   "sentimen": "Positif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "yt_Ugzq1hE1PqW_aIWit614AaABAg": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "yt_Ugzz7mLxvHvsoDxU9Cl4AaABAg": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "yt_UgwnCjkJDvcbTcpF2Cl4AaABAg": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Stok & Suplai",
+   "relevan": true
+  },
+  "yt_UgyK2fWcwvSIuvHP5c14AaABAg": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "yt_Ugwj_ntpOuHAOVxvvwx4AaABAg": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Stok & Suplai",
+   "relevan": true
+  },
+  "yt_UgzJ2U06xw7CTOtkD8Z4AaABAg": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Stok & Suplai",
+   "relevan": true
+  },
+  "yt_Ugx0YGpirOUh4qZ6xtJ4AaABAg": {
+   "sentimen": "Netral",
+   "aspek_utama": "Stok & Suplai",
+   "relevan": true
+  },
+  "yt_UgwlJTDSfB_20tBzyRJ4AaABAg": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "yt_UgxfrKeYpNC0rB4DyHl4AaABAg": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "yt_UgxaD7u-OW2f1Z_XqTZ4AaABAg": {
+   "sentimen": "Positif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "yt_UgxwrNjnfDFPQZ2NhyZ4AaABAg": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "yt_UgwCjOBT47fEkZ2STEl4AaABAg": {
+   "sentimen": "Positif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "yt_UgzzFzVFFX-liHLbNrV4AaABAg": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "yt_Ugyin6vALsiqU-m7J_x4AaABAg": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "yt_UgzZ7s7CFq3iGaCplg14AaABAg": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "yt_Ugz_dxq_9osPqcV4CaN4AaABAg": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "yt_Ugy2rZolJQH7D3Rm4jV4AaABAg": {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "yt_UgxZmpDD3YXLk2aPdQd4AaABAg": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "yt_Ugw6FQvp05fbNTerU5d4AaABAg": {
+   "sentimen": "Positif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "yt_UgxSfNALgZeOzG151HR4AaABAg": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "yt_Ugz7SqtnxQt7qDxdx894AaABAg": {
+   "sentimen": "Positif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "yt_UgwogCdTkva1hp6euIl4AaABAg": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "yt_UgygLRihOjoWxwie3Gd4AaABAg": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "yt_UgyUah7KpaDr_VxZxpx4AaABAg": {
+   "sentimen": "Netral",
+   "aspek_utama": "Harga",
+   "relevan": true
+  },
+  "yt_UgyByDX3YBxe6gnoHmR4AaABAg": {
+   "sentimen": "Negatif",
+   "aspek_utama": "Harga",
+   "relevan": true
+  }
+ },
+ "stat": {
+  "hn_c_49354830": {
+   "judge": {
+    "prompt_eval_count": 521,
+    "prompt_eval_duration": 6146373000,
+    "eval_count": 29,
+    "eval_duration": 3921097000,
+    "total_duration": 13894508167,
+    "load_duration": 3860709,
+    "wall": 13.89636492729187
+   },
+   "ringkas": {
+    "prompt_eval_count": 193,
+    "prompt_eval_duration": 2582690000,
+    "eval_count": 17,
+    "eval_duration": 2774441000,
+    "total_duration": 5956420834,
+    "load_duration": 3293584,
+    "wall": 5.958249092102051
+   },
+   "item_dtk": 13.899533987045288
+  },
+  "hn_c_49356978": {
+   "judge": {
+    "prompt_eval_count": 515,
+    "prompt_eval_duration": 3820446000,
+    "eval_count": 30,
+    "eval_duration": 9824031000,
+    "total_duration": 13651182250,
+    "load_duration": 3414833,
+    "wall": 13.653314113616943
+   },
+   "ringkas": {
+    "prompt_eval_count": 187,
+    "prompt_eval_duration": 594326000,
+    "eval_count": 27,
+    "eval_duration": 7756694000,
+    "total_duration": 8355565625,
+    "load_duration": 1323417,
+    "wall": 8.357872724533081
+   },
+   "item_dtk": 13.656026124954224
+  },
+  "hn_c_49353778": {
+   "judge": {
+    "prompt_eval_count": 700,
+    "prompt_eval_duration": 4662032000,
+    "eval_count": 30,
+    "eval_duration": 4618090000,
+    "total_duration": 16257791709,
+    "load_duration": 2147750,
+    "wall": 16.260505199432373
+   },
+   "ringkas": {
+    "prompt_eval_count": 438,
+    "prompt_eval_duration": 2582491000,
+    "eval_count": 25,
+    "eval_duration": 4985946000,
+    "total_duration": 8167332334,
+    "load_duration": 3360042,
+    "wall": 8.170209169387817
+   },
+   "item_dtk": 16.262617111206055
+  },
+  "hn_c_49354113": {
+   "judge": {
+    "prompt_eval_count": 483,
+    "prompt_eval_duration": 6971098000,
+    "eval_count": 29,
+    "eval_duration": 6673376000,
+    "total_duration": 13650829667,
+    "load_duration": 3310167,
+    "wall": 13.652396202087402
+   },
+   "ringkas": {
+    "prompt_eval_count": 156,
+    "prompt_eval_duration": 2582814000,
+    "eval_count": 24,
+    "eval_duration": 4855168000,
+    "total_duration": 8036778417,
+    "load_duration": 3489958,
+    "wall": 8.038424253463745
+   },
+   "item_dtk": 13.655826807022095
+  },
+  "hn_c_49354668": {
+   "judge": {
+    "prompt_eval_count": 482,
+    "prompt_eval_duration": 2245556000,
+    "eval_count": 26,
+    "eval_duration": 3216335000,
+    "total_duration": 5709887208,
+    "load_duration": 463958,
+    "wall": 5.712029933929443
+   },
+   "ringkas": {
+    "prompt_eval_count": 154,
+    "prompt_eval_duration": 560264000,
+    "eval_count": 16,
+    "eval_duration": 2480909000,
+    "total_duration": 3044828834,
+    "load_duration": 471584,
+    "wall": 3.047118902206421
+   },
+   "item_dtk": 5.712671995162964
+  },
+  "hn_c_49356285": {
+   "judge": {
+    "prompt_eval_count": 529,
+    "prompt_eval_duration": 2245579000,
+    "eval_count": 26,
+    "eval_duration": 3216357000,
+    "total_duration": 5709801625,
+    "load_duration": 729959,
+    "wall": 5.711320877075195
+   },
+   "ringkas": {
+    "prompt_eval_count": 201,
+    "prompt_eval_duration": 560283000,
+    "eval_count": 18,
+    "eval_duration": 2797696000,
+    "total_duration": 3361734458,
+    "load_duration": 746875,
+    "wall": 3.363213062286377
+   },
+   "item_dtk": 5.713188886642456
+  },
+  "hn_c_49363792": {
+   "judge": {
+    "prompt_eval_count": 518,
+    "prompt_eval_duration": 2245483000,
+    "eval_count": 26,
+    "eval_duration": 3216361000,
+    "total_duration": 5467248417,
+    "load_duration": 335167,
+    "wall": 5.469583034515381
+   },
+   "ringkas": {
+    "prompt_eval_count": 190,
+    "prompt_eval_duration": 695080000,
+    "eval_count": 25,
+    "eval_duration": 2913933000,
+    "total_duration": 3930551250,
+    "load_duration": 441458,
+    "wall": 3.9320449829101562
+   },
+   "item_dtk": 5.470807075500488
+  },
+  "hn_c_48237492": {
+   "judge": {
+    "prompt_eval_count": 542,
+    "prompt_eval_duration": 1112847000,
+    "eval_count": 30,
+    "eval_duration": 5932571000,
+    "total_duration": 7159733000,
+    "load_duration": 561625,
+    "wall": 7.16082501411438
+   },
+   "ringkas": {
+    "prompt_eval_count": 216,
+    "prompt_eval_duration": 406440000,
+    "eval_count": 20,
+    "eval_duration": 1565356000,
+    "total_duration": 2004530334,
+    "load_duration": 1375417,
+    "wall": 2.0060510635375977
+   },
+   "item_dtk": 7.161432266235352
+  },
+  "hn_c_48243685": {
+   "judge": {
+    "prompt_eval_count": 533,
+    "prompt_eval_duration": 3333302000,
+    "eval_count": 30,
+    "eval_duration": 3562181000,
+    "total_duration": 7138418708,
+    "load_duration": 516666,
+    "wall": 7.140256881713867
+   },
+   "ringkas": {
+    "prompt_eval_count": 207,
+    "prompt_eval_duration": 994815000,
+    "eval_count": 32,
+    "eval_duration": 4278992000,
+    "total_duration": 5277481500,
+    "load_duration": 504084,
+    "wall": 5.2801830768585205
+   },
+   "item_dtk": 7.142178773880005
+  },
+  "hn_c_48240215": {
+   "judge": {
+    "prompt_eval_count": 459,
+    "prompt_eval_duration": 3333274000,
+    "eval_count": 30,
+    "eval_duration": 3562154000,
+    "total_duration": 7138022750,
+    "load_duration": 592292,
+    "wall": 7.139606952667236
+   },
+   "ringkas": null,
+   "item_dtk": 7.140588045120239
+  },
+  "hn_c_48253213": {
+   "judge": {
+    "prompt_eval_count": 679,
+    "prompt_eval_duration": 3333301000,
+    "eval_count": 30,
+    "eval_duration": 3562166000,
+    "total_duration": 7137981916,
+    "load_duration": 654125,
+    "wall": 7.13964581489563
+   },
+   "ringkas": {
+    "prompt_eval_count": 353,
+    "prompt_eval_duration": 994852000,
+    "eval_count": 19,
+    "eval_duration": 2770998000,
+    "total_duration": 3769323208,
+    "load_duration": 431625,
+    "wall": 3.7705070972442627
+   },
+   "item_dtk": 7.14186692237854
+  },
+  "hn_c_48237812": {
+   "judge": {
+    "prompt_eval_count": 551,
+    "prompt_eval_duration": 1104909000,
+    "eval_count": 31,
+    "eval_duration": 5132319000,
+    "total_duration": 6328147334,
+    "load_duration": 450459,
+    "wall": 6.329647064208984
+   },
+   "ringkas": {
+    "prompt_eval_count": 226,
+    "prompt_eval_duration": 468968000,
+    "eval_count": 26,
+    "eval_duration": 1685510000,
+    "total_duration": 2203319333,
+    "load_duration": 533875,
+    "wall": 2.205195188522339
+   },
+   "item_dtk": 6.330151081085205
+  },
+  "hn_c_48240933": {
+   "judge": {
+    "prompt_eval_count": 536,
+    "prompt_eval_duration": 2420456000,
+    "eval_count": 29,
+    "eval_duration": 4775665000,
+    "total_duration": 7450007125,
+    "load_duration": 799416,
+    "wall": 7.452958345413208
+   },
+   "ringkas": {
+    "prompt_eval_count": 210,
+    "prompt_eval_duration": 1208672000,
+    "eval_count": 13,
+    "eval_duration": 1489243000,
+    "total_duration": 2701416834,
+    "load_duration": 807667,
+    "wall": 2.7048001289367676
+   },
+   "item_dtk": 7.453734874725342
+  },
+  "hn_c_48245931": {
+   "judge": {
+    "prompt_eval_count": 521,
+    "prompt_eval_duration": 2420476000,
+    "eval_count": 26,
+    "eval_duration": 3533923000,
+    "total_duration": 6208069791,
+    "load_duration": 1693666,
+    "wall": 6.210409879684448
+   },
+   "ringkas": {
+    "prompt_eval_count": 195,
+    "prompt_eval_duration": 1208627000,
+    "eval_count": 18,
+    "eval_duration": 1979543000,
+    "total_duration": 3191654708,
+    "load_duration": 579416,
+    "wall": 3.194091796875
+   },
+   "item_dtk": 6.211085796356201
+  },
+  "hn_c_46144513": {
+   "judge": {
+    "prompt_eval_count": 499,
+    "prompt_eval_duration": 2420464000,
+    "eval_count": 29,
+    "eval_duration": 4775709000,
+    "total_duration": 7449609792,
+    "load_duration": 831167,
+    "wall": 7.450788974761963
+   },
+   "ringkas": {
+    "prompt_eval_count": 172,
+    "prompt_eval_duration": 1208705000,
+    "eval_count": 39,
+    "eval_duration": 4700037000,
+    "total_duration": 5911985834,
+    "load_duration": 1076500,
+    "wall": 5.913688898086548
+   },
+   "item_dtk": 7.451724052429199
+  },
+  "hn_c_46146734": {
+   "judge": {
+    "prompt_eval_count": 556,
+    "prompt_eval_duration": 1306136000,
+    "eval_count": 26,
+    "eval_duration": 4125319999,
+    "total_duration": 5519201958,
+    "load_duration": 459583,
+    "wall": 5.520788908004761
+   },
+   "ringkas": {
+    "prompt_eval_count": 230,
+    "prompt_eval_duration": 463115000,
+    "eval_count": 15,
+    "eval_duration": 1950842000,
+    "total_duration": 2468006958,
+    "load_duration": 1581333,
+    "wall": 2.470210075378418
+   },
+   "item_dtk": 5.521117925643921
+  },
+  "hn_c_46146716": {
+   "judge": {
+    "prompt_eval_count": 512,
+    "prompt_eval_duration": 807057000,
+    "eval_count": 26,
+    "eval_duration": 3118761000,
+    "total_duration": 4262917167,
+    "load_duration": 603875,
+    "wall": 4.26426100730896
+   },
+   "ringkas": {
+    "prompt_eval_count": 186,
+    "prompt_eval_duration": 287249000,
+    "eval_count": 21,
+    "eval_duration": 1641741000,
+    "total_duration": 1932432875,
+    "load_duration": 618875,
+    "wall": 1.9341611862182617
+   },
+   "item_dtk": 4.264812707901001
+  },
+  "hn_c_46144817": {
+   "judge": {
+    "prompt_eval_count": 478,
+    "prompt_eval_duration": 909539000,
+    "eval_count": 26,
+    "eval_duration": 2545005000,
+    "total_duration": 3570237334,
+    "load_duration": 639709,
+    "wall": 3.5716049671173096
+   },
+   "ringkas": {
+    "prompt_eval_count": 151,
+    "prompt_eval_duration": 277595000,
+    "eval_count": 19,
+    "eval_duration": 1089942000,
+    "total_duration": 1386983667,
+    "load_duration": 407334,
+    "wall": 1.3885152339935303
+   },
+   "item_dtk": 3.57194185256958
+  },
+  "hn_c_46145253": {
+   "judge": {
+    "prompt_eval_count": 468,
+    "prompt_eval_duration": 909560000,
+    "eval_count": 26,
+    "eval_duration": 2545015000,
+    "total_duration": 3570347542,
+    "load_duration": 489834,
+    "wall": 3.571575880050659
+   },
+   "ringkas": null,
+   "item_dtk": 3.5722768306732178
+  },
+  "hn_c_46145214": {
+   "judge": {
+    "prompt_eval_count": 465,
+    "prompt_eval_duration": 288416000,
+    "eval_count": 30,
+    "eval_duration": 5590599000,
+    "total_duration": 5970056709,
+    "load_duration": 423209,
+    "wall": 5.971078157424927
+   },
+   "ringkas": null,
+   "item_dtk": 5.971266984939575
+  },
+  "hn_c_46151697": {
+   "judge": {
+    "prompt_eval_count": 464,
+    "prompt_eval_duration": 341145000,
+    "eval_count": 26,
+    "eval_duration": 6220214000,
+    "total_duration": 6686741250,
+    "load_duration": 387875,
+    "wall": 6.6880409717559814
+   },
+   "ringkas": null,
+   "item_dtk": 6.688277959823608
+  },
+  "hn_c_46013618": {
+   "judge": {
+    "prompt_eval_count": 649,
+    "prompt_eval_duration": 2849161000,
+    "eval_count": 30,
+    "eval_duration": 6017398000,
+    "total_duration": 9162075334,
+    "load_duration": 658000,
+    "wall": 9.16352891921997
+   },
+   "ringkas": {
+    "prompt_eval_count": 317,
+    "prompt_eval_duration": 864211000,
+    "eval_count": 10,
+    "eval_duration": 1837323000,
+    "total_duration": 2704877625,
+    "load_duration": 925291,
+    "wall": 2.706712007522583
+   },
+   "item_dtk": 9.164082050323486
+  },
+  "hn_c_46014234": {
+   "judge": {
+    "prompt_eval_count": 539,
+    "prompt_eval_duration": 2849037000,
+    "eval_count": 26,
+    "eval_duration": 4631321000,
+    "total_duration": 7775251916,
+    "load_duration": 576125,
+    "wall": 7.776529788970947
+   },
+   "ringkas": {
+    "prompt_eval_count": 206,
+    "prompt_eval_duration": 864328000,
+    "eval_count": 17,
+    "eval_duration": 2422765000,
+    "total_duration": 3290486333,
+    "load_duration": 602250,
+    "wall": 3.291659116744995
+   },
+   "item_dtk": 7.777323961257935
+  },
+  "hn_c_46014823": {
+   "judge": {
+    "prompt_eval_count": 561,
+    "prompt_eval_duration": 1172920000,
+    "eval_count": 30,
+    "eval_duration": 5573620000,
+    "total_duration": 6975708625,
+    "load_duration": 431875,
+    "wall": 6.977302074432373
+   },
+   "ringkas": {
+    "prompt_eval_count": 228,
+    "prompt_eval_duration": 320113000,
+    "eval_count": 11,
+    "eval_duration": 1085978000,
+    "total_duration": 1409443959,
+    "load_duration": 552625,
+    "wall": 1.4111199378967285
+   },
+   "item_dtk": 6.977657079696655
+  },
+  "hn_c_46015196": {
+   "judge": {
+    "prompt_eval_count": 577,
+    "prompt_eval_duration": 1166465000,
+    "eval_count": 30,
+    "eval_duration": 4759276000,
+    "total_duration": 6314838000,
+    "load_duration": 429416,
+    "wall": 6.316347122192383
+   },
+   "ringkas": {
+    "prompt_eval_count": 244,
+    "prompt_eval_duration": 352360000,
+    "eval_count": 14,
+    "eval_duration": 1172441000,
+    "total_duration": 1527513250,
+    "load_duration": 569584,
+    "wall": 1.529097080230713
+   },
+   "item_dtk": 6.316740989685059
+  },
+  "hn_c_46015841": {
+   "judge": {
+    "prompt_eval_count": 559,
+    "prompt_eval_duration": 953381000,
+    "eval_count": 30,
+    "eval_duration": 4905467000,
+    "total_duration": 6100700500,
+    "load_duration": 432833,
+    "wall": 6.1019721031188965
+   },
+   "ringkas": {
+    "prompt_eval_count": 226,
+    "prompt_eval_duration": 333078000,
+    "eval_count": 18,
+    "eval_duration": 1520798000,
+    "total_duration": 1856289250,
+    "load_duration": 397375,
+    "wall": 1.857537031173706
+   },
+   "item_dtk": 6.102857828140259
+  },
+  "hn_c_46013989": {
+   "judge": {
+    "prompt_eval_count": 484,
+    "prompt_eval_duration": 605592000,
+    "eval_count": 26,
+    "eval_duration": 3822382000,
+    "total_duration": 4714008709,
+    "load_duration": 372917,
+    "wall": 4.715629816055298
+   },
+   "ringkas": {
+    "prompt_eval_count": 151,
+    "prompt_eval_duration": 234925000,
+    "eval_count": 20,
+    "eval_duration": 1112196000,
+    "total_duration": 1357237500,
+    "load_duration": 538500,
+    "wall": 1.3589448928833008
+   },
+   "item_dtk": 4.7160210609436035
+  },
+  "hn_c_46018985": {
+   "judge": {
+    "prompt_eval_count": 485,
+    "prompt_eval_duration": 519301000,
+    "eval_count": 26,
+    "eval_duration": 4528754000,
+    "total_duration": 5271452334,
+    "load_duration": 409084,
+    "wall": 5.272481918334961
+   },
+   "ringkas": {
+    "prompt_eval_count": 153,
+    "prompt_eval_duration": 225365000,
+    "eval_count": 9,
+    "eval_duration": 521924999,
+    "total_duration": 749632791,
+    "load_duration": 401666,
+    "wall": 0.750931978225708
+   },
+   "item_dtk": 5.272876024246216
+  },
+  "hn_c_47830260": {
+   "judge": {
+    "prompt_eval_count": 519,
+    "prompt_eval_duration": 990570000,
+    "eval_count": 30,
+    "eval_duration": 4628306000,
+    "total_duration": 5954237917,
+    "load_duration": 372250,
+    "wall": 5.955481052398682
+   },
+   "ringkas": {
+    "prompt_eval_count": 198,
+    "prompt_eval_duration": 285299000,
+    "eval_count": 32,
+    "eval_duration": 2868435000,
+    "total_duration": 3155974500,
+    "load_duration": 431541,
+    "wall": 3.1575450897216797
+   },
+   "item_dtk": 5.955884695053101
+  },
+  "hn_c_47831065": {
+   "judge": {
+    "prompt_eval_count": 505,
+    "prompt_eval_duration": 1346575000,
+    "eval_count": 26,
+    "eval_duration": 2822965000,
+    "total_duration": 4273182083,
+    "load_duration": 335750,
+    "wall": 4.274937868118286
+   },
+   "ringkas": {
+    "prompt_eval_count": 184,
+    "prompt_eval_duration": 313084000,
+    "eval_count": 12,
+    "eval_duration": 1239349000,
+    "total_duration": 1579887333,
+    "load_duration": 445541,
+    "wall": 1.5818367004394531
+   },
+   "item_dtk": 4.275531768798828
+  },
+  "hn_c_47830256": {
+   "judge": {
+    "prompt_eval_count": 463,
+    "prompt_eval_duration": 1346556000,
+    "eval_count": 26,
+    "eval_duration": 2822951000,
+    "total_duration": 4272903209,
+    "load_duration": 313459,
+    "wall": 4.274234294891357
+   },
+   "ringkas": null,
+   "item_dtk": 4.2753379344940186
+  },
+  "hn_c_47832288": {
+   "judge": {
+    "prompt_eval_count": 486,
+    "prompt_eval_duration": 710749000,
+    "eval_count": 30,
+    "eval_duration": 4654342000,
+    "total_duration": 5577941084,
+    "load_duration": 442417,
+    "wall": 5.578999042510986
+   },
+   "ringkas": {
+    "prompt_eval_count": 165,
+    "prompt_eval_duration": 235898000,
+    "eval_count": 13,
+    "eval_duration": 880012000,
+    "total_duration": 1118501375,
+    "load_duration": 457000,
+    "wall": 1.1199009418487549
+   },
+   "item_dtk": 5.579409122467041
+  },
+  "hn_c_47832324": {
+   "judge": {
+    "prompt_eval_count": 572,
+    "prompt_eval_duration": 2180441000,
+    "eval_count": 26,
+    "eval_duration": 3360170000,
+    "total_duration": 5799955416,
+    "load_duration": 848916,
+    "wall": 5.801571846008301
+   },
+   "ringkas": {
+    "prompt_eval_count": 251,
+    "prompt_eval_duration": 732548000,
+    "eval_count": 16,
+    "eval_duration": 1825358000,
+    "total_duration": 2560372125,
+    "load_duration": 827875,
+    "wall": 2.562286138534546
+   },
+   "item_dtk": 5.8022682666778564
+  },
+  "hn_c_47830792": {
+   "judge": {
+    "prompt_eval_count": 494,
+    "prompt_eval_duration": 2180413000,
+    "eval_count": 26,
+    "eval_duration": 3360147000,
+    "total_duration": 5799677667,
+    "load_duration": 865709,
+    "wall": 5.800628900527954
+   },
+   "ringkas": {
+    "prompt_eval_count": 173,
+    "prompt_eval_duration": 732388000,
+    "eval_count": 24,
+    "eval_duration": 2204042000,
+    "total_duration": 2938933875,
+    "load_duration": 581625,
+    "wall": 2.940108060836792
+   },
+   "item_dtk": 5.801679849624634
+  },
+  "hn_c_47830542": {
+   "judge": {
+    "prompt_eval_count": 452,
+    "prompt_eval_duration": 2180457000,
+    "eval_count": 26,
+    "eval_duration": 3360177000,
+    "total_duration": 5543774584,
+    "load_duration": 470125,
+    "wall": 5.545428037643433
+   },
+   "ringkas": null,
+   "item_dtk": 5.545952081680298
+  },
+  "hn_c_46039876": {
+   "judge": {
+    "prompt_eval_count": 567,
+    "prompt_eval_duration": 1173703000,
+    "eval_count": 26,
+    "eval_duration": 4499926000,
+    "total_duration": 5916471958,
+    "load_duration": 798917,
+    "wall": 5.91804575920105
+   },
+   "ringkas": {
+    "prompt_eval_count": 228,
+    "prompt_eval_duration": 330720000,
+    "eval_count": 18,
+    "eval_duration": 1454679000,
+    "total_duration": 1788660042,
+    "load_duration": 786625,
+    "wall": 1.7906789779663086
+   },
+   "item_dtk": 5.918447256088257
+  },
+  "hn_c_46040275": {
+   "judge": {
+    "prompt_eval_count": 523,
+    "prompt_eval_duration": 2428796000,
+    "eval_count": 30,
+    "eval_duration": 3504488000,
+    "total_duration": 6150527916,
+    "load_duration": 486416,
+    "wall": 6.151991844177246
+   },
+   "ringkas": {
+    "prompt_eval_count": 183,
+    "prompt_eval_duration": 603411000,
+    "eval_count": 16,
+    "eval_duration": 2099547999,
+    "total_duration": 2705714625,
+    "load_duration": 491250,
+    "wall": 2.707392930984497
+   },
+   "item_dtk": 6.152485132217407
+  },
+  "hn_c_46041095": {
+   "judge": {
+    "prompt_eval_count": 470,
+    "prompt_eval_duration": 2428718000,
+    "eval_count": 26,
+    "eval_duration": 2770724000,
+    "total_duration": 5416349292,
+    "load_duration": 693834,
+    "wall": 5.4172728061676025
+   },
+   "ringkas": null,
+   "item_dtk": 5.418029069900513
+  },
+  "hn_c_46045448": {
+   "judge": {
+    "prompt_eval_count": 552,
+    "prompt_eval_duration": 2428859000,
+    "eval_count": 29,
+    "eval_duration": 3380597000,
+    "total_duration": 6026527708,
+    "load_duration": 586292,
+    "wall": 6.0276288986206055
+   },
+   "ringkas": {
+    "prompt_eval_count": 212,
+    "prompt_eval_duration": 603447000,
+    "eval_count": 15,
+    "eval_duration": 2041587000,
+    "total_duration": 2647630000,
+    "load_duration": 556375,
+    "wall": 2.648922920227051
+   },
+   "item_dtk": 6.027951717376709
+  },
+  "hn_c_46049374": {
+   "judge": {
+    "prompt_eval_count": 532,
+    "prompt_eval_duration": 734076000,
+    "eval_count": 26,
+    "eval_duration": 3069475000,
+    "total_duration": 4012720792,
+    "load_duration": 368209,
+    "wall": 4.013813257217407
+   },
+   "ringkas": {
+    "prompt_eval_count": 192,
+    "prompt_eval_duration": 279821000,
+    "eval_count": 14,
+    "eval_duration": 879474000,
+    "total_duration": 1161772833,
+    "load_duration": 403958,
+    "wall": 1.163226842880249
+   },
+   "item_dtk": 4.014203786849976
+  },
+  "hn_c_46042355": {
+   "judge": {
+    "prompt_eval_count": 483,
+    "prompt_eval_duration": 450566000,
+    "eval_count": 26,
+    "eval_duration": 3634219000,
+    "total_duration": 4161456042,
+    "load_duration": 425084,
+    "wall": 4.162861108779907
+   },
+   "ringkas": null,
+   "item_dtk": 4.163085222244263
+  },
+  "hn_c_46042992": {
+   "judge": {
+    "prompt_eval_count": 476,
+    "prompt_eval_duration": 732959000,
+    "eval_count": 26,
+    "eval_duration": 4444865000,
+    "total_duration": 5305399583,
+    "load_duration": 544625,
+    "wall": 5.306963920593262
+   },
+   "ringkas": null,
+   "item_dtk": 5.307199001312256
+  },
+  "hn_c_46152225": {
+   "judge": {
+    "prompt_eval_count": 468,
+    "prompt_eval_duration": 732981000,
+    "eval_count": 29,
+    "eval_duration": 6022990000,
+    "total_duration": 6759342834,
+    "load_duration": 514292,
+    "wall": 6.760957956314087
+   },
+   "ringkas": null,
+   "item_dtk": 6.761321067810059
+  },
+  "hn_c_46152338": {
+   "judge": {
+    "prompt_eval_count": 499,
+    "prompt_eval_duration": 740245000,
+    "eval_count": 26,
+    "eval_duration": 6254457000,
+    "total_duration": 7200980792,
+    "load_duration": 392292,
+    "wall": 7.202451944351196
+   },
+   "ringkas": {
+    "prompt_eval_count": 177,
+    "prompt_eval_duration": 238183000,
+    "eval_count": 29,
+    "eval_duration": 1707140000,
+    "total_duration": 1947866542,
+    "load_duration": 488208,
+    "wall": 1.9495632648468018
+   },
+   "item_dtk": 7.202854871749878
+  },
+  "hn_c_46152226": {
+   "judge": {
+    "prompt_eval_count": 586,
+    "prompt_eval_duration": 1392202000,
+    "eval_count": 31,
+    "eval_duration": 5776219000,
+    "total_duration": 7430899500,
+    "load_duration": 360042,
+    "wall": 7.43239688873291
+   },
+   "ringkas": {
+    "prompt_eval_count": 264,
+    "prompt_eval_duration": 388412000,
+    "eval_count": 28,
+    "eval_duration": 3318394000,
+    "total_duration": 3709295333,
+    "load_duration": 470916,
+    "wall": 3.7108139991760254
+   },
+   "item_dtk": 7.432753801345825
+  },
+  "hn_c_46152419": {
+   "judge": {
+    "prompt_eval_count": 534,
+    "prompt_eval_duration": 1112352000,
+    "eval_count": 30,
+    "eval_duration": 5217993000,
+    "total_duration": 6694068250,
+    "load_duration": 442792,
+    "wall": 6.695127725601196
+   },
+   "ringkas": {
+    "prompt_eval_count": 213,
+    "prompt_eval_duration": 343623000,
+    "eval_count": 21,
+    "eval_duration": 2264836000,
+    "total_duration": 2612604709,
+    "load_duration": 483042,
+    "wall": 2.613873243331909
+   },
+   "item_dtk": 6.695495128631592
+  },
+  "hn_c_46152666": {
+   "judge": {
+    "prompt_eval_count": 538,
+    "prompt_eval_duration": 945993000,
+    "eval_count": 30,
+    "eval_duration": 5487244000,
+    "total_duration": 6814826000,
+    "load_duration": 340167,
+    "wall": 6.816203832626343
+   },
+   "ringkas": {
+    "prompt_eval_count": 216,
+    "prompt_eval_duration": 339329000,
+    "eval_count": 32,
+    "eval_duration": 2786307000,
+    "total_duration": 3128934500,
+    "load_duration": 442417,
+    "wall": 3.1303679943084717
+   },
+   "item_dtk": 6.8166139125823975
+  },
+  "hn_c_46152343": {
+   "judge": {
+    "prompt_eval_count": 482,
+    "prompt_eval_duration": 646126000,
+    "eval_count": 30,
+    "eval_duration": 5802352000,
+    "total_duration": 6539031000,
+    "load_duration": 458125,
+    "wall": 6.54032301902771
+   },
+   "ringkas": {
+    "prompt_eval_count": 161,
+    "prompt_eval_duration": 264875999,
+    "eval_count": 24,
+    "eval_duration": 1714188000,
+    "total_duration": 2024778125,
+    "load_duration": 456291,
+    "wall": 2.026461124420166
+   },
+   "item_dtk": 6.540862798690796
+  },
+  "hn_c_46152803": {
+   "judge": {
+    "prompt_eval_count": 516,
+    "prompt_eval_duration": 775090000,
+    "eval_count": 26,
+    "eval_duration": 5825267000,
+    "total_duration": 6840326333,
+    "load_duration": 375000,
+    "wall": 6.841724157333374
+   },
+   "ringkas": {
+    "prompt_eval_count": 194,
+    "prompt_eval_duration": 294014000,
+    "eval_count": 17,
+    "eval_duration": 1932773000,
+    "total_duration": 2229462125,
+    "load_duration": 458625,
+    "wall": 2.2310452461242676
+   },
+   "item_dtk": 6.842095136642456
+  },
+  "hn_c_50504433": {
+   "judge": {
+    "prompt_eval_count": 559,
+    "prompt_eval_duration": 1252272000,
+    "eval_count": 26,
+    "eval_duration": 6069926000,
+    "total_duration": 7670424333,
+    "load_duration": 419541,
+    "wall": 7.672250986099243
+   },
+   "ringkas": {
+    "prompt_eval_count": 234,
+    "prompt_eval_duration": 378366000,
+    "eval_count": 20,
+    "eval_duration": 2218326000,
+    "total_duration": 2613857917,
+    "load_duration": 453625,
+    "wall": 2.615389823913574
+   },
+   "item_dtk": 7.672741174697876
+  },
+  "hn_c_50505428": {
+   "judge": {
+    "prompt_eval_count": 487,
+    "prompt_eval_duration": 803048000,
+    "eval_count": 30,
+    "eval_duration": 6410406000,
+    "total_duration": 7470753292,
+    "load_duration": 457333,
+    "wall": 7.472110748291016
+   },
+   "ringkas": {
+    "prompt_eval_count": 163,
+    "prompt_eval_duration": 274959000,
+    "eval_count": 19,
+    "eval_duration": 1266256000,
+    "total_duration": 1565569541,
+    "load_duration": 507250,
+    "wall": 1.567014217376709
+   },
+   "item_dtk": 7.472455739974976
+  },
+  "hn_c_50506975": {
+   "judge": {
+    "prompt_eval_count": 565,
+    "prompt_eval_duration": 1244801000,
+    "eval_count": 26,
+    "eval_duration": 5701997000,
+    "total_duration": 7127133375,
+    "load_duration": 662750,
+    "wall": 7.128304958343506
+   },
+   "ringkas": {
+    "prompt_eval_count": 240,
+    "prompt_eval_duration": 334134000,
+    "eval_count": 21,
+    "eval_duration": 1666508000,
+    "total_duration": 2037978750,
+    "load_duration": 757167,
+    "wall": 2.039232015609741
+   },
+   "item_dtk": 7.128677845001221
+  },
+  "hn_c_50505332": {
+   "judge": {
+    "prompt_eval_count": 625,
+    "prompt_eval_duration": 1572804000,
+    "eval_count": 27,
+    "eval_duration": 4673087000,
+    "total_duration": 6518384875,
+    "load_duration": 329584,
+    "wall": 6.519830942153931
+   },
+   "ringkas": {
+    "prompt_eval_count": 300,
+    "prompt_eval_duration": 412107000,
+    "eval_count": 15,
+    "eval_duration": 1916740000,
+    "total_duration": 2332005916,
+    "load_duration": 478708,
+    "wall": 2.33370304107666
+   },
+   "item_dtk": 6.5202648639678955
+  },
+  "hn_c_50505269": {
+   "judge": {
+    "prompt_eval_count": 516,
+    "prompt_eval_duration": 844590000,
+    "eval_count": 26,
+    "eval_duration": 3807316000,
+    "total_duration": 4898235750,
+    "load_duration": 421125,
+    "wall": 4.899731159210205
+   },
+   "ringkas": {
+    "prompt_eval_count": 191,
+    "prompt_eval_duration": 321712000,
+    "eval_count": 12,
+    "eval_duration": 852581000,
+    "total_duration": 1195866750,
+    "load_duration": 520584,
+    "wall": 1.1977159976959229
+   },
+   "item_dtk": 4.900347948074341
+  },
+  "hn_c_50504565": {
+   "judge": {
+    "prompt_eval_count": 516,
+    "prompt_eval_duration": 774389000,
+    "eval_count": 30,
+    "eval_duration": 4685556000,
+    "total_duration": 5774858208,
+    "load_duration": 436500,
+    "wall": 5.776264905929565
+   },
+   "ringkas": {
+    "prompt_eval_count": 191,
+    "prompt_eval_duration": 274755000,
+    "eval_count": 22,
+    "eval_duration": 1732527000,
+    "total_duration": 2010052375,
+    "load_duration": 550333,
+    "wall": 2.0115902423858643
+   },
+   "item_dtk": 5.776640892028809
+  },
+  "hn_c_50504562": {
+   "judge": {
+    "prompt_eval_count": 470,
+    "prompt_eval_duration": 606188000,
+    "eval_count": 26,
+    "eval_duration": 3768295000,
+    "total_duration": 4488786875,
+    "load_duration": 432000,
+    "wall": 4.48991584777832
+   },
+   "ringkas": {
+    "prompt_eval_count": 145,
+    "prompt_eval_duration": 255439000,
+    "eval_count": 23,
+    "eval_duration": 1363176000,
+    "total_duration": 1623818667,
+    "load_duration": 440542,
+    "wall": 1.6254568099975586
+   },
+   "item_dtk": 4.490493059158325
+  },
+  "hn_c_47296614": {
+   "judge": {
+    "prompt_eval_count": 488,
+    "prompt_eval_duration": 1385117000,
+    "eval_count": 26,
+    "eval_duration": 5239788000,
+    "total_duration": 6854627791,
+    "load_duration": 341625,
+    "wall": 6.855857849121094
+   },
+   "ringkas": {
+    "prompt_eval_count": 154,
+    "prompt_eval_duration": 233714000,
+    "eval_count": 25,
+    "eval_duration": 4261862000,
+    "total_duration": 4497924500,
+    "load_duration": 440791,
+    "wall": 4.499423027038574
+   },
+   "item_dtk": 6.85620903968811
+  },
+  "hn_c_47297047": {
+   "judge": {
+    "prompt_eval_count": 493,
+    "prompt_eval_duration": 1385131000,
+    "eval_count": 30,
+    "eval_duration": 6183008000,
+    "total_duration": 7570203000,
+    "load_duration": 394708,
+    "wall": 7.571512937545776
+   },
+   "ringkas": {
+    "prompt_eval_count": 159,
+    "prompt_eval_duration": 433753000,
+    "eval_count": 54,
+    "eval_duration": 6129211000,
+    "total_duration": 6571513958,
+    "load_duration": 372000,
+    "wall": 6.5730140209198
+   },
+   "item_dtk": 7.571881055831909
+  },
+  "hn_c_47298623": {
+   "judge": {
+    "prompt_eval_count": 647,
+    "prompt_eval_duration": 2266168000,
+    "eval_count": 30,
+    "eval_duration": 5562500000,
+    "total_duration": 7931064333,
+    "load_duration": 719875,
+    "wall": 7.932191848754883
+   },
+   "ringkas": {
+    "prompt_eval_count": 313,
+    "prompt_eval_duration": 777440000,
+    "eval_count": 27,
+    "eval_duration": 3130177000,
+    "total_duration": 3949319042,
+    "load_duration": 801958,
+    "wall": 3.950594902038574
+   },
+   "item_dtk": 7.932604074478149
+  },
+  "hn_c_47296728": {
+   "judge": {
+    "prompt_eval_count": 516,
+    "prompt_eval_duration": 721373000,
+    "eval_count": 26,
+    "eval_duration": 3969145000,
+    "total_duration": 6958549625,
+    "load_duration": 419417,
+    "wall": 6.959672927856445
+   },
+   "ringkas": {
+    "prompt_eval_count": 182,
+    "prompt_eval_duration": 777698000,
+    "eval_count": 19,
+    "eval_duration": 1866195000,
+    "total_duration": 3362487334,
+    "load_duration": 430542,
+    "wall": 3.363893985748291
+   },
+   "item_dtk": 6.960242033004761
+  },
+  "hn_c_47297933": {
+   "judge": {
+    "prompt_eval_count": 482,
+    "prompt_eval_duration": 526369000,
+    "eval_count": 30,
+    "eval_duration": 5282568000,
+    "total_duration": 6032921333,
+    "load_duration": 497875,
+    "wall": 6.03450608253479
+   },
+   "ringkas": {
+    "prompt_eval_count": 148,
+    "prompt_eval_duration": 233477000,
+    "eval_count": 25,
+    "eval_duration": 2060130000,
+    "total_duration": 2296986458,
+    "load_duration": 529458,
+    "wall": 2.29878306388855
+   },
+   "item_dtk": 6.03488826751709
+  },
+  "hn_c_47297155": {
+   "judge": {
+    "prompt_eval_count": 511,
+    "prompt_eval_duration": 882209000,
+    "eval_count": 30,
+    "eval_duration": 5707936000,
+    "total_duration": 6881133500,
+    "load_duration": 378125,
+    "wall": 6.882573127746582
+   },
+   "ringkas": {
+    "prompt_eval_count": 177,
+    "prompt_eval_duration": 290366000,
+    "eval_count": 36,
+    "eval_duration": 3017613000,
+    "total_duration": 3324886917,
+    "load_duration": 479917,
+    "wall": 3.3263888359069824
+   },
+   "item_dtk": 6.882960796356201
+  },
+  "hn_c_47296919": {
+   "judge": {
+    "prompt_eval_count": 502,
+    "prompt_eval_duration": 679928000,
+    "eval_count": 30,
+    "eval_duration": 5651443000,
+    "total_duration": 6421776916,
+    "load_duration": 395916,
+    "wall": 6.423378944396973
+   },
+   "ringkas": {
+    "prompt_eval_count": 168,
+    "prompt_eval_duration": 283073000,
+    "eval_count": 38,
+    "eval_duration": 4764025000,
+    "total_duration": 5079322708,
+    "load_duration": 500750,
+    "wall": 5.081216096878052
+   },
+   "item_dtk": 6.423887014389038
+  },
+  "hn_c_48720362": {
+   "judge": {
+    "prompt_eval_count": 502,
+    "prompt_eval_duration": 816299000,
+    "eval_count": 30,
+    "eval_duration": 5496860000,
+    "total_duration": 6633430208,
+    "load_duration": 531250,
+    "wall": 6.635255575180054
+   },
+   "ringkas": {
+    "prompt_eval_count": 169,
+    "prompt_eval_duration": 261608999,
+    "eval_count": 25,
+    "eval_duration": 3104193000,
+    "total_duration": 3383897709,
+    "load_duration": 708875,
+    "wall": 3.385236978530884
+   },
+   "item_dtk": 6.635622024536133
+  },
+  "hn_c_48719109": {
+   "judge": {
+    "prompt_eval_count": 575,
+    "prompt_eval_duration": 1494937000,
+    "eval_count": 30,
+    "eval_duration": 5350538000,
+    "total_duration": 6942030125,
+    "load_duration": 383833,
+    "wall": 6.943647861480713
+   },
+   "ringkas": {
+    "prompt_eval_count": 242,
+    "prompt_eval_duration": 845647000,
+    "eval_count": 37,
+    "eval_duration": 2769270000,
+    "total_duration": 3696786292,
+    "load_duration": 583625,
+    "wall": 3.698333740234375
+   },
+   "item_dtk": 6.944056987762451
+  },
+  "hn_c_48719052": {
+   "judge": {
+    "prompt_eval_count": 466,
+    "prompt_eval_duration": 588977000,
+    "eval_count": 30,
+    "eval_duration": 4963439000,
+    "total_duration": 5706393625,
+    "load_duration": 441792,
+    "wall": 5.707454204559326
+   },
+   "ringkas": null,
+   "item_dtk": 5.707680940628052
+  },
+  "hn_c_48719603": {
+   "judge": {
+    "prompt_eval_count": 515,
+    "prompt_eval_duration": 860543000,
+    "eval_count": 30,
+    "eval_duration": 4389394000,
+    "total_duration": 5374870750,
+    "load_duration": 411250,
+    "wall": 5.3758769035339355
+   },
+   "ringkas": {
+    "prompt_eval_count": 182,
+    "prompt_eval_duration": 330293000,
+    "eval_count": 44,
+    "eval_duration": 3572468000,
+    "total_duration": 3914445667,
+    "load_duration": 411917,
+    "wall": 3.915817975997925
+   },
+   "item_dtk": 5.376237869262695
+  },
+  "hn_c_48719059": {
+   "judge": {
+    "prompt_eval_count": 553,
+    "prompt_eval_duration": 1031529000,
+    "eval_count": 30,
+    "eval_duration": 5473931000,
+    "total_duration": 6879878833,
+    "load_duration": 444333,
+    "wall": 6.88152289390564
+   },
+   "ringkas": {
+    "prompt_eval_count": 220,
+    "prompt_eval_duration": 351068000,
+    "eval_count": 21,
+    "eval_duration": 1804542000,
+    "total_duration": 2173201542,
+    "load_duration": 551334,
+    "wall": 2.1748549938201904
+   },
+   "item_dtk": 6.881935119628906
+  },
+  "hn_c_48719086": {
+   "judge": {
+    "prompt_eval_count": 472,
+    "prompt_eval_duration": 302937000,
+    "eval_count": 30,
+    "eval_duration": 7179385000,
+    "total_duration": 7571245875,
+    "load_duration": 490583,
+    "wall": 7.572682857513428
+   },
+   "ringkas": null,
+   "item_dtk": 7.572937965393066
+  },
+  "hn_c_48719530": {
+   "judge": {
+    "prompt_eval_count": 474,
+    "prompt_eval_duration": 366271000,
+    "eval_count": 31,
+    "eval_duration": 7299464000,
+    "total_duration": 7790798542,
+    "load_duration": 403500,
+    "wall": 7.7921411991119385
+   },
+   "ringkas": null,
+   "item_dtk": 7.79236912727356
+  },
+  "hn_c_50041015": {
+   "judge": {
+    "prompt_eval_count": 694,
+    "prompt_eval_duration": 2177164000,
+    "eval_count": 30,
+    "eval_duration": 7017065000,
+    "total_duration": 9498268625,
+    "load_duration": 465917,
+    "wall": 9.499507904052734
+   },
+   "ringkas": {
+    "prompt_eval_count": 371,
+    "prompt_eval_duration": 579401000,
+    "eval_count": 28,
+    "eval_duration": 4448007000,
+    "total_duration": 5030647292,
+    "load_duration": 465500,
+    "wall": 5.032226085662842
+   },
+   "item_dtk": 9.49985408782959
+  },
+  "hn_c_50043856": {
+   "judge": {
+    "prompt_eval_count": 666,
+    "prompt_eval_duration": 1794630000,
+    "eval_count": 30,
+    "eval_duration": 6160032000,
+    "total_duration": 8424405333,
+    "load_duration": 639125,
+    "wall": 8.426163911819458
+   },
+   "ringkas": {
+    "prompt_eval_count": 343,
+    "prompt_eval_duration": 535368000,
+    "eval_count": 20,
+    "eval_duration": 2208053000,
+    "total_duration": 2768108875,
+    "load_duration": 590083,
+    "wall": 2.770331859588623
+   },
+   "item_dtk": 8.426712989807129
+  },
+  "hn_c_50042946": {
+   "judge": {
+    "prompt_eval_count": 462,
+    "prompt_eval_duration": 455139000,
+    "eval_count": 27,
+    "eval_duration": 6847368000,
+    "total_duration": 7379101708,
+    "load_duration": 543125,
+    "wall": 7.380513906478882
+   },
+   "ringkas": null,
+   "item_dtk": 7.38075590133667
+  },
+  "hn_c_50044196": {
+   "judge": {
+    "prompt_eval_count": 660,
+    "prompt_eval_duration": 1811891000,
+    "eval_count": 30,
+    "eval_duration": 5824599000,
+    "total_duration": 8104629208,
+    "load_duration": 589916,
+    "wall": 8.106379985809326
+   },
+   "ringkas": {
+    "prompt_eval_count": 337,
+    "prompt_eval_duration": 439196000,
+    "eval_count": 17,
+    "eval_duration": 1872447000,
+    "total_duration": 2315774750,
+    "load_duration": 527083,
+    "wall": 2.3175151348114014
+   },
+   "item_dtk": 8.106775045394897
+  },
+  "hn_c_50047600": {
+   "judge": {
+    "prompt_eval_count": 577,
+    "prompt_eval_duration": 1166378000,
+    "eval_count": 31,
+    "eval_duration": 6927180000,
+    "total_duration": 8347326959,
+    "load_duration": 442334,
+    "wall": 8.348366737365723
+   },
+   "ringkas": {
+    "prompt_eval_count": 254,
+    "prompt_eval_duration": 374262000,
+    "eval_count": 17,
+    "eval_duration": 1805093000,
+    "total_duration": 2181875833,
+    "load_duration": 442833,
+    "wall": 2.183053970336914
+   },
+   "item_dtk": 8.348746061325073
+  },
+  "hn_c_50047009": {
+   "judge": {
+    "prompt_eval_count": 565,
+    "prompt_eval_duration": 1163233000,
+    "eval_count": 31,
+    "eval_duration": 7108170000,
+    "total_duration": 8601423875,
+    "load_duration": 390167,
+    "wall": 8.602957010269165
+   },
+   "ringkas": {
+    "prompt_eval_count": 242,
+    "prompt_eval_duration": 349773000,
+    "eval_count": 12,
+    "eval_duration": 1168176000,
+    "total_duration": 1546354042,
+    "load_duration": 474542,
+    "wall": 1.5478169918060303
+   },
+   "item_dtk": 8.603384971618652
+  },
+  "hn_c_50040919": {
+   "judge": {
+    "prompt_eval_count": 497,
+    "prompt_eval_duration": 720115000,
+    "eval_count": 30,
+    "eval_duration": 7443433000,
+    "total_duration": 8384180792,
+    "load_duration": 434083,
+    "wall": 8.385536909103394
+   },
+   "ringkas": {
+    "prompt_eval_count": 174,
+    "prompt_eval_duration": 250327000,
+    "eval_count": 32,
+    "eval_duration": 3647566000,
+    "total_duration": 3900689708,
+    "load_duration": 434250,
+    "wall": 3.9023330211639404
+   },
+   "item_dtk": 8.385924100875854
+  },
+  "hn_c_47173725": {
+   "judge": {
+    "prompt_eval_count": 665,
+    "prompt_eval_duration": 1922257000,
+    "eval_count": 30,
+    "eval_duration": 5572288000,
+    "total_duration": 7954541042,
+    "load_duration": 780250,
+    "wall": 7.956001043319702
+   },
+   "ringkas": {
+    "prompt_eval_count": 398,
+    "prompt_eval_duration": 568308000,
+    "eval_count": 18,
+    "eval_duration": 2150763000,
+    "total_duration": 2739255875,
+    "load_duration": 751500,
+    "wall": 2.7411048412323
+   },
+   "item_dtk": 7.956387042999268
+  },
+  "hn_c_47174260": {
+   "judge": {
+    "prompt_eval_count": 597,
+    "prompt_eval_duration": 1421160000,
+    "eval_count": 26,
+    "eval_duration": 4984551000,
+    "total_duration": 6656956584,
+    "load_duration": 422167,
+    "wall": 6.65841007232666
+   },
+   "ringkas": {
+    "prompt_eval_count": 271,
+    "prompt_eval_duration": 376769000,
+    "eval_count": 32,
+    "eval_duration": 3745888000,
+    "total_duration": 4125919667,
+    "load_duration": 597958,
+    "wall": 4.127625942230225
+   },
+   "item_dtk": 6.658761978149414
+  },
+  "hn_c_47177807": {
+   "judge": {
+    "prompt_eval_count": 519,
+    "prompt_eval_duration": 960637000,
+    "eval_count": 30,
+    "eval_duration": 4561467000,
+    "total_duration": 5817035458,
+    "load_duration": 358000,
+    "wall": 5.818481206893921
+   },
+   "ringkas": {
+    "prompt_eval_count": 193,
+    "prompt_eval_duration": 299259000,
+    "eval_count": 20,
+    "eval_duration": 2159366000,
+    "total_duration": 2489002583,
+    "load_duration": 455875,
+    "wall": 2.490687847137451
+   },
+   "item_dtk": 5.81908392906189
+  },
+  "yt_UgwbYH38G1EvXkLf_Th4AaABAg": {
+   "judge": {
+    "prompt_eval_count": 466,
+    "prompt_eval_duration": 492924000,
+    "eval_count": 26,
+    "eval_duration": 4325778000,
+    "total_duration": 4911556792,
+    "load_duration": 447083,
+    "wall": 4.912914991378784
+   },
+   "ringkas": null,
+   "item_dtk": 4.9131691455841064
+  },
+  "yt_UgztKPHaast14jZUIv94AaABAg": {
+   "judge": {
+    "prompt_eval_count": 512,
+    "prompt_eval_duration": 1107224000,
+    "eval_count": 30,
+    "eval_duration": 3719470000,
+    "total_duration": 5154879334,
+    "load_duration": 318042,
+    "wall": 5.156396150588989
+   },
+   "ringkas": {
+    "prompt_eval_count": 179,
+    "prompt_eval_duration": 270707000,
+    "eval_count": 20,
+    "eval_duration": 1422176000,
+    "total_duration": 1695772791,
+    "load_duration": 448666,
+    "wall": 1.6974537372589111
+   },
+   "item_dtk": 5.156879901885986
+  },
+  "yt_UgyXtyJr0No-2gBf3uR4AaABAg": {
+   "judge": {
+    "prompt_eval_count": 466,
+    "prompt_eval_duration": 454840000,
+    "eval_count": 26,
+    "eval_duration": 2986328000,
+    "total_duration": 3530657208,
+    "load_duration": 445458,
+    "wall": 3.5317718982696533
+   },
+   "ringkas": null,
+   "item_dtk": 3.532043933868408
+  },
+  "yt_UgwTNuKE4OrGSrWhV9Z4AaABAg": {
+   "judge": {
+    "prompt_eval_count": 474,
+    "prompt_eval_duration": 690195000,
+    "eval_count": 26,
+    "eval_duration": 2841105000,
+    "total_duration": 3651827334,
+    "load_duration": 514792,
+    "wall": 3.653093099594116
+   },
+   "ringkas": null,
+   "item_dtk": 3.653347969055176
+  },
+  "yt_UgwZ3RoZ8rkGGDvTDeF4AaABAg": {
+   "judge": {
+    "prompt_eval_count": 478,
+    "prompt_eval_duration": 446866000,
+    "eval_count": 26,
+    "eval_duration": 3254912000,
+    "total_duration": 3780085375,
+    "load_duration": 458708,
+    "wall": 3.7814078330993652
+   },
+   "ringkas": null,
+   "item_dtk": 3.7816598415374756
+  },
+  "yt_Ugw2RRtEZwq8ZymbjuZ4AaABAg": {
+   "judge": {
+    "prompt_eval_count": 464,
+    "prompt_eval_duration": 559325000,
+    "eval_count": 26,
+    "eval_duration": 2971798000,
+    "total_duration": 3631642542,
+    "load_duration": 485917,
+    "wall": 3.633121967315674
+   },
+   "ringkas": null,
+   "item_dtk": 3.6335079669952393
+  },
+  "yt_UgzlbFT9_iQHYrad9-V4AaABAg": {
+   "judge": {
+    "prompt_eval_count": 466,
+    "prompt_eval_duration": 559430000,
+    "eval_count": 26,
+    "eval_duration": 2971816000,
+    "total_duration": 3631858834,
+    "load_duration": 597959,
+    "wall": 3.6333560943603516
+   },
+   "ringkas": null,
+   "item_dtk": 3.6338329315185547
+  },
+  "yt_Ugxq9vIpo4u2kcGcD-t4AaABAg": {
+   "judge": {
+    "prompt_eval_count": 508,
+    "prompt_eval_duration": 598296000,
+    "eval_count": 26,
+    "eval_duration": 4199834000,
+    "total_duration": 5076388791,
+    "load_duration": 638166,
+    "wall": 5.077802896499634
+   },
+   "ringkas": {
+    "prompt_eval_count": 175,
+    "prompt_eval_duration": 232901000,
+    "eval_count": 20,
+    "eval_duration": 1004841000,
+    "total_duration": 1240271958,
+    "load_duration": 772791,
+    "wall": 1.241913080215454
+   },
+   "item_dtk": 5.078220844268799
+  },
+  "yt_UgxZcfS74IveXEPfuW94AaABAg": {
+   "judge": {
+    "prompt_eval_count": 470,
+    "prompt_eval_duration": 296757000,
+    "eval_count": 27,
+    "eval_duration": 4308446000,
+    "total_duration": 4682910500,
+    "load_duration": 536292,
+    "wall": 4.684484958648682
+   },
+   "ringkas": null,
+   "item_dtk": 4.684726715087891
+  },
+  "yt_Ugzn4mdA0cVwBqElMux4AaABAg": {
+   "judge": {
+    "prompt_eval_count": 545,
+    "prompt_eval_duration": 1572972000,
+    "eval_count": 26,
+    "eval_duration": 3314131000,
+    "total_duration": 5328229333,
+    "load_duration": 500416,
+    "wall": 5.329955101013184
+   },
+   "ringkas": {
+    "prompt_eval_count": 212,
+    "prompt_eval_duration": 524518000,
+    "eval_count": 14,
+    "eval_duration": 1512974000,
+    "total_duration": 2040363791,
+    "load_duration": 561750,
+    "wall": 2.0423741340637207
+   },
+   "item_dtk": 5.3303492069244385
+  },
+  "yt_UgyDItV7LtvkKbtSTAt4AaABAg": {
+   "judge": {
+    "prompt_eval_count": 506,
+    "prompt_eval_duration": 1572695000,
+    "eval_count": 31,
+    "eval_duration": 4100328000,
+    "total_duration": 6113951250,
+    "load_duration": 532625,
+    "wall": 6.115566968917847
+   },
+   "ringkas": {
+    "prompt_eval_count": 174,
+    "prompt_eval_duration": 524552000,
+    "eval_count": 18,
+    "eval_duration": 1724879000,
+    "total_duration": 2252230334,
+    "load_duration": 639417,
+    "wall": 2.2539892196655273
+   },
+   "item_dtk": 6.115929126739502
+  },
+  "yt_UgxB0b9lOSMfci7T-eR4AaABAg": {
+   "judge": {
+    "prompt_eval_count": 461,
+    "prompt_eval_duration": 344188000,
+    "eval_count": 30,
+    "eval_duration": 4127423000,
+    "total_duration": 4602119083,
+    "load_duration": 553875,
+    "wall": 4.603881359100342
+   },
+   "ringkas": null,
+   "item_dtk": 4.604287147521973
+  },
+  "yt_UgypIL68B56EQc7qiAp4AaABAg": {
+   "judge": {
+    "prompt_eval_count": 536,
+    "prompt_eval_duration": 759327000,
+    "eval_count": 30,
+    "eval_duration": 3553960000,
+    "total_duration": 4518434916,
+    "load_duration": 396625,
+    "wall": 4.519867181777954
+   },
+   "ringkas": {
+    "prompt_eval_count": 202,
+    "prompt_eval_duration": 282102000,
+    "eval_count": 26,
+    "eval_duration": 1502224000,
+    "total_duration": 1787122334,
+    "load_duration": 534375,
+    "wall": 1.7889258861541748
+   },
+   "item_dtk": 4.520302772521973
+  },
+  "yt_UgyKXlSkHQj5HvUHDaF4AaABAg": {
+   "judge": {
+    "prompt_eval_count": 494,
+    "prompt_eval_duration": 465565000,
+    "eval_count": 26,
+    "eval_duration": 3110950000,
+    "total_duration": 3653568084,
+    "load_duration": 658042,
+    "wall": 3.654850721359253
+   },
+   "ringkas": null,
+   "item_dtk": 3.6550772190093994
+  },
+  "yt_UgzEbfroDZ14knRuKT94AaABAg": {
+   "judge": {
+    "prompt_eval_count": 497,
+    "prompt_eval_duration": 538105000,
+    "eval_count": 27,
+    "eval_duration": 3342658000,
+    "total_duration": 4007077458,
+    "load_duration": 526166,
+    "wall": 4.008574962615967
+   },
+   "ringkas": null,
+   "item_dtk": 4.008827209472656
+  },
+  "yt_Ugzq1hE1PqW_aIWit614AaABAg": {
+   "judge": {
+    "prompt_eval_count": 459,
+    "prompt_eval_duration": 259370999,
+    "eval_count": 26,
+    "eval_duration": 5227969000,
+    "total_duration": 5610582000,
+    "load_duration": 422916,
+    "wall": 5.612163066864014
+   },
+   "ringkas": null,
+   "item_dtk": 5.6125102043151855
+  },
+  "yt_Ugzz7mLxvHvsoDxU9Cl4AaABAg": {
+   "judge": {
+    "prompt_eval_count": 486,
+    "prompt_eval_duration": 468568000,
+    "eval_count": 26,
+    "eval_duration": 5336255000,
+    "total_duration": 5884048041,
+    "load_duration": 489458,
+    "wall": 5.885739088058472
+   },
+   "ringkas": null,
+   "item_dtk": 5.886451959609985
+  },
+  "yt_UgwnCjkJDvcbTcpF2Cl4AaABAg": {
+   "judge": {
+    "prompt_eval_count": 487,
+    "prompt_eval_duration": 542962000,
+    "eval_count": 30,
+    "eval_duration": 5893548000,
+    "total_duration": 6649940875,
+    "load_duration": 411042,
+    "wall": 6.651387929916382
+   },
+   "ringkas": {
+    "prompt_eval_count": 153,
+    "prompt_eval_duration": 238482000,
+    "eval_count": 18,
+    "eval_duration": 1447026000,
+    "total_duration": 1687919458,
+    "load_duration": 521583,
+    "wall": 1.689633846282959
+   },
+   "item_dtk": 6.651777029037476
+  },
+  "yt_UgyK2fWcwvSIuvHP5c14AaABAg": {
+   "judge": {
+    "prompt_eval_count": 685,
+    "prompt_eval_duration": 1864961000,
+    "eval_count": 26,
+    "eval_duration": 3719586000,
+    "total_duration": 6055790250,
+    "load_duration": 468667,
+    "wall": 6.05708909034729
+   },
+   "ringkas": {
+    "prompt_eval_count": 351,
+    "prompt_eval_duration": 539167000,
+    "eval_count": 13,
+    "eval_duration": 1469208000,
+    "total_duration": 2017612125,
+    "load_duration": 527208,
+    "wall": 2.0191850662231445
+   },
+   "item_dtk": 6.0574750900268555
+  },
+  "yt_Ugwj_ntpOuHAOVxvvwx4AaABAg": {
+   "judge": {
+    "prompt_eval_count": 478,
+    "prompt_eval_duration": 536216000,
+    "eval_count": 30,
+    "eval_duration": 3827371000,
+    "total_duration": 4497424750,
+    "load_duration": 534042,
+    "wall": 4.498821973800659
+   },
+   "ringkas": null,
+   "item_dtk": 4.4990479946136475
+  },
+  "yt_UgzJ2U06xw7CTOtkD8Z4AaABAg": {
+   "judge": {
+    "prompt_eval_count": 530,
+    "prompt_eval_duration": 736775000,
+    "eval_count": 30,
+    "eval_duration": 3546853000,
+    "total_duration": 4475558958,
+    "load_duration": 842292,
+    "wall": 4.479505300521851
+   },
+   "ringkas": {
+    "prompt_eval_count": 197,
+    "prompt_eval_duration": 279226000,
+    "eval_count": 18,
+    "eval_duration": 1077422000,
+    "total_duration": 1359465291,
+    "load_duration": 485291,
+    "wall": 1.362107753753662
+   },
+   "item_dtk": 4.479995012283325
+  },
+  "yt_Ugx0YGpirOUh4qZ6xtJ4AaABAg": {
+   "judge": {
+    "prompt_eval_count": 480,
+    "prompt_eval_duration": 466836000,
+    "eval_count": 30,
+    "eval_duration": 5923369000,
+    "total_duration": 6467367875,
+    "load_duration": 435167,
+    "wall": 6.468760013580322
+   },
+   "ringkas": null,
+   "item_dtk": 6.4690141677856445
+  },
+  "yt_UgwlJTDSfB_20tBzyRJ4AaABAg": {
+   "judge": {
+    "prompt_eval_count": 472,
+    "prompt_eval_duration": 357049000,
+    "eval_count": 26,
+    "eval_duration": 4064147000,
+    "total_duration": 4545820875,
+    "load_duration": 686083,
+    "wall": 4.547118902206421
+   },
+   "ringkas": null,
+   "item_dtk": 4.547351837158203
+  },
+  "yt_UgxfrKeYpNC0rB4DyHl4AaABAg": {
+   "judge": {
+    "prompt_eval_count": 484,
+    "prompt_eval_duration": 509363000,
+    "eval_count": 26,
+    "eval_duration": 5319300000,
+    "total_duration": 5951838583,
+    "load_duration": 459208,
+    "wall": 5.953384160995483
+   },
+   "ringkas": null,
+   "item_dtk": 5.953695297241211
+  },
+  "yt_UgxaD7u-OW2f1Z_XqTZ4AaABAg": {
+   "judge": {
+    "prompt_eval_count": 613,
+    "prompt_eval_duration": 1433913000,
+    "eval_count": 27,
+    "eval_duration": 4344339000,
+    "total_duration": 6054121833,
+    "load_duration": 300333,
+    "wall": 6.055363893508911
+   },
+   "ringkas": {
+    "prompt_eval_count": 280,
+    "prompt_eval_duration": 437461000,
+    "eval_count": 18,
+    "eval_duration": 1637493000,
+    "total_duration": 2077244875,
+    "load_duration": 357834,
+    "wall": 2.0788662433624268
+   },
+   "item_dtk": 6.05585503578186
+  },
+  "yt_UgxwrNjnfDFPQZ2NhyZ4AaABAg": {
+   "judge": {
+    "prompt_eval_count": 566,
+    "prompt_eval_duration": 1014722000,
+    "eval_count": 26,
+    "eval_duration": 3339607000,
+    "total_duration": 4713622500,
+    "load_duration": 748042,
+    "wall": 4.715191125869751
+   },
+   "ringkas": {
+    "prompt_eval_count": 232,
+    "prompt_eval_duration": 293780000,
+    "eval_count": 29,
+    "eval_duration": 1869313000,
+    "total_duration": 2167778375,
+    "load_duration": 2628833,
+    "wall": 2.169480085372925
+   },
+   "item_dtk": 4.715549945831299
+  },
+  "yt_UgwCjOBT47fEkZ2STEl4AaABAg": {
+   "judge": {
+    "prompt_eval_count": 479,
+    "prompt_eval_duration": 518785999,
+    "eval_count": 27,
+    "eval_duration": 3278848000,
+    "total_duration": 3890307917,
+    "load_duration": 448542,
+    "wall": 3.891824245452881
+   },
+   "ringkas": null,
+   "item_dtk": 3.892122268676758
+  },
+  "yt_UgzzFzVFFX-liHLbNrV4AaABAg": {
+   "judge": {
+    "prompt_eval_count": 484,
+    "prompt_eval_duration": 529119000,
+    "eval_count": 26,
+    "eval_duration": 3012581000,
+    "total_duration": 3676968542,
+    "load_duration": 432459,
+    "wall": 3.678191900253296
+   },
+   "ringkas": null,
+   "item_dtk": 3.6785120964050293
+  },
+  "yt_Ugyin6vALsiqU-m7J_x4AaABAg": {
+   "judge": {
+    "prompt_eval_count": 477,
+    "prompt_eval_duration": 441360000,
+    "eval_count": 26,
+    "eval_duration": 2888578000,
+    "total_duration": 3405974667,
+    "load_duration": 486958,
+    "wall": 3.40746808052063
+   },
+   "ringkas": null,
+   "item_dtk": 3.4077110290527344
+  },
+  "yt_UgzZ7s7CFq3iGaCplg14AaABAg": {
+   "judge": {
+    "prompt_eval_count": 468,
+    "prompt_eval_duration": 350225000,
+    "eval_count": 26,
+    "eval_duration": 5907004000,
+    "total_duration": 6378734542,
+    "load_duration": 533667,
+    "wall": 6.380121946334839
+   },
+   "ringkas": null,
+   "item_dtk": 6.380362033843994
+  },
+  "yt_Ugz_dxq_9osPqcV4CaN4AaABAg": {
+   "judge": {
+    "prompt_eval_count": 499,
+    "prompt_eval_duration": 456636000,
+    "eval_count": 26,
+    "eval_duration": 5847700000,
+    "total_duration": 6380493625,
+    "load_duration": 455834,
+    "wall": 6.3815388679504395
+   },
+   "ringkas": null,
+   "item_dtk": 6.381774187088013
+  },
+  "yt_Ugy2rZolJQH7D3Rm4jV4AaABAg": {
+   "judge": {
+    "prompt_eval_count": 460,
+    "prompt_eval_duration": 261366000,
+    "eval_count": 26,
+    "eval_duration": 5732191000,
+    "total_duration": 6116567875,
+    "load_duration": 463959,
+    "wall": 6.1178998947143555
+   },
+   "ringkas": null,
+   "item_dtk": 6.118124723434448
+  },
+  "yt_UgxZmpDD3YXLk2aPdQd4AaABAg": {
+   "judge": {
+    "prompt_eval_count": 842,
+    "prompt_eval_duration": 3128267000,
+    "eval_count": 26,
+    "eval_duration": 2756522000,
+    "total_duration": 6234017042,
+    "load_duration": 400708,
+    "wall": 6.235221862792969
+   },
+   "ringkas": {
+    "prompt_eval_count": 617,
+    "prompt_eval_duration": 1190200000,
+    "eval_count": 15,
+    "eval_duration": 2395934000,
+    "total_duration": 3589147041,
+    "load_duration": 473583,
+    "wall": 3.5906150341033936
+   },
+   "item_dtk": 6.235605239868164
+  },
+  "yt_Ugw6FQvp05fbNTerU5d4AaABAg": {
+   "judge": {
+    "prompt_eval_count": 463,
+    "prompt_eval_duration": 355005000,
+    "eval_count": 27,
+    "eval_duration": 2733443000,
+    "total_duration": 3207946083,
+    "load_duration": 742791,
+    "wall": 3.209481954574585
+   },
+   "ringkas": null,
+   "item_dtk": 3.2097060680389404
+  },
+  "yt_UgxSfNALgZeOzG151HR4AaABAg": {
+   "judge": {
+    "prompt_eval_count": 456,
+    "prompt_eval_duration": 200809000,
+    "eval_count": 26,
+    "eval_duration": 2866461000,
+    "total_duration": 3141836291,
+    "load_duration": 484333,
+    "wall": 3.143333911895752
+   },
+   "ringkas": null,
+   "item_dtk": 3.1436009407043457
+  },
+  "yt_Ugz7SqtnxQt7qDxdx894AaABAg": {
+   "judge": {
+    "prompt_eval_count": 467,
+    "prompt_eval_duration": 342945000,
+    "eval_count": 27,
+    "eval_duration": 2854671000,
+    "total_duration": 3319716166,
+    "load_duration": 369250,
+    "wall": 3.3207337856292725
+   },
+   "ringkas": null,
+   "item_dtk": 3.32096791267395
+  },
+  "yt_UgwogCdTkva1hp6euIl4AaABAg": {
+   "judge": {
+    "prompt_eval_count": 473,
+    "prompt_eval_duration": 298476000,
+    "eval_count": 26,
+    "eval_duration": 3620917000,
+    "total_duration": 3999418458,
+    "load_duration": 553333,
+    "wall": 4.000781059265137
+   },
+   "ringkas": null,
+   "item_dtk": 4.001027822494507
+  },
+  "yt_UgygLRihOjoWxwie3Gd4AaABAg": {
+   "judge": {
+    "prompt_eval_count": 467,
+    "prompt_eval_duration": 360100000,
+    "eval_count": 26,
+    "eval_duration": 3433818000,
+    "total_duration": 3920036167,
+    "load_duration": 492042,
+    "wall": 3.921459197998047
+   },
+   "ringkas": null,
+   "item_dtk": 3.9216949939727783
+  },
+  "yt_UgyUah7KpaDr_VxZxpx4AaABAg": {
+   "judge": {
+    "prompt_eval_count": 466,
+    "prompt_eval_duration": 287603000,
+    "eval_count": 26,
+    "eval_duration": 3261533000,
+    "total_duration": 3626297333,
+    "load_duration": 358375,
+    "wall": 3.6274020671844482
+   },
+   "ringkas": null,
+   "item_dtk": 3.627661943435669
+  },
+  "yt_UgyByDX3YBxe6gnoHmR4AaABAg": {
+   "judge": {
+    "prompt_eval_count": 535,
+    "prompt_eval_duration": 813526000,
+    "eval_count": 26,
+    "eval_duration": 2141420000,
+    "total_duration": 3276652083,
+    "load_duration": 442041,
+    "wall": 3.2781238555908203
+   },
+   "ringkas": {
+    "prompt_eval_count": 200,
+    "prompt_eval_duration": 283505000,
+    "eval_count": 54,
+    "eval_duration": 2763408000,
+    "total_duration": 3049711833,
+    "load_duration": 442083,
+    "wall": 3.051447868347168
+   },
+   "item_dtk": 3.2787439823150635
+  }
+ }
+}

@@ -81,10 +81,35 @@ Ketiga model tidak muat bersamaan di memori GPU yang tersedia untuk Ollama (17,8
 
 Cascade hanya sekitar 8% lebih cepat dari ringkasan paralel, masih dalam rentang noise. Penyebabnya, tahap A menambah sekitar 0,27 dtk/item untuk semua item, dan v4 tetap menilai sekitar separuh item. Ditambah perlu pengaturan muat/lepas model, jadi cascade **tidak dipasang**.
 
+## Speculative decoding (9 Des 2026 malam)
+
+Idenya "big.LITTLE" versi LLM. Model kecil menebak beberapa token sekaligus, lalu v4 memeriksa semuanya dalam satu langkah. Karena temperature 0, jawaban akhir tetap jawaban v4.
+
+Uji ini memakai `llama-server` bawaan Ollama.app (`/Applications/Ollama.app/Contents/Resources/llama-server`, opsi `-md` / `--spec-type`), sehingga tidak ada yang perlu diunduh. Penebaknya `qwen2.5:3b-krisis-ram` (Q8). Penilai dipanggil lewat API OpenAI llama-server di port 8090, sedangkan peringkas tetap lewat Ollama dan jalan paralel. Skripnya `uji_spec.sh` dan `harness.py --judge-url`.
+
+Uji pada 120 item pertama run 3D008D45. Item awal ini lebih banyak komentar panjang, jadi angkanya lebih tinggi daripada angka 381 item:
+
+| Setelan | dtk/item | Token tebakan diterima | Sentimen sama dengan v4 |
+|---|---|---|---|
+| Pembanding: v4 lewat Ollama (alur app) | 1,54 | – | 120/120 |
+| llama-server tanpa penebak, 4 slot | 1,48 | – | 120/120 |
+| llama-server + penebak n-gram dari prompt, 4 slot | 1,42 | – | 120/120 |
+| llama-server + penebak 3B, 2 slot | 1,78 | 70% | 120/120 |
+| llama-server + penebak 3B, 1 slot | 1,98 | 70% | 120/120 |
+| (381 item) llama-server + penebak 3B, 4 slot | 1,73 (vs 1,10) | 76% | 380/381 |
+
+Penjelasannya:
+- Satu permintaan memang jadi jauh lebih cepat. Dengan 1 slot, menulis 28 token turun dari sekitar 3,5 dtk menjadi 1,3 dtk.
+- Tapi app menilai 4 komentar bersamaan. Dalam mode ini GPU sudah penuh terpakai, jadi throughput lebih tinggi daripada speculative satu per satu.
+- Kalau speculative digabung dengan 4 slot, pekerjaan menebak hanya menambah beban dan memori (v4 + penebak + peringkas).
+- Penebak n-gram dan llama-server tanpa penebak hanya 4–8% lebih cepat, masih dalam rentang noise. Untung sekecil itu tidak sebanding dengan menjalankan server terpisah di luar Ollama.
+
+Kesimpulannya: speculative decoding **tidak dipasang**.
+
 ## Keputusan
 
 - **Dipasang:** ringkasan 3B berjalan bersamaan dengan penilai v4. Label sama 381/381, waktu klasifikasi turun sekitar 12% (1,25 → 1,10 dtk/item di uji ini).
-- **Tidak dipasang:** cascade (untungnya kecil) dan 3B sebagai penilai tunggal (hanya 85% sama dengan v4). App tetap memakai `qwen2.5:14b-krisis-ram-v4`.
+- **Tidak dipasang:** cascade (untungnya kecil), speculative decoding (lebih lambat kalau 4 komentar dinilai bersamaan), dan 3B sebagai penilai tunggal (hanya 85% sama dengan v4). App tetap memakai `qwen2.5:14b-krisis-ram-v4`.
 - **Opsi terbuka untuk user:** 3B sebagai penilai tunggal sekitar 3x lebih cepat, dan skornya lebih tinggi atau setara di ketiga acuan set uji. Kekurangannya, presisi Positif lebih rendah dan 15% label berbeda dari v4 di data nyata.
 
 ## Tes di app (build terpasang, 9 Des 2026 21:28)
@@ -104,5 +129,6 @@ Run preset Krisis RAM `11294B5E`, data hasil crawl baru (bukan data yang sama de
 | `cascade_dua_tahap.py` | Cascade dua tahap dengan muat/lepas model eksplisit |
 | `simulasi_cascade.py` | Sapuan ambang keyakinan dan cek patokan |
 | `siapkan_data_3b.py`, `lora_judge3b.yaml`, `hf_ke_gguf_qwen2_3b.py`, `lanjut_3b.sh` | Data, training, konversi GGUF, dan pipeline sesudah training penilai 3B |
+| `uji_spec.sh` | Matriks uji speculative decoding lewat llama-server bawaan Ollama.app |
 | `restart_ollama.sh`, `pantau.sh`, `progres.sh` | Utilitas restart Ollama dengan N paralel, pemantau, dan progress bar |
 | `hasil/` | Prediksi (id dan label) serta ringkasan waktu tiap varian |

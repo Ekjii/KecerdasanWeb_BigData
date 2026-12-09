@@ -52,7 +52,35 @@ def yakin(lp):
     return None, {}
 
 
+JUDGE_URL = ""  # diisi --judge-url: penilai lewat llama-server (speculative decoding), API OpenAI
+
+
+def chat_llama(system, user, fmt_json):
+    b = {"messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
+         "temperature": 0, "cache_prompt": True}
+    if fmt_json:
+        b["response_format"] = {"type": "json_object"}
+    for i in range(3):
+        try:
+            t = time.time()
+            r = json.load(urllib.request.urlopen(urllib.request.Request(
+                JUDGE_URL + "/v1/chat/completions", json.dumps(b).encode(), {"Content-Type": "application/json"}), timeout=600))
+            tm = r.get("timings", {})
+            st = {"prompt_eval_count": tm.get("prompt_n", 0), "prompt_eval_duration": tm.get("prompt_ms", 0) * 1e6,
+                  "eval_count": tm.get("predicted_n", 0), "eval_duration": tm.get("predicted_ms", 0) * 1e6,
+                  "total_duration": (tm.get("prompt_ms", 0) + tm.get("predicted_ms", 0)) * 1e6, "load_duration": 0,
+                  "cache_n": tm.get("cache_n", 0), "draft_n": tm.get("draft_n", 0),
+                  "draft_n_accepted": tm.get("draft_n_accepted", 0), "wall": time.time() - t}
+            return r["choices"][0]["message"]["content"], st
+        except Exception as e:  # noqa: BLE001
+            err = e
+            time.sleep(1 + i)
+    raise RuntimeError(str(err))
+
+
 def chat(model, system, user, fmt_json, max_tok=None, logprobs=False):
+    if JUDGE_URL and model == "@llama":
+        return chat_llama(system, user, fmt_json)
     opt = {"temperature": 0, "num_ctx": 4096}
     if max_tok:
         opt["num_predict"] = max_tok
@@ -119,8 +147,13 @@ def main():
     ap.add_argument("--cascade", default="", help="penilai kecil dulu (mis. qwen2.5:3b-krisis-ram); yang ragu ke --judge")
     ap.add_argument("--ambang", type=float, default=0.9)
     ap.add_argument("--kelas", default="Negatif,Netral", help="kelas yang boleh diputus penilai kecil")
+    ap.add_argument("--judge-url", default="", help="penilai lewat llama-server di URL ini (mis. http://127.0.0.1:8090)")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
+    global JUDGE_URL
+    if a.judge_url:
+        JUDGE_URL = a.judge_url.rstrip("/")
+        a.judge = "@llama"
     items = muat(a.set)
     if a.batas:
         items = items[:a.batas]
@@ -179,6 +212,8 @@ def main():
         "judge_prompt_dtk_rata": tot(js, "prompt_eval_duration") / 1e9 / len(js),
         "judge_output_dtk_rata": tot(js, "eval_duration") / 1e9 / len(js),
         "judge_total_dtk_rata": tot(js, "total_duration") / 1e9 / len(js),
+        "draft_diterima": (sum(x.get("draft_n_accepted", 0) for x in js) / max(1, sum(x.get("draft_n", 0) for x in js))),
+        "prompt_tok_dari_cache_rata": sum(x.get("cache_n", 0) for x in js) / len(js),
         "dioper_ke_besar": sum(1 for x in js if x.get("oleh") == "besar"),
         "ringkas_panggilan": len(rs),
         "ringkas_total_dtk_rata": (tot(rs, "total_duration") / 1e9 / len(rs)) if rs else 0,

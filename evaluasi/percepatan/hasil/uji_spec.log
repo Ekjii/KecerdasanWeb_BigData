@@ -1,0 +1,19 @@
+[?2026h[?25l[1G[K[?25h[?2026l[?25l[2K[1G[?25h{"item": 120, "dtk_total": 176.958, "dtk_per_item": 1.475, "judge_prompt_tok_rata": 100.942, "judge_output_tok_rata": 27.867, "judge_prompt_dtk_rata": 1.32, "judge_output_dtk_rata": 4.356, "judge_total_dtk_rata": 5.676, "draft_diterima": 0.0, "prompt_tok_dari_cache_rata": 420.2, "dioper_ke_besar": 0, "ringkas_panggilan": 78, "ringkas_total_dtk_rata": 2.949}
+== tanpa_draft_np4
+hasil/spec_tanpa_draft_np4.json: 1.475 dtk/item | sentimen sama 100.0% | aspek 119 | relevan 120 | gagal parse 0 | output 27.9 tok, decode 4.36s, prefill 1.32s
+{"item": 120, "dtk_total": 236.996, "dtk_per_item": 1.975, "judge_prompt_tok_rata": 84.192, "judge_output_tok_rata": 27.867, "judge_prompt_dtk_rata": 0.672, "judge_output_dtk_rata": 1.302, "judge_total_dtk_rata": 1.973, "draft_diterima": 0.701, "prompt_tok_dari_cache_rata": 436.95, "dioper_ke_besar": 0, "ringkas_panggilan": 78, "ringkas_total_dtk_rata": 1.31}
+== draft_np1
+hasil/spec_draft_np1.json: 1.975 dtk/item | sentimen sama 100.0% | aspek 119 | relevan 120 | gagal parse 0 | output 27.9 tok, decode 1.30s, prefill 0.67s
+{"item": 120, "dtk_total": 234.779, "dtk_per_item": 1.956, "judge_prompt_tok_rata": 84.192, "judge_output_tok_rata": 27.867, "judge_prompt_dtk_rata": 0.663, "judge_output_dtk_rata": 1.293, "judge_total_dtk_rata": 1.956, "draft_diterima": 0.701, "prompt_tok_dari_cache_rata": 436.95, "dioper_ke_besar": 0, "ringkas_panggilan": 78, "ringkas_total_dtk_rata": 1.168}
+== draft_np1_conc2
+hasil/spec_draft_np1_conc2.json: 1.956 dtk/item | sentimen sama 100.0% | aspek 119 | relevan 120 | gagal parse 0 | output 27.9 tok, decode 1.29s, prefill 0.66s
+{"item": 120, "dtk_total": 213.7, "dtk_per_item": 1.781, "judge_prompt_tok_rata": 89.783, "judge_output_tok_rata": 27.867, "judge_prompt_dtk_rata": 1.454, "judge_output_dtk_rata": 1.806, "judge_total_dtk_rata": 3.261, "draft_diterima": 0.701, "prompt_tok_dari_cache_rata": 431.358, "dioper_ke_besar": 0, "ringkas_panggilan": 78, "ringkas_total_dtk_rata": 1.752}
+== draft_np2
+hasil/spec_draft_np2.json: 1.781 dtk/item | sentimen sama 100.0% | aspek 119 | relevan 120 | gagal parse 0 | output 27.9 tok, decode 1.81s, prefill 1.45s
+{"item": 120, "dtk_total": 169.741, "dtk_per_item": 1.415, "judge_prompt_tok_rata": 100.875, "judge_output_tok_rata": 27.867, "judge_prompt_dtk_rata": 1.5, "judge_output_dtk_rata": 4.029, "judge_total_dtk_rata": 5.529, "draft_diterima": 0.0, "prompt_tok_dari_cache_rata": 420.267, "dioper_ke_besar": 0, "ringkas_panggilan": 78, "ringkas_total_dtk_rata": 2.309}
+== ngram_np4
+hasil/spec_ngram_np4.json: 1.415 dtk/item | sentimen sama 100.0% | aspek 119 | relevan 120 | gagal parse 0 | output 27.9 tok, decode 4.03s, prefill 1.50s
+{"item": 120, "dtk_total": 184.471, "dtk_per_item": 1.537, "judge_prompt_tok_rata": 521.142, "judge_output_tok_rata": 27.9, "judge_prompt_dtk_rata": 1.26, "judge_output_dtk_rata": 4.566, "judge_total_dtk_rata": 6.126, "draft_diterima": 0.0, "prompt_tok_dari_cache_rata": 0.0, "dioper_ke_besar": 0, "ringkas_panggilan": 78, "ringkas_total_dtk_rata": 2.918}
+== pembanding ollama
+hasil/spec_pembanding_ollama.json: 1.537 dtk/item | sentimen sama 120/120 (100.0%) | aspek 120 | relevan 120 | gagal parse 0 | output 27.9 tok, decode 4.57s, prefill 1.26s
+SELESAI

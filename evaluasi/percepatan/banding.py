@@ -4,7 +4,7 @@ import json, sys
 base = json.load(open(sys.argv[1]))["pred"]
 for f in sys.argv[2:]:
     d = json.load(open(f)); p = d["pred"]; r = d["ringkasan"]
-    ids = list(base)
+    ids = [i for i in base if i in p]
     s = sum(p[i].get("sentimen") == base[i].get("sentimen") for i in ids)
     a = sum(p[i].get("aspek_utama") == base[i].get("aspek_utama") for i in ids)
     rl = sum((p[i].get("relevan") is not False) == (base[i].get("relevan") is not False) for i in ids)
