@@ -54,7 +54,7 @@ const cfg = {
   filterTerms: ['ram', 'dram', 'nand', 'hbm', 'ddr', 'lpddr', 'gddr', 'ssd', 'micron', 'hynix', 'cxmt', 'ymtc',
                 'memori', 'memory chip', 'memory price', 'memory shortage', 'memory crisis', 'memory market', 'memory supply'],
   sejak: '2025-01-01T00:00:00.000Z',
-  // Reddit tidak dipakai: riset dengan data Reddit wajib lewat program Reddit for Researchers (menunggu persetujuan)
+  // Reddit tidak dipakai: riset dengan data Reddit wajib lewat program Reddit for Researchers (khusus riset pascasarjana/dosen; tugas S1 tidak memenuhi syarat)
   sumber: { hnStories: true, hnComments: true, gnEN: true, gnID: true, youtube: true, bluesky: true, mastodon: true, reddit: false },
   lengkap,
   ...(lengkap

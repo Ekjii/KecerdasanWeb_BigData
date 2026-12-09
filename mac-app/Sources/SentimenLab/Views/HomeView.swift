@@ -120,7 +120,7 @@ struct HomeView: View {
     private var internetCard: some View {
         ServiceCard(title: "Sumber data", symbol: "globe", status: services.internet,
                     lines: [ApiKeys.youtubeKey == nil ? "YouTube: API key belum diisi" : "YouTube Data API: siap",
-                            ApiKeys.redditReady ? "Reddit Data API: siap" : "Reddit: menunggu persetujuan RFR"]) {
+                            ApiKeys.redditReady ? "Reddit Data API: siap" : "Reddit: tidak dipakai (tidak memenuhi syarat RFR)"]) {
             HStack(spacing: 8) {
                 ForEach(["YouTube", "Hacker News", "Google News", "Bluesky", "Mastodon", "Reddit"], id: \.self) { src in
                     SourceLogo(source: src, size: 16)

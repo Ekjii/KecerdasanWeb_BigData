@@ -33,7 +33,7 @@ Saat analisis dimulai, app menjalankan workflow n8n **“Sentimen Lab - Crawler 
 - Kalau n8n tidak tersedia/gagal, app memakai crawler bawaan (Swift) dengan metode yang sama.
 
 ## Sumber data (resmi, tanpa scraping)
-HN Search API (Algolia) untuk Stories & Comments · Google News RSS (EN & ID) · YouTube Data API v3 · Bluesky AppView API · Mastodon API · Reddit (menunggu persetujuan program Reddit for Researchers; riset dengan data Reddit wajib lewat program itu). X, Instagram, TikTok, dan kolom komentar situs berita tidak dipakai karena tidak punya API resmi gratis untuk membaca komentar publik. API key disimpan di `~/Library/Application Support/SentimenLab/config.json` (izin 0600, tidak masuk repo), diisi lewat Pengaturan, tab YouTube.
+HN Search API (Algolia) untuk Stories & Comments · Google News RSS (EN & ID) · YouTube Data API v3 · Bluesky AppView API · Mastodon API · Reddit tidak dipakai: riset dengan data Reddit wajib lewat program Reddit for Researchers, dan menurut balasan Reddit Support 8 Des 2026 program itu khusus riset pascasarjana/dosen, sedangkan tugas kuliah S1 tidak memenuhi syarat. X, Instagram, TikTok, dan kolom komentar situs berita tidak dipakai karena tidak punya API resmi gratis untuk membaca komentar publik. API key disimpan di `~/Library/Application Support/SentimenLab/config.json` (izin 0600, tidak masuk repo), diisi lewat Pengaturan, tab YouTube.
 
 ## Build
 Butuh Xcode (Command Line Tools saja tidak cukup untuk SDK terbaru).

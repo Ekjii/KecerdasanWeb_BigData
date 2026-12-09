@@ -199,7 +199,7 @@ struct NewAnalysisView: View {
                          note: "hashtag di mastodon.social") { EmptyView() }
             sourceToggle("Reddit · Komentar",
                          Binding(get: { model.draft.reddit }, set: { model.draft.pakaiReddit = $0 }),
-                         note: ApiKeys.redditReady ? "Reddit Data API (via n8n)" : "menunggu persetujuan Reddit for Researchers, dilewati") { EmptyView() }
+                         note: ApiKeys.redditReady ? "Reddit Data API (via n8n)" : "tidak dipakai: proyek S1 tidak memenuhi syarat Reddit for Researchers") { EmptyView() }
             Stepper("Batas komentar unik per sumber: \(model.draft.batas)",
                     value: Binding(get: { model.draft.batas }, set: { model.draft.batasPerSumber = $0 }), in: 20...2000, step: 10)
                 .font(.caption).controlSize(.small)
