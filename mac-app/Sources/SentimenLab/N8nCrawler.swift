@@ -84,12 +84,17 @@ enum N8nCrawler {
         }
     }
 
-    /// Import workflow ke n8n kalau belum ada (sekali per sesi app).
+    /// Workflow tugas (n8n/workflow_krisis_ram_multisource.json), ikut di-import supaya editor n8n sama dengan repo.
+    static var workflowTugas: URL { Pref.repoURL.appendingPathComponent("n8n/workflow_krisis_ram_multisource.json") }
+
+    /// Import ulang workflow dari repo ke database n8n (sekali per sesi app). `n8n execute` memakai versi
+    /// di database, jadi tanpa import ulang perubahan file workflow tidak ikut terpakai. Import dengan ID
+    /// yang sama menimpa versi lama.
     static func ensureImported() async throws {
         if imported { return }
-        let list = String(decoding: try await runN8n(["list:workflow"], timeout: 120), as: UTF8.self)
-        if !list.contains(workflowID) {
-            _ = try await runN8n(["import:workflow", "--input=\(workflowFile.path)"], timeout: 120)
+        _ = try await runN8n(["import:workflow", "--input=\(workflowFile.path)"], timeout: 120)
+        if FileManager.default.fileExists(atPath: workflowTugas.path) {
+            _ = try? await runN8n(["import:workflow", "--input=\(workflowTugas.path)"], timeout: 120)
         }
         imported = true
     }
@@ -103,14 +108,13 @@ enum N8nCrawler {
             "keywordsEN": c.keywordsEN, "keywordsID": c.keywordsID, "filterTerms": c.filterTerms,
             "sejak": Dates.iso.string(from: c.sejak),
             "sumber": ["hnStories": c.pakaiHNStories, "hnComments": c.pakaiHNComments, "gnEN": c.pakaiGNEN, "gnID": c.pakaiGNID,
-                       "youtube": c.pakaiYouTube, "bluesky": c.bluesky, "mastodon": c.mastodon, "reddit": c.reddit],
+                       "youtube": c.pakaiYouTube, "bluesky": c.bluesky, "mastodon": c.mastodon],
             "maxStories": c.maxStories, "commentStories": c.commentStories, "commentsPerStory": c.commentsPerStory,
             "newsPerLang": c.newsPerLang, "ytVideosPerQuery": c.ytVideosPerQuery, "ytCommentsPerVideo": c.ytCommentsPerVideo,
             "batas": c.batas, "halaman": c.halaman, "ytKandidat": c.ytKandidat, "lengkap": c.isLengkap,
         ]
         var env = ["SENTIMENLAB_REQUEST": String(decoding: try JSONSerialization.data(withJSONObject: request), as: UTF8.self)]
         if let k = ApiKeys.youtubeKey { env["SENTIMENLAB_YT_KEY"] = k }
-        if let id = ApiKeys.redditID, let sec = ApiKeys.redditSecret { env["SENTIMENLAB_REDDIT_ID"] = id; env["SENTIMENLAB_REDDIT_SECRET"] = sec }
 
         // n8n tidak membuat folder sendiri saat menulis file; siapkan folder hasil crawl mentah
         try? FileManager.default.createDirectory(at: Pref.repoURL.appendingPathComponent("database/sentimenlab_crawl"),

@@ -75,7 +75,6 @@ enum SourceKind {
         if source.contains("YouTube") { return "youtube" }
         if source.contains("Bluesky") { return "bluesky" }
         if source.contains("Mastodon") { return "mastodon" }
-        if source.contains("Reddit") { return "reddit" }
         if source.contains("Google") { return "googlenews" }
         if source.contains("Hacker News") || source.hasPrefix("HN") { return "hackernews" }
         return nil
@@ -187,7 +186,6 @@ struct RunConfig: Codable, Hashable {
     var ytCommentsPerVideo: Int
     var pakaiBluesky: Bool? = nil
     var pakaiMastodon: Bool? = nil
-    var pakaiReddit: Bool? = nil
     /// batas atas komentar unik per sumber (pengaman saturasi)
     var batasPerSumber: Int? = nil
     /// skala data: false/nil = Demo (ratusan, beberapa menit), true = Lengkap (ribuan, 1-3 jam)
@@ -215,7 +213,6 @@ struct RunConfig: Codable, Hashable {
 
     var bluesky: Bool { pakaiBluesky ?? false }
     var mastodon: Bool { pakaiMastodon ?? false }
-    var reddit: Bool { pakaiReddit ?? false }
     var batas: Int { batasPerSumber ?? 80 }
 
     static let panduanUmum = """
@@ -273,7 +270,6 @@ struct RunConfig: Codable, Hashable {
         if pakaiYouTube { s.append("YouTube") }
         if bluesky { s.append("Bluesky") }
         if mastodon { s.append("Mastodon") }
-        if reddit { s.append("Reddit") }
         return s
     }
 
@@ -287,7 +283,6 @@ struct RunConfig: Codable, Hashable {
         if pakaiYouTube { n += min(batas, (keywordsID.isEmpty ? keywordsEN : keywordsID).count * ytVideosPerQuery * ytCommentsPerVideo / 2) }
         if bluesky { n += min(batas, (keywordsEN.count + keywordsID.count) * 10 * halaman) }
         if mastodon { n += min(batas / 2, 20 * halaman) }
-        if reddit { n += min(batas, 40) }
         return n
     }
 

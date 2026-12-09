@@ -45,7 +45,7 @@ sentimen, sedangkan ringkasan cukup pakai model kecil 3B (5–6× lebih cepat). 
 | `n8n/workflow_krisis_ram_multisource.json` | **Workflow utama**: 6 sumber → Ollama multi-model lokal → 2 CSV |
 | `n8n/bangun_workflow_tugas.py` | Membangun workflow utama dari node crawler terbaru (jalankan ulang kalau crawler diubah) |
 | `n8n/workflow_krisis_ram_youtube.json` | Versi awal: crawling komentar YouTube terpisah. Sekarang YouTube sudah di-crawl langsung di workflow utama |
-| `n8n/workflow_sentimenlab_crawler.json` | Crawler multi-source (YouTube, Hacker News, Google News, Bluesky, Mastodon; Reddit tidak dipakai: tidak memenuhi syarat Reddit for Researchers, yang khusus riset pascasarjana/dosen) yang dijalankan app Sentimen Lab untuk topik bebas; permintaan & API key lewat env, hasil mentah ke `database/sentimenlab_crawl/` |
+| `n8n/workflow_sentimenlab_crawler.json` | Crawler multi-source (YouTube, Hacker News, Google News, Bluesky, Mastodon) yang dijalankan app Sentimen Lab untuk topik bebas; permintaan & API key lewat env, hasil mentah ke `database/sentimenlab_crawl/` |
 | `mac-app/` | Source app macOS **Sentimen Lab** (SwiftUI): analisis sentimen topik bebas lewat chat, crawling via workflow n8n di atas, klasifikasi multi-model Ollama otomatis. Build: `mac-app/build.sh` |
 | `evaluasi/` | Uji akurasi klasifikasi (vs label Claude & Gemini) + fine-tune LoRA model penilai `qwen2.5:14b-krisis-ram-v4` (v1 → v2 → v3 → v4); laporan di `evaluasi/LAPORAN_AKURASI.md`. Juga fine-tune LoRA model penyusun kesimpulan app `qwen3.5:4b-krisis-ram` (distilasi dari `gemma4:12b`); laporan di `evaluasi/kesimpulan/FINETUNE.md` |
 | `database/krisis_ram_komentar.csv` | **Dataset utama**: 2.674 komentar asli + sentimen (YouTube, HN, Bluesky, Mastodon) |
@@ -102,7 +102,7 @@ Prasyarat: [Ollama](https://ollama.com) dengan model `qwen2.5:14b-krisis-ram-v4`
 `evaluasi/LAPORAN_AKURASI.md`) dan `qwen2.5:3b` (`ollama pull qwen2.5:3b`), Node.js 20 + `npm i -g n8n`, Python 3,
 dan API key YouTube Data API v3. Kalau model fine-tune belum ada, cukup `ollama pull qwen2.5:14b`.
 
-Setting Ollama yang dipakai (di Mac ini dipasang otomatis tiap login lewat LaunchAgent):
+Setting Ollama yang dipakai. App Sentimen Lab memasangnya sendiri tiap dibuka (lihat `mac-app/README.md`), dan di Mac ini juga dipasang tiap login lewat LaunchAgent:
 
 ```bash
 launchctl setenv OLLAMA_NUM_PARALLEL 4        # 4 komentar dinilai bersamaan
@@ -110,7 +110,7 @@ launchctl setenv OLLAMA_FLASH_ATTENTION 1     # lebih cepat
 launchctl setenv OLLAMA_KV_CACHE_TYPE q8_0    # cache lebih hemat memori
 ```
 
-Setelah itu buka ulang aplikasi Ollama. Dengan flash attention + KV cache q8_0, model penilai ±30% lebih cepat
+Setelah itu buka ulang aplikasi Ollama (app Sentimen Lab melakukannya otomatis kalau server Ollama yang jalan belum memakai setelan ini). Dengan flash attention + KV cache q8_0, model penilai ±30% lebih cepat
 (1,87 → 1,29 detik/komentar) dan labelnya tetap sama (200/200 sampel Uji 5 identik).
 Diuji lewat `docker compose` (skala demo, 8 Des 2026): 357 item dinilai, 0 gagal, selesai 7,9 menit.
 Sebelum percepatan, run demo yang sama butuh 12,6 menit.

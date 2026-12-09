@@ -71,15 +71,9 @@ enum ApiKeys {
     }
 
     static var youtubeKey: String? { all["youtubeApiKey"] }
-    static var redditID: String? { all["redditClientId"] }
-    static var redditSecret: String? { all["redditClientSecret"] }
-    static var redditReady: Bool { redditID != nil && redditSecret != nil }
 
     @discardableResult
     static func setYoutubeKey(_ key: String?) -> Bool { set(["youtubeApiKey": key]) }
-
-    @discardableResult
-    static func setReddit(id: String?, secret: String?) -> Bool { set(["redditClientId": id, "redditClientSecret": secret]) }
 
     /// Simpan ke config.json dengan izin 0600 (hanya akun Mac ini yang bisa membaca). Nilai kosong = dihapus.
     @discardableResult

@@ -31,6 +31,10 @@ final class ServiceManager: ObservableObject {
     @Published var n8nStartedByApp = false
     @Published var pullProgress: Double?
     @Published var pullStatus = ""
+    /// nil = belum dicek atau server Ollama bukan dari Ollama.app/app ini (env-nya tidak bisa dipastikan)
+    @Published var ollamaCepat: Bool?
+    /// workflow n8n di repo sudah di-import ulang di sesi app ini
+    @Published var workflowSiap = false
 
     private var n8nProcess: Process?
     /// false selama restart_n8n.sh masih mematikan n8n lama (status /healthz belum boleh dipercaya).
@@ -42,12 +46,38 @@ final class ServiceManager: ObservableObject {
 
     // MARK: Startup
 
+    /// Dipanggil sekali saat app dibuka: semua layanan disiapkan otomatis supaya app langsung siap dipakai.
+    /// Ollama dan n8n disiapkan bersamaan (tidak saling bergantung).
     func bootstrap() async {
+        Self.pasangEnvOllama()
         await refreshAll()
-        if Pref.autoStartOllama, ollama != .running { await startOllama() }
+        async let o: Void = siapkanOllama()
+        async let n: Void = siapkanN8n()
+        _ = await (o, n)
+    }
+
+    private func siapkanOllama() async {
+        guard Pref.autoStartOllama else { await cekSetelanOllama(); return }
+        if ollama != .running {
+            await startOllama()
+        } else {
+            await cekSetelanOllama()
+            if ollamaCepat == false { await restartOllama() }
+        }
+    }
+
+    private func siapkanN8n() async {
+        guard Pref.autoStartN8n else { return }
         // n8n kadang menggantung (dan proses lama tetap hidup setelah app ditutup), jadi tiap app dibuka
         // n8n milik proyek ini dimatikan lalu dinyalakan ulang lewat restart_n8n.sh.
-        if Pref.autoStartN8n { await startN8n(restart: true) }
+        await startN8n(restart: true)
+        // workflow di database n8n disamakan dengan file di repo (n8n execute memakai versi di database)
+        do {
+            try await N8nCrawler.ensureImported()
+            workflowSiap = true
+        } catch {
+            appendLog("Import workflow gagal: \(error.localizedDescription)")
+        }
     }
 
     func refreshAll() async {
@@ -55,6 +85,7 @@ final class ServiceManager: ObservableObject {
         async let b: Void = checkN8n()
         async let c: Void = checkInternet()
         _ = await (a, b, c)
+        await cekSetelanOllama()
     }
 
     // MARK: Ollama
@@ -79,7 +110,57 @@ final class ServiceManager: ObservableObject {
         }
     }
 
+    // MARK: Setelan cepat Ollama
+
+    /// Hasil ukur di Mac ini (penilai 14B, 4 komentar paralel, 48 item): tanpa setelan ±1,9 dtk/item, dengan setelan ±1,3.
+    nonisolated static let envCepat: [(String, String)] = [
+        ("OLLAMA_NUM_PARALLEL", "4"), ("OLLAMA_FLASH_ATTENTION", "1"), ("OLLAMA_KV_CACHE_TYPE", "q8_0"),
+    ]
+    private nonisolated static let polaServerApp = "^/Applications/Ollama.app/Contents/Resources/ollama serve"
+
+    /// Pasang env di sesi launchd pengguna, supaya Ollama.app yang dinyalakan sesudahnya ikut memakainya.
+    nonisolated static func pasangEnvOllama() {
+        for (k, v) in envCepat { _ = jalankan("/bin/launchctl", ["setenv", k, v]) }
+    }
+
+    private nonisolated static var ollamaAppJalan: Bool {
+        !NSRunningApplication.runningApplications(withBundleIdentifier: "com.electron.ollama").isEmpty
+    }
+
+    /// PID server `ollama serve` milik Ollama.app (atau yang dinyalakan app ini), nil kalau tidak ada.
+    private func pidServerOllama() -> Int32? {
+        if let p = ollamaProcess, p.isRunning { return p.processIdentifier }
+        let out = Self.jalankan("/usr/bin/pgrep", ["-f", Self.polaServerApp]) ?? ""
+        return out.split(whereSeparator: \.isNewline).first.flatMap { Int32($0) }
+    }
+
+    /// Cek apakah server Ollama yang sedang jalan memakai setelan cepat (dibaca dari env prosesnya).
+    func cekSetelanOllama() async {
+        guard ollama == .running, let pid = pidServerOllama() else { ollamaCepat = nil; return }
+        let env = Self.jalankan("/bin/ps", ["eww", "-o", "command=", "-p", String(pid)]) ?? ""
+        ollamaCepat = Self.envCepat.allSatisfy { env.contains("\($0.0)=\($0.1)") }
+    }
+
+    /// Matikan Ollama yang jalan tanpa setelan cepat, lalu nyalakan lagi (mewarisi env launchctl).
+    func restartOllama() async {
+        Self.pasangEnvOllama()
+        ollama = .starting
+        if let p = ollamaProcess, p.isRunning { p.terminate() }
+        // Ollama.app harus ikut mati: kalau cuma servernya yang dimatikan, Ollama.app langsung menyalakan server
+        // baru dengan env lamanya sendiri (terlihat 9 Des 2026). NSRunningApplication.terminate() diabaikan Ollama.app,
+        // jadi pakai SIGTERM (sama dengan LaunchAgent com.sentimenlab.ollama-paralel), lalu SIGKILL kalau masih hidup.
+        Self.jalankan("/usr/bin/pkill", ["-x", "Ollama"])
+        for _ in 0..<20 where Self.ollamaAppJalan { try? await Task.sleep(for: .milliseconds(250)) }
+        if Self.ollamaAppJalan { Self.jalankan("/usr/bin/pkill", ["-9", "-x", "Ollama"]) }
+        Self.jalankan("/usr/bin/pkill", ["-f", Self.polaServerApp])
+        for _ in 0..<20 where pidServerOllama() != nil { try? await Task.sleep(for: .milliseconds(250)) }
+        if pidServerOllama() != nil { Self.jalankan("/usr/bin/pkill", ["-9", "-f", Self.polaServerApp]) }
+        try? await Task.sleep(for: .seconds(1))
+        await startOllama()
+    }
+
     func startOllama() async {
+        Self.pasangEnvOllama()
         ollama = .starting
         let appURL = URL(fileURLWithPath: "/Applications/Ollama.app")
         if FileManager.default.fileExists(atPath: appURL.path) {
@@ -91,6 +172,9 @@ final class ServiceManager: ObservableObject {
             let p = Process()
             p.executableURL = URL(fileURLWithPath: bin)
             p.arguments = ["serve"]
+            var env = ProcessInfo.processInfo.environment
+            for (k, v) in Self.envCepat { env[k] = v }
+            p.environment = env
             p.standardOutput = FileHandle.nullDevice
             p.standardError = FileHandle.nullDevice
             try? p.run()
@@ -102,7 +186,7 @@ final class ServiceManager: ObservableObject {
         for _ in 0..<30 {
             try? await Task.sleep(for: .seconds(1))
             await checkOllama(silent: true)
-            if ollama == .running { return }
+            if ollama == .running { await cekSetelanOllama(); return }
         }
         ollama = .error("Ollama tidak merespons")
     }
@@ -288,6 +372,21 @@ final class ServiceManager: ObservableObject {
     }
 
     // MARK: Util
+
+    /// Jalankan perintah singkat dan kembalikan stdout (nil kalau gagal dijalankan).
+    @discardableResult
+    nonisolated static func jalankan(_ bin: String, _ args: [String]) -> String? {
+        let p = Process()
+        p.executableURL = URL(fileURLWithPath: bin)
+        p.arguments = args
+        let out = Pipe()
+        p.standardOutput = out
+        p.standardError = FileHandle.nullDevice
+        do { try p.run() } catch { return nil }
+        let data = out.fileHandleForReading.readDataToEndOfFile()
+        p.waitUntilExit()
+        return String(decoding: data, as: UTF8.self)
+    }
 
     nonisolated static func findExecutable(_ name: String) -> String? {
         let fm = FileManager.default

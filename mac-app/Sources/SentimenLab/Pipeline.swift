@@ -14,7 +14,6 @@ final class PipelineRunner: ObservableObject {
         case youtube = "YouTube · Komentar"
         case bluesky = "Bluesky · Postingan"
         case mastodon = "Mastodon · Postingan"
-        case reddit = "Reddit · Komentar"
         case dedup = "Gabung komentar mirip"
         case classify = "Klasifikasi sentimen (Ollama)"
         case summary = "Menyusun kesimpulan"
@@ -31,7 +30,6 @@ final class PipelineRunner: ObservableObject {
             case .youtube: "play.rectangle"
             case .bluesky: "cloud"
             case .mastodon: "bubble.left.and.bubble.right"
-            case .reddit: "r.circle"
             case .dedup: "square.on.square"
             case .classify: "brain"
             case .summary: "text.badge.star"
@@ -132,7 +130,7 @@ final class PipelineRunner: ObservableObject {
         return []
     }
 
-    private static let crawlSteps: [StepID] = [.hnStories, .hnComments, .gnEN, .gnID, .youtube, .bluesky, .mastodon, .reddit]
+    private static let crawlSteps: [StepID] = [.hnStories, .hnComments, .gnEN, .gnID, .youtube, .bluesky, .mastodon]
 
     private static func step(forSource s: String) -> StepID? {
         switch s {
@@ -142,7 +140,6 @@ final class PipelineRunner: ObservableObject {
         case "YouTube": .youtube
         case "Bluesky": .bluesky
         case "Mastodon": .mastodon
-        case "Reddit": .reddit
         default: nil
         }
     }
@@ -242,7 +239,6 @@ final class PipelineRunner: ObservableObject {
         raw += await crawlStep(.mastodon, enabled: config.mastodon) {
             try await crawler.mastodon(progress: progressHandler(.mastodon))
         }
-        set(.reddit, .skipped, config.reddit ? "hanya tersedia lewat n8n" : "tidak dipilih")
 
         // 8. Dedup: id sama dibuang, komentar yang isinya mirip antar-sumber digabung
         var seen = Set<String>()

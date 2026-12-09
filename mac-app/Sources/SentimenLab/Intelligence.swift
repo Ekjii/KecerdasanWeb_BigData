@@ -139,7 +139,6 @@ enum Planner {
         c.pakaiGNID = true
         c.pakaiBluesky = true
         c.pakaiMastodon = true
-        c.pakaiReddit = false   // tidak memenuhi syarat Reddit for Researchers (lihat Pengaturan)
         // skala: Demo (ratusan) kecuali pengguna minta data banyak; koreksi tanpa menyebut skala mempertahankan skala sebelumnya
         let teks = conversation.joined(separator: " ").lowercased()
         let mintaBanyak = teks.range(of: "ribuan|ribu data|lengkap|sebanyak-banyaknya|sebanyak mungkin|data besar|big data", options: .regularExpression) != nil

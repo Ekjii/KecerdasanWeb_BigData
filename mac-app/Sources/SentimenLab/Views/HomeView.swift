@@ -79,6 +79,8 @@ struct HomeView: View {
                     lines: [
                         services.ollamaVersion.isEmpty ? nil : "Versi \(services.ollamaVersion)",
                         services.ollama == .running ? "\(services.models.count) model terpasang" : nil,
+                        services.ollamaCepat.map { $0 ? "Setelan cepat aktif: 4 paralel, flash attention, KV q8_0"
+                                                      : "Setelan cepat belum aktif (restart Ollama)" },
                     ].compactMap { $0 }) {
             if services.ollama == .running {
                 HStack(spacing: 6) {
@@ -94,6 +96,9 @@ struct HomeView: View {
                         Button("Unduh \(Pref.defaultModel)") { Task { await services.pullModel(Pref.defaultModel) } }
                     }
                 }
+                if services.ollamaCepat == false {
+                    Button("Restart Ollama dengan setelan cepat") { Task { await services.restartOllama() } }
+                }
             } else {
                 Button("Nyalakan Ollama") { Task { await services.startOllama() } }
                     .disabled(services.ollama.isBusy)
@@ -104,7 +109,8 @@ struct HomeView: View {
     private var n8nCard: some View {
         ServiceCard(title: "n8n", symbol: "point.3.connected.trianglepath.dotted", status: services.n8n,
                     lines: [services.n8n == .running ? "localhost:5678 · mesin crawling Sentimen Lab" : "Mesin crawling Sentimen Lab",
-                            services.n8nStartedByApp ? "Dinyalakan oleh Sentimen Lab" : nil].compactMap { $0 }) {
+                            services.n8nStartedByApp ? "Dinyalakan oleh Sentimen Lab" : nil,
+                            services.workflowSiap ? "Workflow crawler & tugas di-import ulang dari repo" : nil].compactMap { $0 }) {
             HStack {
                 if services.n8n == .running {
                     Button("Buka editor") { services.openN8nEditor() }
@@ -119,12 +125,10 @@ struct HomeView: View {
 
     private var internetCard: some View {
         ServiceCard(title: "Sumber data", symbol: "globe", status: services.internet,
-                    lines: [ApiKeys.youtubeKey == nil ? "YouTube: API key belum diisi" : "YouTube Data API: siap",
-                            ApiKeys.redditReady ? "Reddit Data API: siap" : "Reddit: tidak dipakai (tidak memenuhi syarat RFR)"]) {
+                    lines: [ApiKeys.youtubeKey == nil ? "YouTube: API key belum diisi" : "YouTube Data API: siap"]) {
             HStack(spacing: 8) {
-                ForEach(["YouTube", "Hacker News", "Google News", "Bluesky", "Mastodon", "Reddit"], id: \.self) { src in
+                ForEach(["YouTube", "Hacker News", "Google News", "Bluesky", "Mastodon"], id: \.self) { src in
                     SourceLogo(source: src, size: 16)
-                        .opacity(src == "Reddit" && !ApiKeys.redditReady ? 0.35 : 1)
                         .help(src)
                 }
             }

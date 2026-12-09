@@ -136,19 +136,6 @@
     },
     {
       "parameters": {
-        "jsCode": "const state = $input.first().json;\nconst cfg = state.cfg;\nconst items = state.items || [];\nconst log = state.log || [];\nconst http = (opts) => this.helpers.httpRequest(Object.assign(\n  { json: true, timeout: 30000, headers: { 'User-Agent': 'SentimenLab/1.0 (riset akademik non-komersial)' } }, opts));\nconst strip = s => String(s || '')\n  .replace(/<p>/gi, ' ').replace(/<br\\s*\\/?>/gi, ' ').replace(/<[^>]+>/g, ' ')\n  .replace(/&#x27;/g, \"'\").replace(/&#39;/g, \"'\").replace(/&quot;/g, '\"').replace(/&#x2F;/g, '/')\n  .replace(/&gt;/g, '>').replace(/&lt;/g, '<').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&')\n  .replace(/\\s+/g, ' ').trim();\nconst terms = (cfg.filterTerms || []).map(t => String(t).trim().toLowerCase()).filter(Boolean)\n  .map(t => t.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&').replace(/ /g, '\\\\s+'));\nconst matcher = terms.length ? new RegExp('\\\\b(' + terms.join('|') + ')(s|es|\\\\d\\\\w*)?\\\\b', 'i') : null;\nconst relevant = s => !matcher || matcher.test(s);\nconst minUnix = Math.floor(new Date(cfg.sejak).getTime() / 1000);\nconst minDate = new Date(cfg.sejak).toISOString().slice(0, 10);\nconst djb2 = s => { let h = 5381; for (const c of s) h = ((h * 33) ^ c.charCodeAt(0)) >>> 0; return h.toString(36); };\nconst cut = (t, n = 1500) => (t.length > n ? t.slice(0, n) + '…' : t);\nconst next = (list) => [{ json: { cfg, items: items.concat(list), log, stories: state.stories || [] } }];\nconst done = (src, list, note) => { log.push({ sumber: src, jumlah: list.length, catatan: note || '' }); return next(list); };\nconst skip = (src, why) => { log.push({ sumber: src, jumlah: 0, catatan: why }); return next([]); };\n\n// Reddit — Data API resmi (OAuth application-only). Aktif hanya jika kredensial app Reddit diisi di Sentimen Lab.\nif (!(cfg.sumber || {}).reddit) return skip('Reddit', 'tidak dipilih');\nconst id = $env.SENTIMENLAB_REDDIT_ID, secret = $env.SENTIMENLAB_REDDIT_SECRET;\nif (!id || !secret) return skip('Reddit', 'kredensial app Reddit belum diisi (perlu persetujuan Reddit)');\nlet token;\ntry {\n  const t = await http({ method: 'POST', url: 'https://www.reddit.com/api/v1/access_token', body: 'grant_type=client_credentials', json: false,\n    headers: { 'User-Agent': 'macos:sentimenlab:1.0 (riset akademik)', 'Content-Type': 'application/x-www-form-urlencoded',\n               Authorization: 'Basic ' + Buffer.from(id + ':' + secret).toString('base64') } });\n  token = JSON.parse(t).access_token;\n} catch (e) { return skip('Reddit', 'gagal login API: ' + (e.message || e)); }\nconst H = { 'User-Agent': 'macos:sentimenlab:1.0 (riset akademik)', Authorization: 'Bearer ' + token };\nconst posts = []; const seenP = new Set();\nfor (const q of (cfg.keywordsEN || []).concat(cfg.keywordsID || [])) {\n  let r;\n  try { r = await http({ url: 'https://oauth.reddit.com/search', qs: { q, sort: 'relevance', t: 'year', limit: 10, type: 'link' }, headers: H }); } catch (e) { continue; }\n  for (const c of ((r.data || {}).children || [])) {\n    const p = c.data || {};\n    if (!p.id || seenP.has(p.id) || (p.num_comments || 0) < 5 || !relevant(p.title || '')) continue;\n    seenP.add(p.id); posts.push(p);\n  }\n}\nposts.sort((a, b) => (b.num_comments || 0) - (a.num_comments || 0));\nconst out = [];\nfor (const p of posts.slice(0, 8)) {\n  if (out.length >= (cfg.batas || 80)) break;\n  let r;\n  try { r = await http({ url: `https://oauth.reddit.com/comments/${p.id}`, qs: { limit: 40, depth: 1, sort: 'top' }, headers: H }); } catch (e) { continue; }\n  const kids = (((r[1] || {}).data || {}).children || []).filter(k => k.kind === 't1');\n  for (const k of kids) {\n    const d = k.data || {}; const text = String(d.body || '').replace(/\\s+/g, ' ').trim();\n    if (text.length < 20 || text === '[deleted]' || text === '[removed]') continue;\n    const tanggal = new Date((d.created_utc || 0) * 1000).toISOString().slice(0, 10);\n    if (tanggal < minDate) continue;\n    out.push({ id: 'rd_' + d.id, tanggal, kategori: 'Komentar', source: 'Reddit', judul: strip(p.title), isi: cut(text),\n               engagement: Math.max(0, d.score || 0), url: null });\n  }\n}\nreturn done('Reddit', out, `${posts.length} thread relevan`);\n"
-      },
-      "id": "d4f0c004-0000-4000-8000-000000000010",
-      "name": "Crawl Reddit",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        1800,
-        300
-      ]
-    },
-    {
-      "parameters": {
         "jsCode": "// Data inti: buang ID ganda, gabungkan komentar yang isinya mirip (Jaccard kata >= 0,6) jadi \"+N serupa\"\nconst state = $input.first().json;\nconst tok = s => new Set(String(s).toLowerCase().replace(/https?:\\/\\/\\S+/g, ' ').split(/[^\\p{L}\\p{N}]+/u).filter(w => w.length >= 3));\nconst sim = (a, b) => { if (!a.size || !b.size) return false; if (a.size < 4 || b.size < 4) return a.size === b.size && [...a].every(x => b.has(x));\n  let i = 0; for (const x of a) if (b.has(x)) i++; return i / (a.size + b.size - i) >= 0.6; };\nconst seen = new Set(); const kom = []; const toks = []; const berita = []; let digabung = 0;\nfor (const it of state.items || []) {\n  if (seen.has(it.id)) continue;\n  seen.add(it.id);\n  if (it.kategori !== 'Komentar') { berita.push(it); continue; }\n  const t = tok(it.isi); const j = toks.findIndex(x => sim(x, t));\n  if (j >= 0) {\n    digabung++;\n    const keep = kom[j];\n    if ((it.engagement || 0) > (keep.engagement || 0)) { it.serupa = (keep.serupa || 0) + 1 + (it.serupa || 0); kom[j] = it; toks[j] = t; }\n    else keep.serupa = (keep.serupa || 0) + 1 + (it.serupa || 0);\n    continue;\n  }\n  kom.push(it); toks.push(t);\n}\nconst items = kom.concat(berita);\nconst perSumber = {}; for (const it of items) perSumber[it.source] = (perSumber[it.source] || 0) + 1;\nreturn [{ json: { topik: state.cfg.topik, selesai: new Date().toISOString(), log: state.log, digabung, perSumber, jumlah: items.length, items } }];\n"
       },
       "id": "d4f0c004-0000-4000-8000-000000000011",
@@ -197,7 +184,7 @@
     },
     {
       "parameters": {
-        "content": "## Sentimen Lab — Crawler Multi-Source\nDijalankan oleh app **Sentimen Lab** (`n8n execute`). Permintaan (topik, kata kunci, sumber) dikirim lewat env `SENTIMENLAB_REQUEST`; API key lewat env, tidak disimpan di workflow.\n\n**Sumber resmi:** HN Search API, Google News RSS, YouTube Data API v3, Bluesky AppView API, Mastodon API, Reddit Data API (jika kredensial disetujui).\n\nHasil crawl mentah disimpan ke `database/sentimenlab_crawl/`; klasifikasi sentimen (qwen2.5:14b) & kesimpulan dikerjakan app.",
+        "content": "## Sentimen Lab — Crawler Multi-Source\nDijalankan oleh app **Sentimen Lab** (`n8n execute`). Permintaan (topik, kata kunci, sumber) dikirim lewat env `SENTIMENLAB_REQUEST`; API key lewat env, tidak disimpan di workflow.\n\n**Sumber resmi:** HN Search API, Google News RSS, YouTube Data API v3, Bluesky AppView API, Mastodon API.\n\nHasil crawl mentah disimpan ke `database/sentimenlab_crawl/`; klasifikasi sentimen (qwen2.5:14b) & kesimpulan dikerjakan app.",
         "height": 240,
         "width": 560
       },
@@ -301,17 +288,6 @@
       ]
     },
     "Crawl Mastodon": {
-      "main": [
-        [
-          {
-            "node": "Crawl Reddit",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Crawl Reddit": {
       "main": [
         [
           {

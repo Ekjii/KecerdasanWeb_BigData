@@ -123,14 +123,6 @@ private struct YouTubeSettings: View {
                     .font(.caption).foregroundStyle(.secondary)
                 Link("Panduan resmi YouTube Data API", destination: URL(string: "https://developers.google.com/youtube/v3/getting-started")!)
             }
-            Section("Reddit (tidak dipakai)") {
-                Label("Tidak memenuhi syarat program Reddit for Researchers", systemImage: "xmark.circle")
-                    .foregroundStyle(.secondary)
-                Text("Menurut Responsible Builder Policy, riset dengan data Reddit wajib lewat program Reddit for Researchers (RFR), bukan Data API biasa. Balasan Reddit Support (8 Des 2026): RFR khusus riset pascasarjana atau dosen (tesis S2/S3, riset dosen, paper jurnal/konferensi); tugas kuliah dan karya S1 tidak memenuhi syarat. Data RFR juga hanya lewat BigQuery (telat 6 bulan, tanpa API). Karena itu Reddit tidak dipakai dan selalu dilewati.")
-                    .font(.caption).foregroundStyle(.secondary)
-                Link("Reddit for Researchers Program", destination: URL(string: "https://support.reddithelp.com/hc/en-us/articles/49381918834964-Reddit-for-Researchers-Program")!)
-                Link("Responsible Builder Policy", destination: URL(string: "https://support.reddithelp.com/hc/en-us/articles/42728983564564-Responsible-Builder-Policy")!)
-            }
             Section("Sumber tanpa kunci") {
                 Text("Hacker News (HN Search API), Google News RSS, Bluesky (API publik), dan Mastodon (API publik) tidak memerlukan kunci.")
                     .font(.caption).foregroundStyle(.secondary)
