@@ -1,33 +1,28 @@
-# Dashboard Sentimen Krisis RAM (lokal)
+# Dashboard Krisis RAM
 
-Dashboard dibuat dengan [Streamlit](https://streamlit.io) (open-source, Apache 2.0) dan berjalan **lokal** di
-`http://localhost:8501`. Telemetry Streamlit dan tombol Deploy (cloud) dimatikan lewat `../.streamlit/config.toml`.
+Dashboard-nya dibuat pakai Streamlit dan jalan lokal di http://localhost:8501.
 
-## Isi dashboard
+Ada dua tab:
 
-**Tab "Komentar asli (utama)"**, data dari `database/krisis_ram_komentar.csv` (YouTube, Hacker News Comments, Bluesky, Mastodon)
-- Kartu ringkasan: total komentar, % Negatif / Netral / Positif
-- **Chart distribusi sentimen** (Positif / Netral / Negatif) ← output wajib 1
-- Sentimen per source, sentimen per aspek, tren komentar per bulan
-- **Tabel `Nomor, Judul berita, Isi Komentar, Sentimen Komentar, Source`** ← output wajib 2, bisa diunduh sebagai CSV
+- **Komentar asli**: isinya chart sentimen, sentimen per source, sentimen per aspek, jumlah komentar per bulan, dan tabel komentar (Nomor, Judul berita, Isi Komentar, Sentimen Komentar, Source). Tabelnya bisa diunduh jadi CSV.
+- **Berita**: sentimen dari judul berita Google News dan Hacker News, buat pembanding aja.
 
-**Tab "Berita (acuan)"**, data dari `database/krisis_ram_berita.csv` (Google News + Hacker News Stories)
-- Sentimen judul berita sebagai pembanding. Bukan komentar, jadi dipisah dari tabel utama.
+Di sebelah kiri ada filter source, aspek, dan tanggal.
 
-**Filter (sidebar):** source komentar, aspek, rentang tanggal.
+## Cara jalanin
 
-## Menjalankan
+Dari folder utama repo:
 
 ```bash
 python3 -m venv ~/.venvs/krisis-ram
 ~/.venvs/krisis-ram/bin/pip install -r requirements.txt
 ~/.venvs/krisis-ram/bin/streamlit run dashboard/app.py
 ```
-(dijalankan dari root repo). Atau lewat Docker: `docker compose up -d dashboard`.
 
-## Screenshot
+Atau pakai Docker: `docker compose up -d dashboard`
 
-| File | Isi |
-|---|---|
-| `screenshots/01_komentar_asli.png` | Tab utama: chart sentimen + tabel 5 kolom wajib |
-| `screenshots/02_berita_acuan.png` | Tab berita acuan |
+## Tampilannya
+
+![Tab komentar](screenshots/01_komentar_asli.png)
+
+![Tab berita](screenshots/02_berita_acuan.png)
